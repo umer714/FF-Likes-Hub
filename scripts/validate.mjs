@@ -21,8 +21,8 @@ check("Premium design tokens are present", ["--mx-bg:", "--mx-cyan:", "--mx-viol
 check("Homepage primary navigation is present", ["/subjects.html", "/study-guides.html", "/study-planner.html", "/dashboard.html"].every((href) => html.includes(href)));
 check("Shared premium stylesheet is linked on every page", uiDocuments.every(({ html: pageHtml }) => pageHtml.includes("/assets/mindora-premium.css?v=1")));
 check("Mobile quick navigation is consistent", uiDocuments.filter(({ page }) => page !== "login.html").every(({ html: pageHtml }) => {
-  const match = pageHtml.match(/<nav class="mindora-mobile-dock"[\\s\\S]*?<\\/nav>/);
-  return match && (match[0].match(/<a\\s/g) || []).length === 6;
+  const match = pageHtml.match(/<nav class="mindora-mobile-dock"[\s\S]*?<\/nav>/);
+  return match && (match[0].match(/<a\s/g) || []).length === 6;
 }));
 check("Responsive navigation and page polish styles exist", [".mindora-mobile-dock{", ".tool-grid{", ".planner-app{", "body:has(.aurora) .layout"].every((token) => premiumCss.includes(token)));
 check("Study API supports all six tools", ["summarize", "explain", "outline", "quiz", "flashcards", "mnemonics"].every((task) => studyApi.includes(task + ":")));
@@ -35,10 +35,10 @@ check("Timer controls exist", html.includes('id="timerStart"') && html.includes(
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 check("HTML element IDs are unique", duplicates.length === 0);
-const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+const inlineScripts = uiDocuments.flatMap(({ html: pageHtml }) => [...pageHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter((match) => !/\btype=["']application\/ld\+json["']/i.test(match[1]))
   .map((match) => match[2])
-  .filter((value) => value.trim());
+  .filter((value) => value.trim()));
 let inlineSyntaxOkay = true;
 try {
   for (const source of inlineScripts) new Function(source);
@@ -46,7 +46,7 @@ try {
   inlineSyntaxOkay = false;
   console.error("Inline JavaScript syntax error:", error.message);
 }
-check("Inline JavaScript parses", inlineSyntaxOkay);
+check("Inline JavaScript parses on every page", inlineSyntaxOkay);
 
 for (const item of checks) console.log((item.pass ? "PASS " : "FAIL ") + item.name);
 const failures = checks.filter((item) => !item.pass);
