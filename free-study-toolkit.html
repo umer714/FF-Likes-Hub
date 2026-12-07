@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Use Mindora's free browser-based study toolkit to turn your own notes into revision summaries, flashcards and practice questions. No AI API key required.">
+<link rel="canonical" href="https://mindorapk.vercel.app/free-study-toolkit.html">
+<meta name="robots" content="index,follow">
+<title>Free Study Toolkit — Summaries, Flashcards & Quizzes | Mindora</title>
+<style>
+:root{color-scheme:dark;--bg:#080b18;--panel:#111a30;--line:#ffffff20;--text:#f4f6ff;--muted:#a4aec8;--cyan:#6ce9f5;--violet:#a99aff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#18385b70,transparent 42%),radial-gradient(ellipse at 90% 12%,#512d7860,transparent 38%),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{width:min(940px,calc(100% - 32px));margin:auto}a{color:var(--cyan);text-decoration:none}header{position:sticky;top:0;z-index:5;background:#080d1aeF;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;font-size:21px;letter-spacing:-1px;color:white}.brand span{color:var(--cyan)}.back{font-size:13px}.hero{padding:48px 0 24px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}h1,h2,h3{line-height:1.2;letter-spacing:-.6px}h1{font-size:clamp(32px,6vw,52px);margin:10px 0}h2{font-size:22px}.hero p,.muted{color:var(--muted)}.panel{padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#121c30e8,#0a0f1ef5);box-shadow:0 16px 42px #0003}.field{display:grid;gap:7px;margin:14px 0}.field label{font-weight:700;font-size:13px}.field textarea,.field select{width:100%;border:1px solid #ffffff30;border-radius:12px;padding:13px;background:#080d1a;color:var(--text);font:inherit}.field textarea{min-height:210px;resize:vertical}.field textarea:focus,.field select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.btn{min-height:44px;border:0;border-radius:12px;padding:11px 17px;background:linear-gradient(105deg,var(--cyan),#b9b0ff);color:#07121c;font-weight:800;cursor:pointer}.btn.secondary{background:#ffffff0a;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}.hint{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px}.tab{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#ffffff08;color:var(--text);cursor:pointer}.tab[aria-pressed=true]{background:#6ce9f51b;border-color:#6ce9f58a;color:#c8fbff}.output{margin:14px 0 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:#080d1a;white-space:pre-wrap;overflow-wrap:anywhere;min-height:80px}.output:empty:before{content:"Your generated study material will appear here." ;color:#77839f}.output h3{margin:0 0 10px}.cards{display:grid;gap:10px}.flashcard{border:1px solid var(--line);border-radius:13px;padding:14px;background:#ffffff06}.flashcard strong{display:block;color:#c7f8ff;margin-bottom:6px}.question{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;background:#ffffff06}.question p{margin:0 0 10px}.question label{display:flex;gap:9px;align-items:flex-start;padding:6px 0;color:#dbe4f7}.status{min-height:22px;color:var(--muted);font-size:12px;margin-top:8px}footer{padding:28px 0 42px;color:#8490aa;font-size:12px}@media(max-width:600px){.panel{padding:16px}.hero{padding-top:35px}.row .btn{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="/">mind<span>ora</span></a><a class="back" href="/ai-study-tools.html">← All study tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Free · Browser-based · No API key</div><h1>Turn your notes into a study session.</h1><p>Paste your own class notes and create a quick revision outline, flashcards or practice questions. Processing happens in this browser; your text is not sent to an AI service by this tool.</p></section>
+<section class="panel" aria-labelledby="source-title">
+<h2 id="source-title">1. Add your study material</h2>
+<div class="field"><label for="sourceText">Your notes or textbook extract</label><textarea id="sourceText" maxlength="20000" placeholder="Paste a lesson, notes, definitions or a topic summary here..."></textarea></div>
+<div class="row"><span class="hint" id="charCount">0 / 20,000 characters</span><span class="hint">Tip: include complete sentences and clear definitions for better results.</span></div>
+<div class="tabs" role="group" aria-label="Choose a study tool">
+<button class="tab" type="button" data-mode="summary" aria-pressed="true">Revision outline</button>
+<button class="tab" type="button" data-mode="flashcards" aria-pressed="false">Flashcards</button>
+<button class="tab" type="button" data-mode="quiz" aria-pressed="false">Practice quiz</button>
+</div>
+<div class="row"><button class="btn" id="generate" type="button">Create study material</button><button class="btn secondary" id="clear" type="button">Clear notes</button></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+<section class="panel" style="margin-top:16px" aria-labelledby="result-title">
+<div class="row" style="justify-content:space-between"><h2 id="result-title">2. Your study material</h2><button class="btn secondary" id="copy" type="button" disabled>Copy result</button></div>
+<div id="result" class="output" aria-live="polite"></div>
+<div id="quizScore" class="status"></div>
+</section>
+<p class="hint" style="margin:18px 2px">This is a local text-processing helper, not a generative AI model. It extracts and reorganizes wording from your notes, so always compare the result with your original class material.</p>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Mindora · <a href="/privacy.html">Privacy</a> · <a href="/about.html">About</a></div></footer>
+<script>
+(()=> {
+ const source=document.getElementById('sourceText'), result=document.getElementById('result'), status=document.getElementById('status'), count=document.getElementById('charCount'), copy=document.getElementById('copy'), score=document.getElementById('quizScore');
+ let mode='summary', currentQuiz=[];
+ const stop=new Set('the and for that with this from into then than when where what which while about after before have has had were was are is be been being their there they them your you our out not but can could should would will may might also such some more most many much very each other these those'.split(' '));
+ const clean=s=>s.replace(/\s+/g,' ').trim();
+ function sentences(text){return (text.match(/[^.!?\n]+[.!?]?/g)||[]).map(clean).filter(s=>s.length>24)}
+ function words(text){return (text.toLowerCase().match(/[a-z0-9][a-z0-9'-]*/g)||[]).filter(w=>w.length>3&&!stop.has(w))}
+ function keyTerms(text){const freq={};words(text).forEach(w=>freq[w]=(freq[w]||0)+1);return Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>x[0])}
+ function makeSummary(text){const ss=sentences(text);if(!ss.length)return 'Add a few complete sentences so the toolkit can organize your notes.';const terms=keyTerms(text);const ranked=ss.map((s,i)=>({s,i,score:words(s).reduce((n,w)=>n+(terms.includes(w)?2:0),0)+Math.min(s.length/120,1)})).sort((a,b)=>b.score-a.score);const chosen=ranked.slice(0,Math.min(7,Math.max(3,Math.ceil(ss.length*.35)))).sort((a,b)=>a.i-b.i);return 'REVISION OUTLINE\n\n'+chosen.map((x,i)=>(i+1)+'. '+x.s).join('\n\n')+'\n\nKEY TERMS\n'+(terms.length?terms.join(' · '):'No repeated key terms found.')+'\n\nQUICK REVIEW\n• Explain each point without looking at the notes.\n• Check any term you cannot define.\n• Revisit the original material to confirm details.'}
+ function makeCards(text){const ss=sentences(text);const terms=keyTerms(text);const cards=[];for(const term of terms){const s=ss.find(x=>new RegExp('\\b'+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(x));if(s)cards.push({q:'What do your notes say about “'+term+'”?',a:s})}if(!cards.length)ss.slice(0,8).forEach((s,i)=>cards.push({q:'What is the main point of note '+(i+1)+'?',a:s}));return cards.slice(0,10)}
+ function makeQuiz(text){const ss=sentences(text);const terms=keyTerms(text);const cards=makeCards(text);const quiz=[];for(const c of cards.slice(0,6)){const answer=c.a;const candidates=ss.filter(s=>s!==answer);const opts=[answer,...candidates.slice(0,3)];while(opts.length<4)opts.push('The notes do not provide this information.');const shuffled=opts.map((v)=>({v,correct:v===answer})).sort((a,b)=>a.v.length-b.v.length);quiz.push({q:c.q,options:shuffled,answer})}return quiz}
+ function render(){const text=source.value.trim();if(!text){status.textContent='Please paste your notes first.';return}if(mode==='summary'){result.textContent=makeSummary(text)}else if(mode==='flashcards'){const cards=makeCards(text);result.innerHTML='<div class="cards">'+cards.map(c=>'<article class="flashcard"><strong>'+escapeHtml(c.q)+'</strong><span>'+escapeHtml(c.a)+'</span></article>').join('')+'</div>'}else{currentQuiz=makeQuiz(text);score.textContent='';result.innerHTML=currentQuiz.map((q,i)=>'<article class="question"><p><strong>'+ (i+1)+'. '+escapeHtml(q.q)+'</strong></p>'+q.options.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> <span>'+escapeHtml(o.v)+'</span></label>').join('')+'</article>').join('')+'<button class="btn" id="checkQuiz" type="button">Check answers</button>';document.getElementById('checkQuiz').addEventListener('click',checkQuiz)}copy.disabled=false;status.textContent='Created in your browser. Review the source notes for accuracy.'}
+ function checkQuiz(){let correct=0;currentQuiz.forEach((q,i)=>{const picked=document.querySelector('input[name="q'+i+'"]:checked');if(picked&&q.options[Number(picked.value)]?.correct)correct++});score.textContent='Your score: '+correct+' / '+currentQuiz.length+'. Review the source notes for any missed questions.'}
+ function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ source.addEventListener('input',()=>count.textContent=source.value.length.toLocaleString()+' / 20,000 characters');
+ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));score.textContent=''}));
+ document.getElementById('generate').addEventListener('click',render);
+ document.getElementById('clear').addEventListener('click',()=>{source.value='';result.textContent='';score.textContent='';status.textContent='Notes cleared.';count.textContent='0 / 20,000 characters';copy.disabled=true});
+ copy.addEventListener('click',async()=>{const text=result.innerText||result.textContent;try{await navigator.clipboard.writeText(text);status.textContent='Copied to clipboard.'}catch{status.textContent='Clipboard access is unavailable in this browser.'}});
+ document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body></html>
