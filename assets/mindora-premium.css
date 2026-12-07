@@ -206,7 +206,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
 footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 15px}
 .mindora-mobile-dock{
   display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:100;
-  width:min(540px,calc(100% - 24px));padding:7px;grid-template-columns:repeat(5,minmax(0,1fr));
+  width:min(540px,calc(100% - 24px));padding:7px;grid-template-columns:repeat(6,minmax(0,1fr));
   border-radius:19px!important;
 }
 .mindora-mobile-dock a{
@@ -234,4 +234,57 @@ footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 15px}
  .mindora-mobile-dock a{font-size:9px}
  .mindora-mobile-dock a span{font-size:15px}
  .tool-tile{padding:20px}
+}
+
+/* Dashboard and account surfaces */
+.mindora-dashboard-account,.toplink,.mindora-auth-cta{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ border:1px solid var(--mx-line-strong);border-radius:12px;padding:10px 14px;
+ background:rgba(131,233,239,.07);color:#e8ffff;font-size:12px;font-weight:750;text-decoration:none;
+}
+.mindora-dashboard-account:hover,.toplink:hover{background:rgba(131,233,239,.13)}
+.mindora-dashboard-atmosphere,.aurora{pointer-events:none}
+body:has(.mindora-dashboard-atmosphere)>.wrap{position:relative;z-index:1}
+body:has(.mindora-dashboard-atmosphere)>.wrap>nav{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ min-height:76px;border-bottom:1px solid var(--mx-line);
+}
+body:has(.mindora-dashboard-atmosphere) .intro{max-width:900px;margin:42px auto 34px}
+body:has(.mindora-dashboard-atmosphere) .intro h1{font-size:clamp(36px,5vw,58px)}
+body:has(.mindora-dashboard-atmosphere) main.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+body:has(.mindora-dashboard-atmosphere) main.grid>.card{min-width:0;padding:clamp(18px,2.4vw,26px);border-radius:20px}
+body:has(.mindora-dashboard-atmosphere) .card h2{font-size:21px}
+body:has(.mindora-dashboard-atmosphere) .menu{position:relative;margin:0}
+body:has(.mindora-dashboard-atmosphere) .menu summary{list-style:none;padding:10px 13px;border:1px solid var(--mx-line);border-radius:12px;background:rgba(255,255,255,.045)}
+body:has(.mindora-dashboard-atmosphere) .menu-panel{position:absolute;right:0;top:calc(100% + 9px);z-index:60;min-width:220px;padding:10px;border:1px solid var(--mx-line);border-radius:15px;background:#10192b;box-shadow:var(--mx-shadow)}
+body:has(.mindora-dashboard-atmosphere) .menu-panel a{display:block;padding:10px 12px;border-radius:9px;color:#dce7fb;text-decoration:none;font-size:13px}
+body:has(.mindora-dashboard-atmosphere) .menu-panel a:hover{background:rgba(131,233,239,.08)}
+body:has(.aurora) .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1160px;margin:auto;padding:20px 24px}
+body:has(.aurora) .layout{width:min(1100px,calc(100% - 40px));margin:clamp(28px,6vw,76px) auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.82fr);gap:clamp(30px,6vw,80px);align-items:center}
+body:has(.aurora) .pitch h1{font-size:clamp(42px,6vw,68px);line-height:1.03}
+body:has(.aurora) .layout>.card{padding:clamp(24px,4vw,38px);border-radius:24px}
+body:has(.aurora) .field{margin:17px 0}
+body:has(.aurora) .inputwrap{display:flex;align-items:center;gap:8px}
+body:has(.aurora) .inputwrap input{min-width:0;flex:1}
+body:has(.aurora) footer{max-width:1160px;margin:0 auto;padding-inline:20px}
+@media(max-width:900px){
+ body:has(.mindora-dashboard-atmosphere) main.grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ body:has(.aurora) .layout{grid-template-columns:1fr;max-width:620px;margin:32px auto}
+ body:has(.aurora) .pitch{padding:10px 0}
+}
+@media(max-width:760px){
+ .mindora-mobile-dock{grid-template-columns:repeat(6,minmax(0,1fr))}
+ body:has(.mindora-dashboard-atmosphere)>.wrap{width:calc(100% - 28px)}
+ body:has(.mindora-dashboard-atmosphere) .intro{margin:30px auto 24px}
+ body:has(.mindora-dashboard-atmosphere) main.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ body:has(.mindora-dashboard-atmosphere) main.grid>.card{grid-column:span 2!important;padding:18px}
+ body:has(.mindora-dashboard-atmosphere) main.grid>.card.span-3{grid-column:span 1!important}
+ body:has(.aurora) .topbar{padding:14px 16px}
+ body:has(.aurora) .layout{width:calc(100% - 28px);margin:24px auto}
+ body:has(.aurora) .benefits{grid-template-columns:1fr 1fr}
+}
+@media(max-width:390px){
+ .mindora-mobile-dock a{font-size:9px}
+ .mindora-mobile-dock a span{font-size:15px}
+ body:has(.aurora) .benefits{grid-template-columns:1fr}
 }
