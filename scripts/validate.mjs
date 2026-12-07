@@ -5,6 +5,8 @@ const manifest = JSON.parse(await readFile(new URL("../manifest.webmanifest", im
 const studyApi = await readFile(new URL("../api/study.js", import.meta.url), "utf8");
 const plannerApi = await readFile(new URL("../api/study-plan.js", import.meta.url), "utf8");
 const premiumCss = await readFile(new URL("../assets/mindora-premium.css", import.meta.url), "utf8");
+const uiPages = ["index.html","ai-study-tools.html","pdf-study-assistant.html","study-planner.html","study-guides.html","subjects.html","free-study-toolkit.html","dashboard.html","login.html","about.html","contact.html","privacy.html","terms.html","disclaimer.html"];
+const uiDocuments = await Promise.all(uiPages.map(async (page) => ({ page, html: await readFile(new URL("../" + page, import.meta.url), "utf8") })));
 
 const checks = [];
 function check(name, condition) {
@@ -17,6 +19,12 @@ check("PWA manifest link exists", /rel=["']manifest["']/.test(html));
 check("Shared premium UI stylesheet is linked", html.includes("/assets/mindora-premium.css?v=1"));
 check("Premium design tokens are present", ["--mx-bg:", "--mx-cyan:", "--mx-violet:", ".mindora-mobile-dock"].every((token) => premiumCss.includes(token)));
 check("Homepage primary navigation is present", ["/subjects.html", "/study-guides.html", "/study-planner.html", "/dashboard.html"].every((href) => html.includes(href)));
+check("Shared premium stylesheet is linked on every page", uiDocuments.every(({ html: pageHtml }) => pageHtml.includes("/assets/mindora-premium.css?v=1")));
+check("Mobile quick navigation is consistent", uiDocuments.filter(({ page }) => page !== "login.html").every(({ html: pageHtml }) => {
+  const match = pageHtml.match(/<nav class="mindora-mobile-dock"[\\s\\S]*?<\\/nav>/);
+  return match && (match[0].match(/<a\\s/g) || []).length === 6;
+}));
+check("Responsive navigation and page polish styles exist", [".mindora-mobile-dock{", ".tool-grid{", ".planner-app{", "body:has(.aurora) .layout"].every((token) => premiumCss.includes(token)));
 check("Study API supports all six tools", ["summarize", "explain", "outline", "quiz", "flashcards", "mnemonics"].every((task) => studyApi.includes(task + ":")));
 check("Study API has input length limit", /MAX_TEXT_LENGTH\s*=\s*12000/.test(studyApi));
 check("Study API uses server-side key", /process\.env\.OPENAI_API_KEY/.test(studyApi));
