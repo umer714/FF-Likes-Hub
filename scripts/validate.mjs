@@ -4,6 +4,7 @@ const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const manifest = JSON.parse(await readFile(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
 const studyApi = await readFile(new URL("../api/study.js", import.meta.url), "utf8");
 const plannerApi = await readFile(new URL("../api/study-plan.js", import.meta.url), "utf8");
+const premiumCss = await readFile(new URL("../assets/mindora-premium.css", import.meta.url), "utf8");
 
 const checks = [];
 function check(name, condition) {
@@ -13,6 +14,9 @@ check("HTML document has a doctype", /^<!doctype html>/i.test(html.trimStart()))
 check("Mindora branding is present", /<title>[^<]*Mindora[^<]*<\/title>/i.test(html) && /<h1>[\s\S]*?Mindora[\s\S]*?<\/h1>/i.test(html));
 check("Web app manifest is valid JSON", Boolean(manifest && manifest.name && manifest.start_url));
 check("PWA manifest link exists", /rel=["']manifest["']/.test(html));
+check("Shared premium UI stylesheet is linked", html.includes("/assets/mindora-premium.css?v=1"));
+check("Premium design tokens are present", ["--mx-bg:", "--mx-cyan:", "--mx-violet:", ".mindora-mobile-dock"].every((token) => premiumCss.includes(token)));
+check("Homepage primary navigation is present", ["/subjects.html", "/study-guides.html", "/study-planner.html", "/dashboard.html"].every((href) => html.includes(href)));
 check("Study API supports all six tools", ["summarize", "explain", "outline", "quiz", "flashcards", "mnemonics"].every((task) => studyApi.includes(task + ":")));
 check("Study API has input length limit", /MAX_TEXT_LENGTH\s*=\s*12000/.test(studyApi));
 check("Study API uses server-side key", /process\.env\.OPENAI_API_KEY/.test(studyApi));
