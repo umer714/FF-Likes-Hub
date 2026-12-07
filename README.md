@@ -91,3 +91,17 @@ The premium sign-in/sign-up page uses Supabase Auth email/password endpoints. Ac
 **Security:** Only use the browser-safe anon/public key in `auth-config.js`. Never put a Supabase `service_role` key or database secret in frontend files. Keep Row Level Security enabled for any future user data tables.
 
 Current scope: this adds real email/password auth and password recovery once configured. Existing study history and saved notes still use this browser's local storage; they are not yet synced to accounts or protected behind a server-side account gate.
+
+## Zero-budget operating policy
+
+Mindora development prioritizes free tiers and static/browser-native capabilities. Do not add a paid hosting plan, paid database tier, paid domain, paid API, paid automation, or other billable service as a requirement for the application.
+
+- Keep the public website deployable on the existing free hosting allowance.
+- Keep browser-local notes, study goals, streaks, and backup/export usable without an account or external API.
+- AI endpoints are optional integrations. They must show a clear unavailable/setup state when no provider key is configured; never imply that AI generation is available when it is not.
+- Never place provider secrets in frontend files, commits, logs, or user-visible output.
+- Before enabling any external paid API or service, verify its current pricing and obtain explicit approval. If the cost cannot be verified as zero, do not enable it.
+- Supabase restoration and free-tier availability must be verified in the provider dashboard. Do not assume that a successful restore request guarantees the project is healthy or that all future usage is free.
+- Do not introduce subscriptions, checkout, billing, or paid-only feature gates until the owner explicitly approves a funded plan.
+
+The aim is to make the strongest useful learning platform possible within genuinely free infrastructure limits. A free deployment does not mean unlimited traffic, unlimited database use, or unlimited AI inference.
