@@ -29,6 +29,14 @@
 <div class="row"><button class="btn" id="generate" type="button">Create study material</button><button class="btn secondary" id="clear" type="button">Clear notes</button></div>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 </section>
+<section class="panel" style="margin-top:16px" aria-labelledby="saved-title">
+<h2 id="saved-title">Save your study set on this device</h2>
+<p class="hint">Keep your notes in this browser so you can return to them later. Saved sets are not uploaded or synced to another device.</p>
+<div class="field"><label for="setName">Study set name</label><input id="setName" type="text" maxlength="60" placeholder="e.g. Biology — Cell Structure"></div>
+<div class="row"><button class="btn" id="saveSet" type="button">Save current notes</button><span class="hint" id="saveStatus" role="status" aria-live="polite"></span></div>
+<div class="field"><label for="savedSets">Your saved study sets</label><select id="savedSets"><option value="">No saved sets yet</option></select></div>
+<div class="row"><button class="btn secondary" id="loadSet" type="button" disabled>Load selected set</button><button class="btn secondary" id="deleteSet" type="button" disabled>Delete selected set</button></div>
+</section>
 <section class="panel" style="margin-top:16px" aria-labelledby="result-title">
 <div class="row" style="justify-content:space-between"><h2 id="result-title">2. Your study material</h2><button class="btn secondary" id="copy" type="button" disabled>Copy result</button></div>
 <div id="result" class="output" aria-live="polite"></div>
@@ -57,6 +65,13 @@
  document.getElementById('generate').addEventListener('click',render);
  document.getElementById('clear').addEventListener('click',()=>{source.value='';result.textContent='';score.textContent='';status.textContent='Notes cleared.';count.textContent='0 / 20,000 characters';copy.disabled=true});
  copy.addEventListener('click',async()=>{const text=result.innerText||result.textContent;try{await navigator.clipboard.writeText(text);status.textContent='Copied to clipboard.'}catch{status.textContent='Clipboard access is unavailable in this browser.'}});
+ const storageKey='mindoraStudySetsV1', savedSelect=document.getElementById('savedSets'), setName=document.getElementById('setName'), saveStatus=document.getElementById('saveStatus'), loadBtn=document.getElementById('loadSet'), deleteBtn=document.getElementById('deleteSet');
+ function readSets(){try{const data=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(data)?data.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&typeof x.text==='string'):[]}catch{return []}}
+ function refreshSets(selected=''){const sets=readSets();savedSelect.replaceChildren();if(!sets.length){const option=document.createElement('option');option.value='';option.textContent='No saved sets yet';savedSelect.append(option)}else{sets.forEach(set=>{const option=document.createElement('option');option.value=set.id;option.textContent=set.name+' · '+new Date(set.savedAt).toLocaleDateString();savedSelect.append(option)});if(selected&&sets.some(s=>s.id===selected))savedSelect.value=selected}loadBtn.disabled=!sets.length;deleteBtn.disabled=!sets.length}
+ document.getElementById('saveSet').addEventListener('click',()=>{const text=source.value.trim(),name=setName.value.trim();if(!text){saveStatus.textContent='Add your notes before saving.';return}if(!name){saveStatus.textContent='Enter a name for this study set.';setName.focus();return}const sets=readSets();if(sets.length>=20){saveStatus.textContent='You have reached the 20-set limit. Delete an old set to save another.';return}const item={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)),name,text,savedAt:Date.now()};try{sets.unshift(item);localStorage.setItem(storageKey,JSON.stringify(sets));refreshSets(item.id);saveStatus.textContent='Study set saved on this device.'}catch{saveStatus.textContent='Could not save. Your browser storage may be full or unavailable.'}});
+ loadBtn.addEventListener('click',()=>{const set=readSets().find(s=>s.id===savedSelect.value);if(!set)return;source.value=set.text;count.textContent=source.value.length.toLocaleString()+' / 20,000 characters';status.textContent='Loaded “'+set.name+'”.';saveStatus.textContent='';source.focus()});
+ deleteBtn.addEventListener('click',()=>{const sets=readSets(),id=savedSelect.value;if(!id)return;try{localStorage.setItem(storageKey,JSON.stringify(sets.filter(s=>s.id!==id)));refreshSets();saveStatus.textContent='Selected study set deleted from this device.'}catch{saveStatus.textContent='Could not update browser storage.'}});
+ refreshSets();
  document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
