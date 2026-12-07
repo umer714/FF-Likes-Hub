@@ -423,9 +423,9 @@ nav[aria-label="Main navigation"]{display:flex;align-items:center;gap:12px}
 .mindora-auth-cta:hover{border-color:#8ceaf5;background:linear-gradient(120deg,rgba(64,130,255,.3),rgba(181,164,255,.28))}
 @media(max-width:420px){.mindora-auth-cta{min-height:39px;padding:0 11px;font-size:12px}}
 </style>
-  <link rel="stylesheet" href="/assets/mindora-premium.css?v=2">
+  <link rel="stylesheet" href="/assets/mindora-premium.css?v=3">
 </head>
-<body>
+<body class="mindora-home-redesign">
 <div class="mindora-atmosphere" aria-hidden="true"><div class="mindora-aurora"></div><canvas id="mindoraParticles"></canvas></div>
 <div class="mindora-splash" id="mindoraSplash" aria-hidden="true"><div class="mindora-splash-inner"><div class="mindora-splash-emblem">M</div><div class="mindora-splash-title">mind<span>ora</span></div><div class="mindora-splash-tagline">Learn smarter. Go further.</div><div class="mindora-splash-loader"></div><div class="mindora-splash-status">PREPARING YOUR STUDY SPACE</div></div></div>
 <div class="wrap">
@@ -437,19 +437,35 @@ nav[aria-label="Main navigation"]{display:flex;align-items:center;gap:12px}
 <a href="/dashboard.html">Dashboard</a><a href="/login.html">Sign in / Create account</a><a href="#features">Study tools</a><a href="#study-planner">Study planner</a><a href="#how">How it works</a><a href="/ai-study-tools.html">AI study tools</a><a href="/study-guides.html">Study guides & tips</a><a href="/pdf-study-assistant.html">PDF study assistant</a><a href="/study-planner.html">Study planner guide</a><a href="/about.html">About Mindora</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><button type="button" id="installMindora">Install App</button></div></details>
 </nav>
 <main>
-<header class="hero">
-<div class="pill"><span class="spark">✦</span> YOUR AI-POWERED STUDY SPACE</div>
-<h1>AI study tools for students.<br><span>Learn smarter with Mindora.</span></h1>
-<p>Summarize notes, understand difficult topics, create practice quizzes and flashcards, review supported PDFs, and plan study sessions in one learning workspace.</p>
-<div class="actions"><a class="primary" href="#features">Explore study tools <span aria-hidden="true">→</span></a><a class="secondary" href="#how">See how it works</a></div>
-<div class="note">Designed for curious minds, students, and lifelong learners.</div>
-<div class="preview" aria-label="Preview of the Mindora study workspace">
-<div class="previewbar"><i class="orb"></i><i class="orb"></i><i class="orb"></i><span class="previewlabel">MINDORA STUDY WORKSPACE · PREVIEW</span></div>
-<div class="previewgrid">
-<div class="mockcard"><span class="mocktag">✦ Smart notes</span><h2>Understand the big picture.</h2><p>Keep important ideas together and turn complicated material into easier-to-review notes.</p><div class="line"></div><div class="line"></div><div class="line"></div></div>
-<div class="mockcard"><span class="mocktag">✧ Your learning toolkit</span><div class="minirow"><span class="miniicon">▤</span><span><strong>Summaries</strong><br>Key ideas at a glance</span></div><div class="minirow"><span class="miniicon">✓</span><span><strong>Practice quizzes</strong><br>Check what you know</span></div><div class="minirow"><span class="miniicon">▣</span><span><strong>Flashcards</strong><br>Review one concept at a time</span></div></div>
-</div></div>
-</header>
+<section class="mx-home-hero" aria-labelledby="homeHeroTitle">
+<div class="mx-hero-copy">
+<div class="mx-hero-kicker"><span>✦</span> YOUR LEARNING WORKSPACE</div>
+<h1 id="homeHeroTitle">Make every study session <span>count.</span></h1>
+<p>Understand difficult topics, turn notes into revision material, practise what you learn, and keep your study routine organised—all in one focused space.</p>
+<div class="mx-hero-actions"><a class="mx-button-primary" href="#ai-study">Open study workspace <span aria-hidden="true">↗</span></a><a class="mx-button-quiet" href="/subjects.html">Explore subjects</a></div>
+<div class="mx-hero-trust"><span><i>✓</i> Study tools in one place</span><span><i>✓</i> Progress saved on this device</span></div>
+</div>
+<div class="mx-hero-product" aria-label="Illustrative preview of Mindora study workspace">
+<div class="mx-product-top"><div class="mx-product-brand"><span class="mx-product-mark">M</span><span>mindora <small>STUDY SPACE</small></span></div><span class="mx-product-live"><i></i> WORKSPACE PREVIEW</span></div>
+<div class="mx-product-welcome"><span>YOUR NEXT STUDY SESSION</span><h2>What would you like to work on?</h2><p>Choose a tool and take the next step.</p></div>
+<div class="mx-product-tools">
+<a href="#ai-study"><span class="mx-product-icon">✧</span><span><b>AI Study Tools</b><small>Explain, summarise, practise</small></span><em>↗</em></a>
+<a href="/pdf-study-assistant.html"><span class="mx-product-icon">▤</span><span><b>PDF Assistant</b><small>Turn reading into revision</small></span><em>↗</em></a>
+<a href="/study-planner.html"><span class="mx-product-icon">◷</span><span><b>Study Planner</b><small>Organise your time</small></span><em>↗</em></a>
+</div>
+<div class="mx-product-foot"><span>FOCUS ON UNDERSTANDING</span><span>LEARN · REVIEW · GROW</span></div>
+</div>
+<div class="mx-hero-glow" aria-hidden="true"></div>
+</section>
+<section class="mx-start-section" aria-labelledby="mxStartTitle">
+<div class="mx-start-heading"><div><span class="mx-section-kicker">A CLEAR PLACE TO BEGIN</span><h2 id="mxStartTitle">Start with your next goal.</h2><p>Jump straight into the part of studying you need today.</p></div><a href="/subjects.html">Browse all subjects <span aria-hidden="true">→</span></a></div>
+<div class="mx-start-grid">
+<a class="mx-start-card" href="/subjects.html"><span class="mx-start-symbol">∑</span><b>Learn a subject</b><small>Explore topic areas and study guides</small><em>Explore subjects ↗</em></a>
+<a class="mx-start-card" href="#ai-study"><span class="mx-start-symbol">✧</span><b>Understand a topic</b><small>Use study tools to break ideas down</small><em>Open workspace ↗</em></a>
+<a class="mx-start-card" href="/study-planner.html"><span class="mx-start-symbol">◷</span><b>Plan your study time</b><small>Build a routine around your schedule</small><em>Make a plan ↗</em></a>
+<a class="mx-start-card" href="/dashboard.html"><span class="mx-start-symbol">▦</span><b>Review your progress</b><small>See study activity saved on this device</small><em>View dashboard ↗</em></a>
+</div>
+</section>
 
 <section class="mindora-command-center" id="mindora-home-command-center" aria-labelledby="mindoraCommandTitle">
 <div class="mindora-command-copy">
