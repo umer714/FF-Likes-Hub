@@ -155,3 +155,83 @@ body:has(.mindora-atmosphere) .cta{padding:clamp(28px,5vw,54px);border-radius:26
  body:has(.mindora-atmosphere) #ai-study,body:has(.mindora-atmosphere) #study-planner,body:has(.mindora-atmosphere) #features,body:has(.mindora-atmosphere) #how{padding-top:48px}
 }
 @media(max-width:420px){.mindora-auth-cta{padding:9px 11px;font-size:12px}}
+
+/* Round two: consistent navigation, content rhythm and mobile ergonomics */
+header nav{
+  display:flex;align-items:center;gap:clamp(14px,2vw,24px);
+  width:100%;min-width:0;
+}
+header nav>.brand{flex:0 0 auto;white-space:nowrap;font-size:21px}
+header nav>.links,header nav>.navlinks{
+  display:flex;align-items:center;gap:5px;flex:1 1 auto;min-width:0;
+  overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;
+  padding:8px 2px;
+}
+header nav>.links::-webkit-scrollbar,header nav>.navlinks::-webkit-scrollbar{display:none}
+header nav>.links a,header nav>.navlinks a{
+  flex:0 0 auto;padding:9px 11px;font-size:12px;font-weight:650;
+  color:#aab8d0;text-decoration:none;white-space:nowrap;
+}
+header nav>.links a[aria-current="page"],header nav>.navlinks a[aria-current="page"]{
+  color:#edffff!important;background:rgba(131,233,239,.105);
+  box-shadow:inset 0 0 0 1px rgba(131,233,239,.12);
+}
+main article{width:min(900px,100%);margin-inline:auto}
+main article>h1{font-size:clamp(36px,5.2vw,58px);line-height:1.07;margin:0 0 20px}
+main article>p,main article .intro{max-width:760px;color:var(--mx-muted);font-size:16px;line-height:1.8}
+main article>h2{font-size:clamp(23px,3vw,31px);margin:38px 0 14px}
+main article>h3{font-size:19px;margin:25px 0 10px}
+main article>p{margin:0 0 18px}
+main article>ul,main article>ol{padding-left:24px;color:#c5d0e4;line-height:1.85}
+.tool-hub-intro,.planner-hero{max-width:850px;margin:0 auto 36px}
+.tool-hub-intro h1,.planner-hero h1{font-size:clamp(38px,5.5vw,62px);line-height:1.05}
+.tool-hub-intro p,.planner-hero p{max-width:720px;color:var(--mx-muted);font-size:17px;line-height:1.8}
+.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tool-tile{padding:25px;border:1px solid var(--mx-line);border-radius:20px;background:linear-gradient(145deg,rgba(19,30,51,.94),rgba(9,15,29,.97));box-shadow:0 15px 40px rgba(0,0,0,.16);transition:transform .2s,border-color .2s}
+.tool-tile:hover{transform:translateY(-3px);border-color:var(--mx-line-strong)}
+.tool-tile h2,.tool-tile h3{font-size:19px;margin:16px 0 10px}
+.tool-tile p{color:var(--mx-muted);font-size:14px;line-height:1.75}
+.tool-tile>a{display:inline-flex;margin-top:12px;font-weight:750;text-decoration:none}
+.tool-icon,.symbol{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:var(--mx-cyan);background:linear-gradient(145deg,rgba(131,233,239,.15),rgba(183,165,255,.12));border:1px solid var(--mx-line-strong);font-size:22px}
+.subject{padding:25px!important}
+.subject h2{font-size:21px;margin:17px 0 10px}
+.subject p{color:var(--mx-muted);line-height:1.75}
+details{border:1px solid var(--mx-line);border-radius:13px;padding:13px 15px;background:rgba(255,255,255,.025);margin-top:10px}
+summary{cursor:pointer;color:#e3ecff;font-weight:700}
+details ul,details ol{color:var(--mx-muted);line-height:1.8;padding-left:21px}
+.planner-app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.planner-card{min-width:0;padding:clamp(20px,3vw,30px);border:1px solid var(--mx-line);border-radius:22px;background:linear-gradient(145deg,rgba(19,30,51,.94),rgba(9,15,29,.97));box-shadow:var(--mx-shadow)}
+.planner-card h2{font-size:23px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:25px 0 34px!important;border-top:1px solid var(--mx-line);font-size:12px}
+footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 15px}
+.mindora-mobile-dock{
+  display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:100;
+  width:min(540px,calc(100% - 24px));padding:7px;grid-template-columns:repeat(5,minmax(0,1fr));
+  border-radius:19px!important;
+}
+.mindora-mobile-dock a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-width:0;padding:5px 2px;font-size:10px;font-weight:700;text-decoration:none;
+}
+.mindora-mobile-dock a span{font-size:17px;line-height:1.1}
+@media(max-width:900px){
+ .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ header nav>.links,header nav>.navlinks{display:none}
+ header nav{justify-content:space-between}
+ .tool-grid{grid-template-columns:1fr}
+ .planner-app{grid-template-columns:1fr}
+ main article>h1{font-size:clamp(34px,9vw,46px)}
+ .mindora-mobile-dock{display:grid}
+ body{padding-bottom:82px!important}
+ footer{padding-bottom:25px!important}
+}
+@media(min-width:761px){
+ .mindora-mobile-dock{display:none!important}
+}
+@media(max-width:390px){
+ .mindora-mobile-dock a{font-size:9px}
+ .mindora-mobile-dock a span{font-size:15px}
+ .tool-tile{padding:20px}
+}
