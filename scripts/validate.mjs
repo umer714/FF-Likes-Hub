@@ -10,7 +10,7 @@ function check(name, condition) {
   checks.push({ name, pass: Boolean(condition) });
 }
 check("HTML document has a doctype", /^<!doctype html>/i.test(html.trimStart()));
-check("Mindora branding is present", /Mindora — Learn Smarter\. Go Further\./.test(html));
+check("Mindora branding is present", /<title>[^<]*Mindora[^<]*<\/title>/i.test(html) && /<h1>[\s\S]*?Mindora[\s\S]*?<\/h1>/i.test(html));
 check("Web app manifest is valid JSON", Boolean(manifest && manifest.name && manifest.start_url));
 check("PWA manifest link exists", /rel=["']manifest["']/.test(html));
 check("Study API supports all six tools", ["summarize", "explain", "outline", "quiz", "flashcards", "mnemonics"].every((task) => studyApi.includes(task + ":")));
