@@ -23,7 +23,10 @@ check("Timer controls exist", html.includes('id="timerStart"') && html.includes(
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 check("HTML element IDs are unique", duplicates.length === 0);
-const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => match[1]).filter((value) => value.trim());
+const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter((match) => !/\btype=["']application\/ld\+json["']/i.test(match[1]))
+  .map((match) => match[2])
+  .filter((value) => value.trim());
 let inlineSyntaxOkay = true;
 try {
   for (const source of inlineScripts) new Function(source);

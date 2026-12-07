@@ -19,7 +19,45 @@
 <meta name="twitter:title" content="Mindora — Learn Smarter. Go Further.">
 <meta name="twitter:description" content="AI study tools, flashcards, quizzes, PDF study help, and a personal study planner.">
 <meta name="twitter:image" content="https://mindorapk.vercel.app/icons/icon-192.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Mindora","url":"https://mindorapk.vercel.app/","description":"AI-powered study tools, notes, quizzes, flashcards, PDF study help, and study planning."}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mindorapk.vercel.app/#organization",
+      "name": "Mindora",
+      "url": "https://mindorapk.vercel.app/",
+      "description": "Mindora is an independent web-based educational study workspace. It is not a mental-health clinic or psychology service."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mindorapk.vercel.app/#website",
+      "name": "Mindora",
+      "url": "https://mindorapk.vercel.app/",
+      "publisher": { "@id": "https://mindorapk.vercel.app/#organization" },
+      "description": "An educational study workspace with study notes, explanations, quizzes, flashcards, PDF study support, and study planning."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://mindorapk.vercel.app/#application",
+      "name": "Mindora AI Study Space",
+      "url": "https://mindorapk.vercel.app/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any device with a modern web browser",
+      "publisher": { "@id": "https://mindorapk.vercel.app/#organization" },
+      "description": "A web-based learning workspace for students, with study notes, AI-assisted explanations and quizzes when a provider is configured, flashcards, selectable-text PDF study support, and study planning.",
+      "featureList": [
+        "Study notes and summaries",
+        "AI-assisted explanations when configured",
+        "Quiz and flashcard generation when configured",
+        "Selectable-text PDF study support",
+        "Study planning and progress tracking"
+      ]
+    }
+  ]
+}
+</script>
 <meta name="color-scheme" content="dark">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -328,7 +366,7 @@ nav .menu-panel{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);ba
 @media(prefers-reduced-motion:reduce){nav .brand,nav .links a,nav .menu summary,.mindora-mobile-dock a{transition:none!important}}
 </style>
 
-<style id="mindora-home-command-center">
+<style id="mindora-home-command-center-styles">
 /* STEP 4 — premium home command center */
 .hero{position:relative;isolation:isolate;padding-top:clamp(68px,9vw,118px);padding-bottom:clamp(46px,7vw,82px)}
 .hero:before{content:"";position:absolute;z-index:-1;inset:5% -8% 0;border-radius:50%;background:radial-gradient(ellipse at 48% 25%,rgba(72,130,255,.13),transparent 56%),radial-gradient(ellipse at 80% 58%,rgba(169,122,255,.12),transparent 42%);filter:blur(18px);pointer-events:none}
