@@ -118,3 +118,40 @@ footer a{color:#a8dfe5}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Homepage product experience */
+body:has(.mindora-atmosphere) .wrap{width:min(1240px,calc(100% - 56px))}
+body:has(.mindora-atmosphere) nav[aria-label="Main navigation"]{
+  display:flex;align-items:center;gap:26px;min-height:82px;padding:0 2px;
+}
+.mindora-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,27px);margin-left:auto}
+.mindora-nav-links a{font-size:13px;font-weight:650;color:#aebbd3;padding:9px 0;white-space:nowrap}
+.mindora-nav-links a:hover{color:#eaffff}
+.mindora-auth-cta{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid rgba(131,233,239,.28);border-radius:13px;background:rgba(131,233,239,.075);color:#e9ffff;font-size:13px;font-weight:750;white-space:nowrap}
+.mindora-auth-cta:hover{background:rgba(131,233,239,.14);border-color:rgba(131,233,239,.5)}
+body:has(.mindora-atmosphere) main>.hero{max-width:1020px;margin:0 auto;padding:clamp(60px,8vw,104px) 0 66px}
+body:has(.mindora-atmosphere) main>.hero h1{max-width:940px;font-size:clamp(44px,7vw,82px);line-height:1.015;letter-spacing:-.067em;margin:24px auto 20px}
+body:has(.mindora-atmosphere) main>.hero>p{max-width:690px;font-size:clamp(16px,1.8vw,19px);line-height:1.8;color:#aebbd2}
+body:has(.mindora-atmosphere) .preview{max-width:980px;margin:42px auto 0;padding:19px;border-radius:25px!important}
+body:has(.mindora-atmosphere) .previewgrid{gap:16px;padding-top:16px}
+body:has(.mindora-atmosphere) .mockcard{padding:clamp(20px,3vw,30px);border-radius:18px}
+body:has(.mindora-atmosphere) .mindora-command-center{max-width:1120px;margin:0 auto 34px;padding:clamp(28px,5vw,58px);border:1px solid var(--mx-line);border-radius:28px;background:linear-gradient(135deg,rgba(18,31,53,.92),rgba(10,15,30,.94));box-shadow:var(--mx-shadow)}
+body:has(.mindora-atmosphere) #ai-study,body:has(.mindora-atmosphere) #study-planner,body:has(.mindora-atmosphere) #features,body:has(.mindora-atmosphere) #how{max-width:1120px;margin:0 auto;padding-top:clamp(54px,7vw,86px);padding-bottom:clamp(30px,4vw,48px)}
+body:has(.mindora-atmosphere) .sectionhead{max-width:760px;margin-bottom:34px}
+body:has(.mindora-atmosphere) .sectionhead h2{font-size:clamp(30px,4vw,46px)}
+body:has(.mindora-atmosphere) .studytool{padding:clamp(20px,3vw,34px);border-radius:24px!important}
+body:has(.mindora-atmosphere) .features,body:has(.mindora-atmosphere) .how{gap:18px}
+body:has(.mindora-atmosphere) .feature,body:has(.mindora-atmosphere) .step{padding:25px}
+body:has(.mindora-atmosphere) .cta{padding:clamp(28px,5vw,54px);border-radius:26px!important}
+@media(max-width:900px){.mindora-nav-links{gap:12px}.mindora-nav-links a{font-size:12px}}
+@media(max-width:760px){
+ body:has(.mindora-atmosphere) .wrap{width:calc(100% - 28px)}
+ body:has(.mindora-atmosphere) nav[aria-label="Main navigation"]{min-height:68px;gap:12px}
+ .mindora-nav-links{display:none}
+ body:has(.mindora-atmosphere) main>.hero{padding:54px 0 42px}
+ body:has(.mindora-atmosphere) main>.hero h1{font-size:clamp(40px,11vw,58px);letter-spacing:-.06em}
+ body:has(.mindora-atmosphere) .preview{margin-top:28px;padding:12px}
+ body:has(.mindora-atmosphere) .mindora-command-center{border-radius:21px;padding:24px 18px}
+ body:has(.mindora-atmosphere) #ai-study,body:has(.mindora-atmosphere) #study-planner,body:has(.mindora-atmosphere) #features,body:has(.mindora-atmosphere) #how{padding-top:48px}
+}
+@media(max-width:420px){.mindora-auth-cta{padding:9px 11px;font-size:12px}}
