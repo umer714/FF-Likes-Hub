@@ -57,3 +57,36 @@ body.mx-rebuilt .secondary{border:1px solid var(--mx-line)!important;background:
 body.mx-rebuilt .foot{color:#8992a5!important}
 @media(max-width:760px){body.mx-rebuilt .wrap{width:calc(100% - 28px)}body.mx-rebuilt .mindora-nav-links{display:none!important}body.mx-rebuilt main{padding:34px 0 90px}body.mx-rebuilt main article{width:calc(100% - 28px);padding:23px}body.mx-rebuilt .layout{grid-template-columns:1fr!important;gap:24px!important;margin:28px auto!important}body.mx-rebuilt .pitch{display:none!important}body.mx-rebuilt .mindora-mobile-dock a{font-size:8px!important}body.mx-rebuilt .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.mx-rebuilt .grid .span-12,body.mx-rebuilt .grid .span-7,body.mx-rebuilt .grid .span-5{grid-column:1/-1!important}}
 @media(max-width:420px){body.mx-rebuilt .grid{grid-template-columns:1fr!important}body.mx-rebuilt .mindora-mobile-dock{bottom:7px!important}body.mx-rebuilt .mindora-mobile-dock a{padding-inline:3px!important}}
+
+/* Auth components, shared across sign-in and account states */
+body.mx-rebuilt .topbar{width:min(1120px,calc(100% - 48px));height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--mx-line)}
+body.mx-rebuilt .eyebrow{display:inline-flex;color:#c4b7ff;font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+body.mx-rebuilt .pitch .gradient{color:#b9aaff}
+body.mx-rebuilt .benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+body.mx-rebuilt .benefit{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid var(--mx-line);border-radius:12px;background:#ffffff05;font-size:12px}
+body.mx-rebuilt .benefit i{font-style:normal;color:#c3b5ff;font-size:17px}
+body.mx-rebuilt .cardhead p{color:var(--mx-muted);font-size:13px}
+body.mx-rebuilt .field{margin:15px 0}
+body.mx-rebuilt .field label{display:block;margin-bottom:7px;color:#d8dbea;font-size:12px;font-weight:700}
+body.mx-rebuilt .inputwrap{display:flex;gap:8px}
+body.mx-rebuilt .inputwrap input{flex:1;min-width:0}
+body.mx-rebuilt .toggle{border:1px solid var(--mx-line);border-radius:10px;background:#ffffff08;color:#e9e9f5;padding:0 12px}
+body.mx-rebuilt .forgot-row{text-align:right;margin:6px 0 14px}
+body.mx-rebuilt .forgot-row button,body.mx-rebuilt .switch-row button{border:0;background:none;color:#c4b7ff;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
+body.mx-rebuilt #authSubmit{width:100%;cursor:pointer}
+body.mx-rebuilt .switch-row{display:flex;justify-content:center;gap:6px;margin:20px 0 10px;color:var(--mx-muted);font-size:12px}
+body.mx-rebuilt .fineprint{font-size:10px;line-height:1.7;color:#858da0;text-align:center}
+body.mx-rebuilt .fineprint a{color:#c4b7ff}
+body.mx-rebuilt .auth-notice{display:none;padding:12px;border-radius:10px;margin:12px 0;font-size:12px;line-height:1.6}
+body.mx-rebuilt .auth-notice.show{display:block}
+body.mx-rebuilt .auth-notice.warning{background:#b98b3418;border:1px solid #d9ad4b55;color:#f3dba3}
+body.mx-rebuilt .auth-notice.error{background:#b84c5c18;border:1px solid #d96a7a55;color:#ffc6ce}
+body.mx-rebuilt .auth-notice.success{background:#b9aaff16;border:1px solid #b9aaff55;color:#e4ddff}
+body.mx-rebuilt .account-panel{text-align:center}
+body.mx-rebuilt .account-avatar{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 15px;border-radius:18px;background:linear-gradient(145deg,#cbbdff,#8daeff);color:#111;font:800 24px Manrope}
+body.mx-rebuilt .account-actions{display:grid;gap:10px;margin-top:22px}
+body.mx-rebuilt .account-actions button{width:100%;cursor:pointer}
+body.mx-rebuilt .account-email{color:#e4e4f2;font-weight:700}
+body.mx-rebuilt .account-status{color:var(--mx-muted);font-size:12px}
+body.mx-rebuilt .foot{padding:25px 0 30px;text-align:center;color:#7f8798;font-size:10px;letter-spacing:1.4px}
+@media(max-width:760px){body.mx-rebuilt .topbar{width:calc(100% - 28px)}body.mx-rebuilt .benefits{grid-template-columns:1fr}body.mx-rebuilt .layout{width:calc(100% - 28px)!important}body.mx-rebuilt .card{padding:22px!important}}
