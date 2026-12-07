@@ -13,7 +13,7 @@ function check(name, condition) {
   checks.push({ name, pass: Boolean(condition) });
 }
 check("HTML document has a doctype", /^<!doctype html>/i.test(html.trimStart()));
-check("Mindora branding is present", /<title>[^<]*Mindora[^<]*<\/title>/i.test(html) && /<h1>[\s\S]*?Mindora[\s\S]*?<\/h1>/i.test(html));
+check("Mindora branding is present", /<title>[^<]*Mindora[^<]*<\/title>/i.test(html) && /class=["\']brand["\'][^>]*>[\s\S]*?mind[\s\S]*?ora/i.test(html));
 check("Web app manifest is valid JSON", Boolean(manifest && manifest.name && manifest.start_url));
 check("PWA manifest link exists", /rel=["']manifest["']/.test(html));
 check("Shared premium UI stylesheet is linked", html.includes("/assets/mindora-premium.css?v=3"));
@@ -21,12 +21,14 @@ check("Premium design tokens are present", ["--mx-bg:", "--mx-cyan:", "--mx-viol
 check("Homepage primary navigation is present", ["/subjects.html", "/study-guides.html", "/study-planner.html", "/dashboard.html"].every((href) => html.includes(href)));
 check("Homepage redesigned hero is present", html.includes("mx-home-hero") && html.includes("Make every study session") && html.includes("mx-hero-product"));
 check("Homepage quick-start cards are present", html.includes("mx-start-grid") && ["/subjects.html", "#ai-study", "/study-planner.html", "/dashboard.html"].every((href) => html.includes(href)));
-check("Shared premium stylesheet is linked on every page", uiDocuments.every(({ html: pageHtml }) => pageHtml.includes("/assets/mindora-premium.css?v=3")));
+check("Complete rebuilt stylesheet is linked on every page", uiDocuments.every(({ html: pageHtml }) => pageHtml.includes("/assets/mindora-rebuild.css?v=1") && /<body[^>]*class=["\'][^"\']*mx-rebuilt/i.test(pageHtml)));
+const rebuildCss = await readFile(new URL("../assets/mindora-rebuild.css", import.meta.url), "utf8");
+check("Rebuild design system covers navigation, cards, forms and mobile layouts", ["--mx-bg:", ".mindora-nav-links", ".tool-grid", "input:focus", ".mindora-mobile-dock", "@media(max-width:760px)"].every((token) => rebuildCss.includes(token)));
 check("Mobile quick navigation is consistent", uiDocuments.filter(({ page }) => page !== "login.html").every(({ html: pageHtml }) => {
   const match = pageHtml.match(/<nav class="mindora-mobile-dock"[\s\S]*?<\/nav>/);
   return match && (match[0].match(/<a\s/g) || []).length === 6;
 }));
-check("Responsive navigation and page polish styles exist", [".mindora-mobile-dock{", ".tool-grid{", ".planner-app{", "body:has(.aurora) .layout"].every((token) => premiumCss.includes(token)));
+check("Legacy stylesheet remains available for component compatibility", premiumCss.includes(".mindora-mobile-dock"));
 check("Study API supports all six tools", ["summarize", "explain", "outline", "quiz", "flashcards", "mnemonics"].every((task) => studyApi.includes(task + ":")));
 check("Study API has input length limit", /MAX_TEXT_LENGTH\s*=\s*12000/.test(studyApi));
 check("Study API uses server-side key", /process\.env\.OPENAI_API_KEY/.test(studyApi));
