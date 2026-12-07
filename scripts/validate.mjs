@@ -21,9 +21,11 @@ check("Premium design tokens are present", ["--mx-bg:", "--mx-cyan:", "--mx-viol
 check("Homepage primary navigation is present", ["/subjects.html", "/study-guides.html", "/study-planner.html", "/dashboard.html"].every((href) => html.includes(href)));
 check("Homepage redesigned hero is present", html.includes("mx-home-hero") && html.includes("Make every study session") && html.includes("mx-hero-product"));
 check("Homepage quick-start cards are present", html.includes("mx-start-grid") && ["/subjects.html", "#ai-study", "/study-planner.html", "/dashboard.html"].every((href) => html.includes(href)));
-check("Complete rebuilt stylesheet is linked on every page", uiDocuments.every(({ html: pageHtml }) => pageHtml.includes("/assets/mindora-rebuild.css?v=1") && /<body[^>]*class=["\'][^"\']*mx-rebuilt/i.test(pageHtml)));
+check("Complete rebuilt stylesheet is linked on every page", uiDocuments.every(({ html: pageHtml }) => pageHtml.includes("/assets/mindora-rebuild.css?v=2") && /<body[^>]*class=["\'][^"\']*mx-rebuilt/i.test(pageHtml)));
 const rebuildCss = await readFile(new URL("../assets/mindora-rebuild.css", import.meta.url), "utf8");
 check("Rebuild design system covers navigation, cards, forms and mobile layouts", ["--mx-bg:", ".mindora-nav-links", ".tool-grid", "input:focus", ".mindora-mobile-dock", "@media(max-width:760px)"].every((token) => rebuildCss.includes(token)));
+check("Mobile navigation stays horizontally scrollable and touch-friendly", rebuildCss.includes("repeat(6,minmax(64px,1fr))") && rebuildCss.includes("overflow-x:auto"));
+check("Compact auth and planner utility buttons keep quiet styling", rebuildCss.includes(".forgot-row button") && rebuildCss.includes(".plan-item button"));
 check("Mobile quick navigation is consistent", uiDocuments.filter(({ page }) => page !== "login.html").every(({ html: pageHtml }) => {
   const match = pageHtml.match(/<nav class="mindora-mobile-dock"[\s\S]*?<\/nav>/);
   return match && (match[0].match(/<a\s/g) || []).length === 6;
