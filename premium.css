@@ -287,3 +287,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .search-empty{display:grid;gap:5px;padding:24px 14px;text-align:center;color:#26324a}
 .search-empty span{font-size:11px;color:#8490a4}
 @media(max-width:600px){.global-search-results{right:0;top:calc(100% + 10px);width:min(420px,calc(100vw - 28px));max-height:68vh}.search-result{min-height:55px}.search-result-kind{font-size:7px}}
+
+
+/* Study planner — structured goals, deadlines and completion workflow. */
+.planner-intro{margin-bottom:18px}
+.planner-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.planner-board{display:grid;gap:22px;margin-top:30px}
+.planner-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.planner-summary>div{display:grid;gap:6px;padding:16px;border:1px solid #e2e8f1;border-radius:14px;background:#fff}
+.planner-summary span,.planner-task-meta,.planner-task-date{font-size:10px;color:#7d899e}
+.planner-summary b{font:700 25px 'Manrope',sans-serif;color:#202c43}
+.planner-progress-line{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:11px;color:#6f7c92}
+.planner-progress-line .progress-track{grid-column:1/-1}
+.planner-task-group{display:grid;gap:11px}
+.planner-task-group>h3{display:flex;justify-content:space-between;align-items:center;margin:0;color:#28344b;font:700 15px 'Manrope',sans-serif}
+.planner-task-group>h3 span{font:600 10px 'DM Sans',sans-serif;color:#8490a4}
+.planner-task{padding:17px;border:1px solid #e2e8f1;border-radius:15px;background:#fff}
+.planner-task.is-complete{background:#f8f9fc;opacity:.82}
+.planner-task-top,.planner-task-meta,.planner-task-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.planner-priority{padding:4px 8px;border-radius:6px;background:#f0f2f8;color:#68758d;font-size:8px;font-weight:800;letter-spacing:.08em}
+.priority-high{background:#eef3ff;color:#405eac}.priority-urgent{background:#fff0f0;color:#b64c58}
+.planner-task h3{margin:11px 0 5px;font:700 15px 'Manrope',sans-serif;color:#202c43}
+.planner-task p{margin:0 0 10px;font-size:12px;line-height:1.6;color:#718097;white-space:pre-wrap}
+.planner-task-meta{justify-content:flex-start;margin:10px 0 13px}
+.planner-task-actions{justify-content:flex-start;border-top:1px solid #edf0f5;padding-top:12px}
+.planner-task-actions button{font-size:10px;min-height:34px}
+@media(max-width:650px){.planner-form-grid{grid-template-columns:1fr}.planner-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.planner-task-actions{gap:7px}.planner-task-actions button{flex:1}}
