@@ -3,8 +3,8 @@
   "short_name": "Mindora",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090b16",
-  "theme_color": "#090b16",
+  "background_color": "#f3f5fa",
+  "theme_color": "#f3f5fa",
   "description": "A connected learning space for school subjects, exam preparation and study tools.",
   "icons": [
     {
