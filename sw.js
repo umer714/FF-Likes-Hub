@@ -1,4 +1,4 @@
-const CACHE="mindora-platform-v20";
+const CACHE="mindora-platform-v21";
 const ASSETS=[
   "/","/index.html","/styles.css","/premium.css","/app.js","/curriculum.js",
   "/lesson-packs.js","/school-lesson-packs.js","/school-lesson-packs-2.js",
@@ -20,5 +20,5 @@ self.addEventListener("fetch",event=>{
   event.respondWith(fetch(event.request).then(response=>{
     if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
     return response;
-  }).catch(()=>caches.match(event.request).then(response=>response||caches.match("/")));
+  }).catch(()=>caches.match(event.request).then(response=>response||caches.match("/"))));
 });
