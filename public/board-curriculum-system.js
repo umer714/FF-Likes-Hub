@@ -21,7 +21,7 @@
       academicSession:"2026-27",sourceType:"NCC / Federal school curriculum for Grades I-VIII; FBISE syllabus, scheme, SLOs and model papers for SSC Grades IX-X",
       urls:["https://ncc.gov.pk/","https://www.mofept.gov.pk/","https://fbise.edu.pk/syllabus.php","https://fbise.edu.pk/curriculum_model_paper.php"],
       gradeSources:{
-        primary:{authority:"National Curriculum Council / Ministry of Federal Education",sourceType:"National Curriculum of Pakistan and Federal school curriculum, Grades I-V",urls:["https://ncc.gov.pk/","https://www.mofept.gov.pk/"],note:"For Grades I-V, use the applicable National Curriculum of Pakistan subject standards and Federal school textbook edition. FBISE is not the primary-grade examination authority; do not label these chapters as an FBISE SSC syllabus."},
+        primary:{authority:"National Curriculum Council / Ministry of Federal Education",sourceType:"New National Curriculum of Pakistan (NNCP 2026), Grades I-V",urls:["https://ncc.gov.pk/","https://www.mofept.gov.pk/"],note:"For Grades I-V, use the approved NNCP 2026 subject standards and applicable Federal school textbook edition. FBISE is not the primary-grade examination authority; do not label these chapters as an FBISE SSC syllabus."},
         middle:{authority:"National Curriculum Council / Federal Directorate of Education",sourceType:"Federal middle-school curriculum and subject assessment frameworks, Grades VI-VIII",urls:["https://ncc.gov.pk/","https://www.mofept.gov.pk/"],note:"Use the latest approved subject curriculum, SLOs and assessment framework for Grades VI-VIII. Treat draft documents as drafts until an approved/current version is confirmed."},
         secondary:{authority:"Federal Board of Intermediate and Secondary Education (FBISE)",sourceType:"FBISE SSC-I / SSC-II syllabus, revised scheme, model papers and textbook notices",urls:["https://fbise.edu.pk/syllabusSSC-I.php","https://fbise.edu.pk/syllabusSSC-II.php","https://fbise.edu.pk/curriculum_model_paper.php","https://fbise.edu.pk/allpaper.php"],note:"For Grades IX-X, use the applicable FBISE SSC scheme, subject syllabus/SLOs, assessment framework, model papers and current textbook notice. Confirm cohort and examination-year changes before claiming complete coverage."}
       },
@@ -33,8 +33,21 @@
     C.boardRegistry[name]={...old,...p,status:name==="Punjab Boards"?"official-textbook-library":"official-index"};
   });
   C.primarySchoolBoards=primarySchoolBoards;
+  C.boardTopicMaps={
+    "Federal Board (FBISE)":{
+      source:{title:"New National Curriculum of Pakistan 2026 — Mathematics Grades I-V",authority:"National Curriculum Council Wing, Ministry of Federal Education & Professional Training",url:"https://ncc.gov.pk/SiteImage/Misc/files/Maths%20Grade%20%28I-V%29.pdf",session:"NNCP 2026",status:"official-slo-map"},
+      grades:{
+        1:{Mathematics:["Counting up to 100","Writing numerals to 20","Place value: tens and ones","Before, after and between","Comparing and ordering numbers","Ordinal numbers (1st–10th)","Skip counting in 2s, 3s and 5s","Addition and subtraction stories","Addition to 20","Subtraction to 20 and mental strategies","Pakistani coins and notes up to Rs.100","Comparing length and mass","Telling time to the hour","Days of the week and daily routines","Position and directions","Identifying and sorting 2-D shapes"]},
+        2:{Mathematics:["Counting up to 1,000","Writing numbers to 100","Place value: hundreds, tens and ones","Comparing and ordering numbers to 100","Ordinal numbers (11th–20th)","Repeating number and shape patterns","Addition and subtraction to 100","Mental addition and subtraction strategies","Total value and comparison of money","Equivalent coin and note combinations","Measuring length, mass and capacity","Time to five-minute intervals","Solar and Islamic calendar months","2-D and 3-D shapes","Straight and curved lines"]},
+        3:{Mathematics:["Numbers up to 10,000","Writing numbers to 1,000","Place value to 1,000","Comparing and ordering numbers","Rounding to the nearest 10 and 100","Even and odd numbers","Roman numerals to 20","Number patterns and rules","Addition and subtraction to 1,000","Estimation of sums and differences","Multiplication as repeated addition","Fractions: halves, thirds and quarters","Proper and improper fractions","Standard units of length, mass and capacity","Time using a.m. and p.m.","Adding and subtracting hours","Solar and Islamic calendar dates","Collecting and organizing data","Tally charts and picture graphs"]},
+        4:{Mathematics:["Numbers up to 100,000","Writing numbers to 10,000","Place value to 10,000","Comparing and ordering numbers","Rounding to the nearest 1,000","Increasing and decreasing patterns","Estimating sums and differences","Multiplication facts for 6, 7, 8 and 9","Multiplying two-digit by one-digit numbers","Division of two-digit by one-digit numbers","Factors and multiples","Prime and composite numbers","Mixed numbers","Addition and subtraction of fractions","Time in 12-hour and 24-hour formats","Addition and subtraction of time","Years, months, weeks and days","Carroll diagrams"]},
+        5:{Mathematics:["Number sequences and pattern rules","Multiplying three-digit by two-digit numbers","Multiplying by 10, 100 and 1,000","Division up to three-digit dividends","Mental multiplication and division strategies","Order of operations (DMAS)","International currencies and money problems","Expenses, savings and value-for-money decisions","Square and cube numbers","Prime factorization","Equivalent and compared fractions","Addition and subtraction of unlike fractions","Multiplication and division of fractions","Decimals to two decimal places","Percentages and conversions","Time intervals","Converting hours, minutes and seconds","Straight and reflex angles","Perimeter and area","Data representation and interpretation"]}
+      }
+    }
+  };
+
   C.schoolContentSystem={
-    version:"1.1.0",
+    version:"1.2.0",
     coverageGrades:Array.from({length:10},(_,i)=>i+1),
     primaryBoards:primarySchoolBoards,
     contentStatus:{
