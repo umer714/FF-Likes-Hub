@@ -112,7 +112,7 @@ function openTopic(path,subject,topic,board,grade){
   const renderQuiz=()=>{
    if(finished)return;
    const q=questions[qIndex];
-   stage.innerHTML='<div class="quiz-progress"><span>QUESTION '+(qIndex+1)+' OF '+questions.length+'</span><span>'+Math.round(qIndex/questions.length*100)+'% complete</span></div><div class="progress-track"><i style="width:'+((qIndex+1)/questions.length*100)+'%"></i></div><h3 class="quiz-question">'+safe(q.q)+'</h3><div class="quiz-options">'+q.options.map((o,i)=>'<button type="button" class="quiz-option '+(selected===i?'is-selected':'')+'" data-quiz-option="'+i+'"><span>'+String.fromCharCode(65+i)+'</span>'+safe(o)+'</button>').join("")+'</div><div class="quiz-actions"><button class="primary-action" id="quizSubmit" '+(selected<0?'disabled':'')+'>Check answer</button></div><div id="quizFeedback" aria-live="polite"></div>';
+   stage.innerHTML='<div class="quiz-progress"><span>QUESTION '+(qIndex+1)+' OF '+questions.length+'</span><span>'+Math.round(qIndex/questions.length*100)+'% complete</span></div><div class="progress-track"><i style="width:'+((qIndex+1)/questions.length*100)+'%"></i></div><h3 class="quiz-question">'+safe(q.q)+'</h3><div class="quiz-options">'+q.options.map((o,i)=>'<button type="button" class="quiz-option '+(selected===i?'is-selected':'')+'" data-quiz-option="'+i+'" '+(answered?'disabled':'')+'><span>'+String.fromCharCode(65+i)+'</span>'+safe(o)+'</button>').join("")+'</div><div class="quiz-actions"><button class="primary-action" id="quizSubmit" '+(selected<0||answered?'disabled':'')+'>Check answer</button></div><div id="quizFeedback" aria-live="polite"></div>';
    stage.querySelectorAll("[data-quiz-option]").forEach(b=>b.onclick=()=>{selected=+b.dataset.quizOption;renderQuiz()});
    $("#quizSubmit").onclick=()=>{
     if(selected<0||answered)return;answered=true;
@@ -120,7 +120,7 @@ function openTopic(path,subject,topic,board,grade){
     answers.push({question:q.q,chosen:q.options[selected],correctAnswer:q.options[q.answer],isCorrect:correct,why:q.why});
     const feedback=$("#quizFeedback");
     feedback.innerHTML='<div class="quiz-feedback '+(correct?'is-correct':'is-wrong')+'"><b>'+(correct?'Correct!':'Not quite — review this concept.')+'</b><p>'+safe(q.why)+'</p><button class="primary-action" id="quizNext">'+(qIndex===questions.length-1?'Finish practice':'Next question')+'</button></div>';
-    $("#quizNext").onclick=()=>{qIndex++;selected=-1;if(qIndex<questions.length)renderQuiz();else finishQuiz()};
+    $("#quizNext").onclick=()=>{qIndex++;selected=-1;answered=false;if(qIndex<questions.length)renderQuiz();else finishQuiz()};
    };
   };
   const finishQuiz=()=>{
