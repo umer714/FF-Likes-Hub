@@ -143,7 +143,7 @@ function openTopic(path,subject,topic,board,grade){
    store.set("mindora-revision-queue",retainedQueue);
    stage.innerHTML='<div class="quiz-result"><span class="workspace-label-mini">PRACTICE COMPLETE</span><strong>'+score+' / '+questions.length+'</strong><p>'+Math.round(score/questions.length*100)+'% correct. '+(score===questions.length?'Excellent recall.': 'Review the explanations and saved mistakes below.')+'</p><button class="primary-action" id="quizRetry">Try again</button></div>';
    const mistakeList=$("#topicMistakes");mistakeList.innerHTML=answers.filter(x=>!x.isCorrect).map(x=>'<article class="study-mistake"><b>'+safe(x.question)+'</b><p>Your answer: '+safe(x.chosen)+' · Correct: '+safe(x.correctAnswer)+'</p></article>').join("")||'<p class="workspace-empty">No mistakes in this attempt.</p>';
-   const rev=$("#topicRevision");rev.innerHTML=[1,3,7].map((days,i)=>{const due=new Date(now);due.setDate(due.getDate()+days);return '<article class="study-review"><b>Review due: '+safe(due.toLocaleDateString())+'</b><p>'+["Quick recall review","Second spaced review","One-week retention check"][i]+'</p></article>'}).join("");
+   const rev=$("#topicRevision");rev.innerHTML=reviewPlan.map((days,i)=>{const due=new Date(now);due.setDate(due.getDate()+days);return '<article class="study-review"><b>Review due: '+safe(due.toLocaleDateString())+'</b><p>'+reviewLabels[i]+' · '+days+' days after this attempt</p></article>'}).join("");
    $("#quizRetry").onclick=()=>{qIndex=0;selected=-1;answers=[];finished=false;renderQuiz()};
   };
   renderQuiz();
