@@ -153,9 +153,16 @@ window.MINDORA_CURRICULUM = (() => {
       10:["Quranic guidance","Hadith and practical application","Worship and social responsibilities","Seerah and Islamic civilisation"]
     }
   };
+  const examSources = {
+    MDCAT:{authority:"Pakistan Medical & Dental Council (PMDC)",status:"official-syllabus-index",urls:["https://www.pmdc.pk/Publication/Syllabus"],note:"Use the latest PMDC syllabus and notice for the applicable test year. The topic map in Mindora is a study outline, not a substitute for the current official syllabus."},
+    ECAT:{authority:"University of Engineering and Technology (UET) Lahore",status:"official-test-information",urls:["https://ecat.uet.edu.pk/general/ecat"],note:"This reference is for UET Lahore ECAT. Subject combinations and test details must be checked for the current admission cycle and target institution."},
+    ISSB:{authority:"Inter Services Selection Board (ISSB)",status:"official-selection-information",urls:["https://www.issb.gov.pk/selection-system"],note:"ISSB describes its selection system as flexible and subject to change. Mindora offers educational practice and self-reflection, not an official scoring guide."},
+    CA:{authority:"The Institute of Chartered Accountants of Pakistan (ICAP)",status:"official-qualification-route",urls:["https://icap.org.pk/learn-about-ca/entry-routes/full-time-scheme/"],note:"Choose the applicable ICAP route and current syllabus. Paper names and exemptions can vary by route and policy."},
+    CSS:{authority:"Federal Public Service Commission (FPSC)",status:"official-syllabus-index",urls:["https://www.fpsc.gov.pk/Syllabuses"],note:"Use the current FPSC CSS syllabus, rules and notices. Optional subjects and exam-cycle requirements must be confirmed from FPSC."}
+  };
   const learningTemplate = {
     sections:["Learning objectives","Simple explanation","Key definitions","Step-by-step concept breakdown","Worked examples","Common misconceptions","Practice questions","MCQs with explained answers","Quick revision summary"],
     contentPolicy:"Only show authored learning material after subject-matter review and source attribution. Never invent official syllabus coverage."
   };
-  return {version:"0.3.0",grades,schoolSubjects,boardRegistry,examTracks,schoolTopicMaps,learningTemplate};
+  return {version:"0.4.0",grades,schoolSubjects,boardRegistry,examTracks,examSources,schoolTopicMaps,learningTemplate};
 })();
