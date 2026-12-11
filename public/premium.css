@@ -270,3 +270,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .focus-controls{grid-template-columns:minmax(150px,1fr) auto minmax(250px,1.3fr)}
 .focus-foot{border-top:1px solid #e0e5ef}
 @media(max-width:760px){.focus-controls{grid-template-columns:1fr}.focus-clock{text-align:left}.focus-buttons{justify-content:flex-start}}
+
+
+/* Unified learning search — curriculum-aware command palette. */
+.topbar-actions{position:relative}
+.global-search-results{position:absolute;right:66px;top:calc(100% + 12px);width:min(480px,calc(100vw - 34px));max-height:min(70vh,560px);overflow:auto;z-index:80;padding:10px;border:1px solid #dfe5ef;border-radius:18px;background:rgba(255,255,255,.98);box-shadow:0 24px 70px rgba(26,39,66,.18);backdrop-filter:blur(18px)}
+.search-panel-heading{display:flex;justify-content:space-between;align-items:center;padding:9px 11px 12px;color:#78849a;font-size:9px;font-weight:800;letter-spacing:.13em}
+.search-panel-heading span{font-size:10px;letter-spacing:0;font-weight:600}
+.search-result{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 11px;border:0;border-radius:12px;background:transparent;text-align:left;cursor:pointer;color:#202c43;transition:background .15s ease}
+.search-result:hover,.search-result.is-active{background:#f1f3fb}
+.search-result-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #e3e7f1;border-radius:11px;background:#f7f8fc;color:#5148c8;font-size:16px}
+.search-result-copy{display:grid;gap:3px;min-width:0;flex:1}
+.search-result-copy b{font-size:12px;font-weight:750;white-space:normal}
+.search-result-copy small{font-size:10px;color:#8490a4;white-space:normal}
+.search-result-kind{font-size:8px;font-weight:800;letter-spacing:.1em;color:#8a91a3}
+.search-empty{display:grid;gap:5px;padding:24px 14px;text-align:center;color:#26324a}
+.search-empty span{font-size:11px;color:#8490a4}
+@media(max-width:600px){.global-search-results{right:0;top:calc(100% + 10px);width:min(420px,calc(100vw - 28px));max-height:68vh}.search-result{min-height:55px}.search-result-kind{font-size:7px}}
