@@ -236,6 +236,7 @@ function openDashboard(){
  const focusKey="mindora-focus-timer",focusSessions=store.get("mindora-focus-sessions",[]);
  let focus=store.get(focusKey,{minutes:25,remaining:1500,running:false,endAt:null,startedAt:null});
  const todayKey=new Date().toDateString();
+ const getFocusStats=()=>{const items=store.get("mindora-focus-sessions",[]);return {items,today:items.filter(x=>new Date(x.completedAt).toDateString()===todayKey).reduce((n,x)=>n+(Number(x.minutes)||0),0)}};
  const todayMinutes=focusSessions.filter(x=>new Date(x.completedAt).toDateString()===todayKey).reduce((n,x)=>n+(Number(x.minutes)||0),0);
  const paintFocus=()=>{
   const left=focus.running?Math.max(0,Math.ceil((focus.endAt-Date.now())/1000)):Math.max(0,focus.remaining);
@@ -246,8 +247,8 @@ function openDashboard(){
   $("#focusDuration").disabled=focus.running;
   $("#focusStart").textContent=focus.remaining===focus.minutes*60?"Start focus":"Resume focus";
   $("#focusStatus").textContent=focus.running?"Focus session in progress":left===0?"Session complete — well done.":focus.startedAt?"Session paused.":"Ready when you are.";
-  $("#focusTodayMinutes").textContent=todayMinutes;
-  $("#focusSessionCount").textContent=focusSessions.length+" completed session"+(focusSessions.length===1?"":"s");
+  const stats=getFocusStats();$("#focusTodayMinutes").textContent=stats.today;
+  $("#focusSessionCount").textContent=stats.items.length+" completed session"+(stats.items.length===1?"":"s");
  };
  const persistFocus=()=>store.set(focusKey,focus);
  const finishFocus=()=>{
