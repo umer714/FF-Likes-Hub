@@ -313,3 +313,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .planner-task-actions{justify-content:flex-start;border-top:1px solid #edf0f5;padding-top:12px}
 .planner-task-actions button{font-size:10px;min-height:34px}
 @media(max-width:650px){.planner-form-grid{grid-template-columns:1fr}.planner-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.planner-task-actions{gap:7px}.planner-task-actions button{flex:1}}
+
+/* Actionable adaptive revision centre */
+.revision-meta{display:block;margin-top:5px;color:#8390a5;font-size:10px}
+.revision-history-strip{display:grid;gap:8px;margin-top:16px;padding:15px 16px;border:1px solid #e4e9f2;border-radius:14px;background:#f8faff}
+.revision-history-strip>b{font:700 12px "Manrope",sans-serif;color:#29364d}
+.revision-history-strip>span,.revision-history-strip small{font-size:10px;color:#7a879d}
+.revision-history-strip>div{display:grid;gap:5px}
+.dashboard-revision .dashboard-actions{flex-wrap:wrap;justify-content:flex-start}
+.dashboard-revision .dashboard-actions button{min-height:36px}
+@media(max-width:650px){.dashboard-revision .dashboard-actions button{flex:1 1 30%;padding-inline:8px}}
