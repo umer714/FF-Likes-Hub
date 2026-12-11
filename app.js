@@ -63,7 +63,7 @@ function openSubject(path,subject,topic="",board="Punjab Boards",grade=null){
  '<div class="curriculum-add"><label class="workspace-field"><span>ADD A CHAPTER OR TOPIC</span><input id="curriculumNewTopic" placeholder="Enter the exact chapter or topic title"></label><button class="primary-action" id="curriculumAddBtn">Add to my learning map</button></div></section>'+
  '<aside class="workspace-panel"><span class="workspace-label-mini">LEARNING FRAMEWORK</span><h3>Every topic will include</h3><ul class="workspace-tips">'+MINDORA_CURRICULUM.learningTemplate.sections.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul><div class="workspace-note">Detailed lesson packs are being added in verified batches. This list is the planned lesson structure, not a claim that every lesson is already written.</div></aside></div></div>';
  $("#courseBack").onclick=()=>{workspaceRoot.hidden=true;$(".content-wrap").hidden=false;workspaceRoot.dataset.mode="";window.scrollTo({top:0,behavior:"smooth"})};
- $("#courseTools").onclick=()=>openTool("brief",{path,subject,topic,board});
+ $("#courseTools").onclick=()=>openTool("brief",{path,subject,topic,board,grade});
  $("#curriculumAddBtn").onclick=()=>{const input=$("#curriculumNewTopic"),title=input.value.trim();if(!title)return;const a=store.get(customKey,[]);a.push({title,done:false});store.set(customKey,a);openSubject(path,subject,topic,board,grade)};
  workspaceRoot.querySelectorAll("[data-course-topic]").forEach(b=>b.onclick=()=>openTopic(path,subject,topicCards[+b.dataset.courseTopic].title,board,grade));
  if(topic){const match=topicCards.findIndex(t=>t.title.toLowerCase()===topic.toLowerCase());if(match>=0)openTopic(path,subject,topicCards[match].title,board,grade)}
@@ -129,8 +129,12 @@ function toolFormMarkup(id,preset){
 }
 function openTool(id,preset={}){
  const guide=toolGuides[id];if(!guide){openModal("Study tool","<div class='info-box'>This workspace is being prepared.</div>");return}
- closeModal();$(".content-wrap").hidden=true;workspaceRoot.hidden=false;workspaceRoot.innerHTML=workspaceShell(id,preset);workspaceRoot.dataset.tool=id;workspaceRoot.dataset.preset=JSON.stringify(preset);window.scrollTo({top:0,behavior:"smooth"});
- $("#workspaceBack").onclick=()=>{workspaceRoot.hidden=true;$(".content-wrap").hidden=false;window.scrollTo({top:0,behavior:"smooth"})};
+ let returnToCurriculum=null;
+ const previousMode=workspaceRoot.dataset.mode;
+ if(previousMode==="course")returnToCurriculum=()=>openSubject(preset.path,preset.subject,"",preset.board,preset.grade);
+ if(previousMode==="topic")returnToCurriculum=()=>openTopic(preset.path,preset.subject,preset.topic,preset.board,preset.grade);
+ closeModal();$(".content-wrap").hidden=true;workspaceRoot.hidden=false;workspaceRoot.dataset.mode="tool";workspaceRoot.innerHTML=workspaceShell(id,preset);workspaceRoot.dataset.tool=id;workspaceRoot.dataset.preset=JSON.stringify(preset);window.scrollTo({top:0,behavior:"smooth"});
+ $("#workspaceBack").onclick=()=>{if(returnToCurriculum){returnToCurriculum();window.scrollTo({top:0,behavior:"smooth"});return}workspaceRoot.hidden=true;$(".content-wrap").hidden=false;window.scrollTo({top:0,behavior:"smooth"})};
  $("#workspaceExport").onclick=()=>{const payload={tool:id,topics:store.get("workspace-topics-"+id,[]),entries:store.get("workspace-entries-"+id,[]),exportedAt:new Date().toISOString()};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));a.download="mindora-"+id+"-workspace.json";a.click();URL.revokeObjectURL(a.href)};
  const topicKey="workspace-topics-"+id;
  const renderTopics=()=>{const items=store.get(topicKey,[]);$("#workspaceTopicList").innerHTML=items.length?items.map((t,i)=>'<label class="workspace-topic '+(t.done?'is-done':'')+'"><input type="checkbox" data-topic="'+i+'" '+(t.done?'checked':'')+'><span>'+safe(t.title)+'</span><button type="button" data-topic-delete="'+i+'" aria-label="Remove topic">×</button></label>').join(""):'<p class="workspace-empty">No topics added yet. Add chapters from your syllabus.</p>';workspaceRoot.querySelectorAll("[data-topic]").forEach(c=>c.onchange=()=>{const a=store.get(topicKey,[]);a[+c.dataset.topic].done=c.checked;store.set(topicKey,a);openTool(id,preset)});workspaceRoot.querySelectorAll("[data-topic-delete]").forEach(b=>b.onclick=()=>{const a=store.get(topicKey,[]);a.splice(+b.dataset.topicDelete,1);store.set(topicKey,a);openTool(id,preset)});};
