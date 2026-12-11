@@ -133,7 +133,14 @@ function openTopic(path,subject,topic,board,grade){
    const attempts=store.get("mindora-quiz-attempts",[]);attempts.unshift(attempt);store.set("mindora-quiz-attempts",attempts);
    const mistakes=store.get("mindora-mistakes",[]);
    answers.filter(x=>!x.isCorrect).forEach(x=>mistakes.unshift({...x,id:"mistake-"+now.getTime()+"-"+Math.random().toString(36).slice(2),lessonId,path,subject,topic,createdAt:now.toISOString()}));store.set("mindora-mistakes",mistakes);
-   const queue=store.get("mindora-revision-queue",[]);[1,3,7].forEach((days,i)=>{const due=new Date(now);due.setDate(due.getDate()+days);queue.unshift({id:"revision-"+now.getTime()+"-"+i+"-"+Math.random().toString(36).slice(2),lessonId,path,subject,topic,dueAt:due.toISOString(),reason:["Quick recall review","Second spaced review","One-week retention check"][i],createdAt:now.toISOString()})});store.set("mindora-revision-queue",queue);
+   const queue=store.get("mindora-revision-queue",[]);
+   // Replace only pending reminders for this lesson so repeated quizzes do not flood the queue.
+   const retainedQueue=queue.filter(item=>item.lessonId!==lessonId);
+   const accuracy=Math.round(score/questions.length*100);
+   const reviewPlan=accuracy<50?[1,2,4]:accuracy<75?[1,3,7]:accuracy<90?[2,5,10]:[3,7,14];
+   const reviewLabels=["First recall check","Second spaced review","Long-term retention check"];
+   reviewPlan.forEach((days,i)=>{const due=new Date(now);due.setDate(due.getDate()+days);retainedQueue.unshift({id:"revision-"+now.getTime()+"-"+i+"-"+Math.random().toString(36).slice(2),lessonId,path,subject,topic,dueAt:due.toISOString(),intervalDays:days,accuracyAtScheduling:accuracy,reason:reviewLabels[i],createdAt:now.toISOString()})});
+   store.set("mindora-revision-queue",retainedQueue);
    stage.innerHTML='<div class="quiz-result"><span class="workspace-label-mini">PRACTICE COMPLETE</span><strong>'+score+' / '+questions.length+'</strong><p>'+Math.round(score/questions.length*100)+'% correct. '+(score===questions.length?'Excellent recall.': 'Review the explanations and saved mistakes below.')+'</p><button class="primary-action" id="quizRetry">Try again</button></div>';
    const mistakeList=$("#topicMistakes");mistakeList.innerHTML=answers.filter(x=>!x.isCorrect).map(x=>'<article class="study-mistake"><b>'+safe(x.question)+'</b><p>Your answer: '+safe(x.chosen)+' · Correct: '+safe(x.correctAnswer)+'</p></article>').join("")||'<p class="workspace-empty">No mistakes in this attempt.</p>';
    const rev=$("#topicRevision");rev.innerHTML=[1,3,7].map((days,i)=>{const due=new Date(now);due.setDate(due.getDate()+days);return '<article class="study-review"><b>Review due: '+safe(due.toLocaleDateString())+'</b><p>'+["Quick recall review","Second spaced review","One-week retention check"][i]+'</p></article>'}).join("");
