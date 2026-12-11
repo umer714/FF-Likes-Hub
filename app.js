@@ -61,3 +61,6 @@ $("#menuToggle").onclick=()=>$("#sidebar").classList.toggle("open");
 $("#globalSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();$$(".path-card,.tool-card,.grade-card").forEach(el=>el.hidden=q&&!el.textContent.toLowerCase().includes(q));if(q){$("#crumbCurrent").textContent="Search results";}else{$$(".path-card,.tool-card,.grade-card").forEach(el=>el.hidden=false)}});
 $("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Escape"){e.target.value="";e.target.dispatchEvent(new Event("input"))}if(e.key==="Enter"){const q=e.target.value.toLowerCase();const found=$$(".path-card,.tool-card,.grade-card").find(el=>!el.hidden);if(found)found.click()}});
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
+// Keyboard-first navigation and mobile drawer refinement
+window.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#globalSearch").focus()}});
+$$(".side-nav .nav-link").forEach(link=>link.addEventListener("click",()=>$("#sidebar").classList.remove("open")));
