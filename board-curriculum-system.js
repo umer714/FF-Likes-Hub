@@ -34,7 +34,7 @@
   });
   C.primarySchoolBoards=primarySchoolBoards;
   C.schoolContentSystem={
-    version:"1.0.0",
+    version:"1.1.0",
     coverageGrades:Array.from({length:10},(_,i)=>i+1),
     primaryBoards:primarySchoolBoards,
     contentStatus:{
@@ -56,14 +56,30 @@
       "Chapter test and answer key","Sources and board alignment"
     ],
     boardAlignmentRules:[
-      "Keep Punjab and FBISE chapter maps separate.",
+      "Keep Punjab and Federal school curriculum maps separate; use FBISE as the examination authority for SSC Grades IX-X.",
       "Reuse a common concept lesson only when the learning outcomes genuinely overlap.",
       "Keep board-specific chapter order, terminology, practical work and assessment requirements separate.",
       "Never label a mapped topic as a complete lesson.",
-      "Never mark official coverage complete until the applicable session source is checked."
+      "Never mark official coverage complete until the applicable session source is checked.",
+      "Do not describe Federal Grades I-VIII as an FBISE-published SSC syllabus; use NCC / Federal school curriculum sources for those grades.",
+      "A lesson pack shared across boards is a concept resource, not proof that the chapter is officially mapped for both boards."
     ],
     sourcePolicy:"Use official curriculum and board notices for syllabus alignment. Write original explanations and questions; do not reproduce copyrighted textbook chapters.",
-    gradeBands:{primary:[1,2,3,4,5],middle:[6,7,8],secondary:[9,10]}
+    gradeBands:{primary:[1,2,3,4,5],middle:[6,7,8],secondary:[9,10]},
+    authorityBoundaries:{
+      "Punjab Boards":"PECTAA / Punjab textbook authorities provide the school curriculum and textbooks; relevant BISE notices govern secondary examinations.",
+      "Federal Board (FBISE)":"Grades I-VIII use the applicable NCC / Ministry of Federal Education / Federal school curriculum and approved textbooks. FBISE is the SSC examination authority for Grades IX-X."
+    },
+    boardCoverageMatrix:Object.fromEntries(primarySchoolBoards.map(board=>[board,Array.from({length:10},(_,i)=>{
+      const grade=i+1;
+      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:"chapter-map-pending",lessonStatus:"audit-required"};
+    })])),
+    verificationPolicy:{
+      sourceIndex:"Official authority source located; chapter-by-chapter review is still required.",
+      chapterMap:"Exact chapter titles and order checked against the selected grade, subject, medium and session.",
+      lesson:"Original lesson written and checked against the mapped learning outcomes.",
+      assessment:"Practice questions and answer key reviewed for accuracy and board fit."
+    }
   };
   window.MINDORA_BOARD_SYSTEM={profiles:boardProfiles,primarySchoolBoards,content:C.schoolContentSystem};
 })();
