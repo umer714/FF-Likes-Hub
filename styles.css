@@ -187,3 +187,28 @@
 .curriculum-topic-card>strong{white-space:nowrap}
 .curriculum-progress-summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
 @media(max-width:680px){.curriculum-topic-controls{grid-template-columns:1fr;gap:8px}.curriculum-topic-card{gap:10px}.curriculum-topic-card>strong{font-size:11px}}
+
+
+/* Interactive learning workflow — quiz, mistakes and spaced revision */
+.quiz-progress{display:flex;justify-content:space-between;gap:12px;margin:8px 0;color:var(--muted,#a4a9bc);font-size:11px;font-weight:700;letter-spacing:.08em}
+.quiz-question{font-size:clamp(18px,2.4vw,24px);line-height:1.45;margin:22px 0 16px}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left;border:1px solid rgba(150,155,190,.2);border-radius:13px;background:rgba(255,255,255,.025);color:inherit;cursor:pointer;transition:border-color .18s,background .18s}
+.quiz-option>span{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:9px;background:rgba(155,135,255,.13);font-size:12px;font-weight:800}
+.quiz-option.is-selected{border-color:#9b87ff;background:rgba(155,135,255,.12)}
+.quiz-option:disabled{opacity:.72;cursor:default}
+.quiz-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.quiz-feedback,.quiz-result{margin-top:16px;padding:18px;border:1px solid rgba(150,155,190,.2);border-radius:14px;background:rgba(255,255,255,.035)}
+.quiz-feedback p,.quiz-result p{color:var(--muted,#a4a9bc);line-height:1.65}
+.quiz-feedback.is-correct{border-color:rgba(111,190,168,.42)}
+.quiz-feedback.is-wrong{border-color:rgba(231,166,113,.42)}
+.quiz-result strong{display:block;font-size:36px;letter-spacing:-.04em;margin:8px 0}
+.study-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.study-record-grid>div{padding:16px;border:1px solid rgba(150,155,190,.17);border-radius:13px;background:rgba(255,255,255,.025)}
+.study-record-grid b,.study-record-grid span{display:block}
+.study-record-grid b{font-size:24px}
+.study-record-grid span,.study-mistake small{font-size:12px;color:var(--muted,#a4a9bc)}
+.study-mistake,.study-review{padding:14px 0;border-top:1px solid rgba(150,155,190,.15)}
+.study-mistake p,.study-review p{margin:7px 0;color:var(--muted,#a4a9bc);font-size:13px;line-height:1.55}
+.study-mistake .secondary-action,.study-review .secondary-action{margin-top:8px}
+@media(max-width:600px){.quiz-option{padding:12px}.study-record-grid{grid-template-columns:1fr}}
