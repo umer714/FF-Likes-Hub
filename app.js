@@ -43,7 +43,7 @@ function openPath(name){
  '<div class="action-row"><button class="primary-action" id="openSubject">Open curriculum space ↗</button></div>','PATHWAY / SUBJECT SELECTOR');
  $("#openSubject").onclick=()=>{const subject=$("#pathSubject").value,topic=$("#pathTopic").value.trim(),board=$("#pathBoard").value;if(!board){notify("Select your board or curriculum first.");return}const selected={path:name,subject,topic,board,grade};store.set("last-path",selected);openSubject(name,subject,topic,board,grade)};
 }
-function courseSource(path,board){
+function courseSource(path,board,grade=null){
  if(MINDORA_CURRICULUM.examTracks[path])return MINDORA_CURRICULUM.examSources[path]||{code:"exam",authority:"Relevant exam authority",status:"needs-current-notice",urls:[],note:"Use the current official examination notice to confirm the applicable syllabus."};
  if(path.startsWith("Class ")&&board==="Federal Board (FBISE)")return MINDORA_CURRICULUM.boardRegistry[board];
  if(path.startsWith("Class ")&&board==="Punjab Boards")return MINDORA_CURRICULUM.boardRegistry[board];
@@ -71,7 +71,7 @@ const examFocusText={
 function openSubject(path,subject,topic="",board="Punjab Boards",grade=null){
  closeModal();$(".content-wrap").hidden=true;workspaceRoot.hidden=false;
  const isExam=!!MINDORA_CURRICULUM.examTracks[path], track=isExam?MINDORA_CURRICULUM.examTracks[path]:null;
- const source=courseSource(path,board);
+ const source=courseSource(path,board,grade);
  const domainTopics=track?.domains?.[subject]||(grade?(MINDORA_CURRICULUM.schoolTopicMaps[subject]?.[grade]||[]):[]);
  const customKey="curriculum-topics-"+[board,path,subject].join("-");
  const customTopics=store.get(customKey,[]);
