@@ -39,14 +39,20 @@
       2:["English","Urdu","Mathematics","General Knowledge","Waqfiyat e Aama","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"],
       3:["English","Urdu","Mathematics","General Knowledge","Waqfiyat e Aama","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"],
       4:["English","Urdu","Mathematics","General Science","Muasharti Uloom / Social Studies","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"],
-      5:["English","Urdu","Mathematics","General Science","Muasharti Uloom / Social Studies","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"]
+      5:["English","Urdu","Mathematics","General Science","Muasharti Uloom / Social Studies","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"],
+      6:["English","Urdu","Mathematics","General Science","Computer Science","History","Geography","Islamiat","Tarjuma Tul Quran","Religious Education","Arabic"],
+      7:["English","Urdu","Mathematics","General Science","Computer Science","History","Geography","Islamiat","Tarjuma Tul Quran","Religious Education","Arabic"],
+      8:["English","Urdu","Mathematics","General Science","Computer Science","History","Geography","Islamiat","Tarjuma Tul Quran","Religious Education","Arabic"]
     },
     "Federal Board (FBISE)":{
       1:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat","Nazra Quran","Religious Education"],
       2:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat","Nazra Quran","Religious Education"],
       3:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat","Nazra Quran","Religious Education"],
       4:["English","Urdu","Mathematics","Science","Social Studies","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat","Nazra Quran","Religious Education"],
-      5:["English","Urdu","Mathematics","Science","Social Studies","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat","Nazra Quran","Religious Education"]
+      5:["English","Urdu","Mathematics","Science","Social Studies","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat","Nazra Quran","Religious Education"],
+      6:["English","Urdu","Mathematics","General Science","Computer Science","History","Geography","Islamiat","Religious Education"],
+      7:["English","Urdu","Mathematics","General Science","Computer Science","History","Geography","Islamiat","Religious Education"],
+      8:["English","Urdu","Mathematics","General Science","Computer Science","History","Geography","Islamiat","Religious Education"]
     }
   };
   C.boardTopicMaps={
@@ -63,7 +69,7 @@
   };
 
   C.schoolContentSystem={
-    version:"1.3.1",
+    version:"1.3.2",
     coverageGrades:Array.from({length:10},(_,i)=>i+1),
     primaryBoards:primarySchoolBoards,
     contentStatus:{
@@ -101,7 +107,7 @@
     },
     boardCoverageMatrix:Object.fromEntries(primarySchoolBoards.map(board=>[board,Array.from({length:10},(_,i)=>{
       const grade=i+1;
-      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:"chapter-map-pending",lessonStatus:"audit-required"};
+      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:board==="Federal Board (FBISE)"&&grade<=5?"partial-subject-maps":"chapter-map-pending",mappedSubjects:board==="Federal Board (FBISE)"&&grade<=5?["Mathematics"]:[],lessonStatus:"audit-required"};
     })])),
     verificationPolicy:{
       sourceIndex:"Official authority source located; chapter-by-chapter review is still required.",
