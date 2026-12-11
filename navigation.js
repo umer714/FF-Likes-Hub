@@ -6,7 +6,7 @@
  function active(link){$$(".side-nav .nav-link").forEach(x=>x.classList.toggle("active",x===link))}
  function homeOrSection(view,link){
   currentPage=view;drawer(false);if(link)active(link);
-  if(view==="dashboard"){openDashboard();$("#crumbCurrent").textContent="Student dashboard";requestAnimationFrame(()=>window.scrollTo({top:0,behavior:"instant"}));return}
+  if(view==="dashboard"){const returnPage=currentPage;currentPage="dashboard";openDashboard();$("#crumbCurrent").textContent="Student dashboard";const back=$("#dashboardBack");if(back)back.onclick=()=>homeOrSection(returnPage==="dashboard"?"home":returnPage,null);requestAnimationFrame(()=>window.scrollTo({top:0,behavior:"instant"}));return}
   if(["about","contact","help","privacy","terms"].includes(view)){info(view);return}
   workspaceRoot.hidden=true;workspaceRoot.dataset.mode="";$(".content-wrap").hidden=false;
   [...$(".content-wrap").children].forEach(el=>el.hidden=true);
@@ -33,7 +33,7 @@
   const view=e.target.closest("#sidebar [data-view],.feature-link[data-view]");
   if(view){e.preventDefault();e.stopImmediatePropagation();homeOrSection(view.dataset.view,view);return}
   const tool=e.target.closest("#sidebar [data-tool]");
-  if(tool){e.preventDefault();e.stopImmediatePropagation();drawer(false);currentPage="tool";openTool(tool.dataset.tool);requestAnimationFrame(()=>window.scrollTo({top:0,behavior:"instant"}));const back=$("#workspaceBack");if(back)back.onclick=()=>homeOrSection("home",null);return}
+  if(tool){e.preventDefault();e.stopImmediatePropagation();drawer(false);const returnPage=currentPage;currentPage="tool";openTool(tool.dataset.tool);requestAnimationFrame(()=>window.scrollTo({top:0,behavior:"instant"}));const back=$("#workspaceBack");if(back)back.onclick=()=>homeOrSection(returnPage==="tool"?"home":returnPage,null);return}
  },true);
  document.addEventListener("click",e=>{if(sidebar.classList.contains("open")&&!e.target.closest("#sidebar")&&!e.target.closest("#menuToggle"))drawer(false)});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sidebar.classList.contains("open"))drawer(false)});
