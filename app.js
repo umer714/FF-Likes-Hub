@@ -225,7 +225,7 @@ function toolFormMarkup(id,preset){
  if(id==="mcq")return '<div class="mcq-builder-intro workspace-note"><b>Build your own question bank.</b><p>Create original practice questions from your class notes or textbook. Questions stay on this device and are not presented as official past-paper questions.</p></div><label class="workspace-field"><span>QUESTION</span><textarea id="mcqQuestion" rows="3" placeholder="Write one clear question..."></textarea></label><div class="mcq-option-fields">'+["A","B","C","D"].map((letter,i)=>'<label class="workspace-field"><span>OPTION '+letter+'</span><input id="mcqOption'+i+'" placeholder="Answer choice '+letter+'"></label>').join("")+'</div><div class="mcq-builder-row"><label class="workspace-field"><span>CORRECT ANSWER</span><select id="mcqCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label><label class="workspace-field"><span>SUBJECT / TOPIC</span><input id="mcqTag" placeholder="e.g. Class 9 Physics · Motion" value="'+safe([preset.path,preset.subject,preset.topic].filter(Boolean).join(" · "))+'"></label></div><label class="workspace-field"><span>ANSWER EXPLANATION</span><textarea id="mcqWhy" rows="3" placeholder="Explain why this answer is correct..."></textarea></label><button class="primary-action" id="mcqAddQuestion">Add question to bank</button><div id="mcqResult" aria-live="polite"></div><div class="workspace-panel-head mcq-bank-heading"><div><span class="workspace-label-mini">YOUR QUESTION BANK</span><h2>Saved questions</h2><p id="mcqBankCount">0 questions</p></div></div><div id="mcqBankList"></div><label class="workspace-field"><span>SESSION TIME LIMIT</span><select id="mcqDuration"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option></select></label><button class="primary-action" id="mcqStartPractice">Start timed practice</button><div id="mcqPracticeStage" aria-live="polite"></div>';
  if(id==="flashcards")return '<label class="workspace-field"><span>QUESTION</span><input id="ws-title" placeholder="What is a cell?"></label><label class="workspace-field"><span>ANSWER</span><textarea id="ws-text" placeholder="The basic structural and functional unit of life."></textarea></label><button class="primary-action" id="wsSave">Save flashcard</button><button type="button" class="secondary-action" id="flashcardStudy">Start spaced-recall review</button><div id="flashcardStudyStage" aria-live="polite"></div><div id="wsResult"></div>';
  if(id==="planner")return '<div class="planner-intro workspace-note"><b>Build a study plan you can actually follow.</b><p>Set a clear learning target, choose a realistic session length and give it a deadline. Your plan stays saved in this browser.</p></div>'+field("title","STUDY TARGET",(preset.subject||"Subject")+" — "+(preset.topic||"Chapter"))+'<div class="planner-form-grid"><label class="workspace-field"><span>TARGET DATE</span><input id="ws-date" type="date" min="'+new Date().toISOString().slice(0,10)+'"></label><label class="workspace-field"><span>SESSION LENGTH</span><select id="ws-duration"><option value="15">15 minutes</option><option value="25" selected>25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">2 hours</option></select></label><label class="workspace-field"><span>PRIORITY</span><select id="ws-priority"><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></label></div><label class="workspace-field"><span>SESSION NOTES (OPTIONAL)</span><textarea id="ws-text" rows="3" placeholder="What exactly will you learn or practise?"></textarea></label><button class="primary-action" id="wsSave">Add study target</button><div id="wsResult" aria-live="polite"></div><section class="planner-board" id="plannerBoard"></section>';
- if(id==="pdf")return '<label class="workspace-field"><span>SELECT PDF</span><input id="ws-file" type="file" accept="application/pdf"></label><div class="workspace-note">Document extraction, OCR and AI assistance are not connected in this version. This workspace currently helps organise the document study process.</div><div id="wsResult"></div>';
+ if(id==="pdf")return '<label class="workspace-field"><span>SELECT PDF</span><input id="ws-file" type="file" accept="application/pdf"></label><div class="workspace-note">Selectable-text PDF extraction runs locally in your browser. Scanned PDFs need OCR, which is not included. Files are not uploaded to Mindora.</div><div id="pdfExtractStatus" class="workspace-note" aria-live="polite">Choose a PDF up to 25 MB; extraction is limited to 40 pages.</div><label class="workspace-field"><span>EXTRACTED TEXT PREVIEW</span><textarea id="pdfExtractedText" rows="12" readonly placeholder="Extracted text appears here..."></textarea></label><button type="button" class="primary-action" id="pdfSaveNotes" disabled>Save extracted text to notes</button><div id="wsResult"></div>';
  return field("title","TOPIC / ENTRY TITLE",preset.topic||"Enter a topic")+ '<label class="workspace-field"><span>DETAILS / EXPLANATION</span><textarea id="ws-text" placeholder="Write your explanation, worked example or revision notes..."></textarea></label><button class="primary-action" id="wsSave">Save entry</button><div id="wsResult"></div>';
 }
 function openTool(id,preset={}){
@@ -288,7 +288,48 @@ function openTool(id,preset={}){
    };
   renderBank();
  }
- $("#ws-file")?.addEventListener("change",e=>{const f=e.target.files[0];if(f)$("#wsResult").innerHTML='<div class="workspace-note">Selected '+safe(f.name)+'. PDF text extraction is not active yet.</div>'});
+ if(id==="pdf"){
+  const input=$("#ws-file"),status=$("#pdfExtractStatus"),preview=$("#pdfExtractedText"),save=$("#pdfSaveNotes");
+  let filename="";
+  const loadPdf=()=>new Promise((resolve,reject)=>{
+   if(window.pdfjsLib){resolve(window.pdfjsLib);return}
+   const script=document.createElement("script");
+   script.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+   script.onload=()=>window.pdfjsLib?resolve(window.pdfjsLib):reject(new Error("PDF.js did not initialise"));
+   script.onerror=()=>reject(new Error("PDF.js could not load; check your internet connection"));
+   document.head.appendChild(script);
+  });
+  input.onchange=async()=>{
+   const file=input.files?.[0];preview.value="";save.disabled=true;filename="";
+   if(!file)return;
+   if(file.size>25*1024*1024){status.textContent="PDF exceeds the 25 MB limit.";input.value="";return}
+   if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){status.textContent="Choose a PDF file.";input.value="";return}
+   status.textContent="Loading the browser PDF reader…";
+   try{
+    const lib=await loadPdf();
+    lib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    const limit=Math.min(pdf.numPages,40),parts=[];
+    for(let pageNo=1;pageNo<=limit;pageNo++){
+     const page=await pdf.getPage(pageNo),content=await page.getTextContent();
+     const line=content.items.map(item=>item.str||"").filter(Boolean).join(" ");
+     if(line.trim())parts.push("PAGE "+pageNo+"\n"+line);
+    }
+    const extracted=parts.join("\n\n");
+    if(!extracted.trim()){status.textContent="No selectable text found. This may be a scanned PDF; OCR is not included.";return}
+    preview.value=extracted;filename=file.name;save.disabled=false;
+    status.textContent="Extracted text from "+parts.length+" page(s) out of "+pdf.numPages+". "+(pdf.numPages>limit?"Only the first 40 pages were processed.":"Review the text before saving.");
+   }catch(error){status.textContent="PDF extraction failed: "+(error.message||"Unknown error")}
+  };
+  save.onclick=()=>{
+   if(!preview.value.trim()||!filename)return;
+   const entries=store.get("workspace-entries-pdf",[]);
+   entries.unshift({id:"pdf-"+Date.now(),title:filename,text:preview.value,createdAt:new Date().toISOString(),source:"browser-pdf-text-extraction"});
+   store.set("workspace-entries-pdf",entries);
+   $("#wsResult").innerHTML='<div class="workspace-note">Extracted text saved locally. Open Review to edit or export these notes.</div>';
+   notify("PDF text saved to your study workspace.");
+  };
+ }
 }
 function saveEntry(bucket,item){if(!item.title?.trim()||!item.text?.trim()){notify("Complete both fields first.");return}const list=store.get(bucket);list.unshift({...item,createdAt:new Date().toISOString()});store.set(bucket,list);notify("Saved on this device.");}
 function showEntries(bucket,fields){const items=store.get(bucket);const out=$("#result");out.innerHTML=items.length?items.map((x,i)=>'<div class="result-box"><b>'+safe(x[fields[0]])+'</b><p>'+safe(x[fields[1]])+'</p><button class="secondary-action" data-remove="'+i+'">Delete</button></div>').join(""):'<div class="info-box">No saved entries yet.</div>';$$("[data-remove]").forEach(b=>b.onclick=()=>{const a=store.get(bucket);a.splice(+b.dataset.remove,1);store.set(bucket,a);showEntries(bucket,fields)})}
