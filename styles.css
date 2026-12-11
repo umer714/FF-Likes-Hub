@@ -212,3 +212,27 @@
 .study-mistake p,.study-review p{margin:7px 0;color:var(--muted,#a4a9bc);font-size:13px;line-height:1.55}
 .study-mistake .secondary-action,.study-review .secondary-action{margin-top:8px}
 @media(max-width:600px){.quiz-option{padding:12px}.study-record-grid{grid-template-columns:1fr}}
+
+/* Student dashboard and central spaced-revision centre — phase 9 */
+.dashboard-content{max-width:1240px}
+.dashboard-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.dashboard-stat-grid article{padding:18px;border:1px solid rgba(150,157,190,.17);border-radius:15px;background:rgba(255,255,255,.025)}
+.dashboard-stat-grid span,.dashboard-stat-grid strong,.dashboard-stat-grid small{display:block}
+.dashboard-stat-grid span{font-size:10px;letter-spacing:.1em;font-weight:800;color:var(--muted,#a4a9bc)}
+.dashboard-stat-grid strong{font-size:30px;letter-spacing:-.04em;margin:10px 0 4px}
+.dashboard-stat-grid small{font-size:11px;color:var(--muted,#a4a9bc);line-height:1.5}
+.dashboard-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.dashboard-panel{min-width:0}
+.dashboard-due-group{padding:10px 0;border-top:1px solid rgba(150,155,190,.13)}
+.dashboard-due-group h3{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:4px 0 10px}
+.dashboard-due-group h3 span{font-size:11px;color:var(--muted,#a4a9bc);padding:3px 8px;border-radius:20px;background:rgba(255,255,255,.06)}
+.dashboard-revision,.dashboard-attempt,.dashboard-mistake{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(150,155,190,.1)}
+.dashboard-revision p,.dashboard-attempt p,.dashboard-mistake p{margin:5px 0;color:var(--muted,#a4a9bc);font-size:12px}
+.dashboard-revision small,.dashboard-attempt small,.dashboard-mistake small{color:var(--muted,#a4a9bc);font-size:11px;line-height:1.5}
+.dashboard-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.dashboard-actions .secondary-action,.dashboard-mistake .secondary-action{white-space:nowrap}
+.dashboard-attempt>strong{white-space:nowrap;font-size:16px}
+.dashboard-mistake{align-items:flex-start}
+.text-action{border:0;background:none;color:#b8aaff;cursor:pointer;font:inherit;font-size:12px;padding:7px}
+@media(max-width:900px){.dashboard-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-columns{grid-template-columns:1fr}}
+@media(max-width:560px){.dashboard-stat-grid article{padding:14px}.dashboard-stat-grid strong{font-size:25px}.dashboard-revision,.dashboard-mistake{align-items:flex-start;flex-direction:column}.dashboard-actions{justify-content:flex-start}}
