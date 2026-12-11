@@ -33,9 +33,25 @@
     C.boardRegistry[name]={...old,...p,status:name==="Punjab Boards"?"official-textbook-library":"official-index"};
   });
   C.primarySchoolBoards=primarySchoolBoards;
+  C.boardSubjects={
+    "Punjab Boards":{
+      1:["English","Urdu","Mathematics","General Knowledge","Waqfiyat e Aama","Islamiat","Nazra Quran","Religious Education"],
+      2:["English","Urdu","Mathematics","General Knowledge","Waqfiyat e Aama","Islamiat","Nazra Quran","Religious Education"],
+      3:["English","Urdu","Mathematics","General Knowledge","Waqfiyat e Aama","Islamiat","Nazra Quran","Religious Education"],
+      4:["English","Urdu","Mathematics","General Science","Social Studies","Islamiat","Nazra Quran","Religious Education"],
+      5:["English","Urdu","Mathematics","General Science","Social Studies","Islamiat","Nazra Quran","Religious Education"]
+    },
+    "Federal Board (FBISE)":{
+      1:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat / Religious Education"],
+      2:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat / Religious Education"],
+      3:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat / Religious Education"],
+      4:["English","Urdu","Mathematics","Science","Social Studies","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat / Religious Education"],
+      5:["English","Urdu","Mathematics","Science","Social Studies","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat / Religious Education"]
+    }
+  };
   C.boardTopicMaps={
     "Federal Board (FBISE)":{
-      source:{title:"New National Curriculum of Pakistan 2026 — Mathematics Grades I-V",authority:"National Curriculum Council Wing, Ministry of Federal Education & Professional Training",url:"https://ncc.gov.pk/SiteImage/Misc/files/Maths%20Grade%20%28I-V%29.pdf",session:"NNCP 2026",status:"official-slo-map"},
+      source:{title:"New National Curriculum of Pakistan 2026 — Mathematics Grades I-V",authority:"National Curriculum Council Wing, Ministry of Federal Education & Professional Training",url:"https://ncc.gov.pk/SiteImage/Misc/files/Maths%20Grade%20%28I-V%29.pdf",session:"NNCP 2026",status:"partial-official-slo-map",coverage:"partial"},
       grades:{
         1:{Mathematics:["Counting up to 100","Writing numerals to 20","Place value: tens and ones","Before, after and between","Comparing and ordering numbers","Ordinal numbers (1st–10th)","Skip counting in 2s, 3s and 5s","Addition and subtraction stories","Addition to 20","Subtraction to 20 and mental strategies","Pakistani coins and notes up to Rs.100","Comparing length and mass","Telling time to the hour","Days of the week and daily routines","Position and directions","Identifying and sorting 2-D shapes"]},
         2:{Mathematics:["Counting up to 1,000","Writing numbers to 100","Place value: hundreds, tens and ones","Comparing and ordering numbers to 100","Ordinal numbers (11th–20th)","Repeating number and shape patterns","Addition and subtraction to 100","Mental addition and subtraction strategies","Total value and comparison of money","Equivalent coin and note combinations","Measuring length, mass and capacity","Time to five-minute intervals","Solar and Islamic calendar months","2-D and 3-D shapes","Straight and curved lines"]},
@@ -47,7 +63,7 @@
   };
 
   C.schoolContentSystem={
-    version:"1.2.0",
+    version:"1.3.0",
     coverageGrades:Array.from({length:10},(_,i)=>i+1),
     primaryBoards:primarySchoolBoards,
     contentStatus:{
