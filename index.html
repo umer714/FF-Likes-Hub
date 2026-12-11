@@ -85,64 +85,72 @@
 
 
 
-  <link rel="stylesheet" href="/assets/mindora-premium.css?v=3">
-<link rel="stylesheet" href="/assets/mindora-rebuild.css?v=2">
-<link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <div class="app-shell">
-<aside class="sidebar" id="sidebar">
-<a class="brand" href="#" aria-label="Mindora home"><span class="brand-symbol">m</span><span>mindora<span class="brand-period">.</span></span></a>
-<div class="workspace-label">LEARNING WORKSPACE</div>
-<nav class="side-nav" aria-label="Main navigation">
-<a class="nav-link active" href="#overview" data-view="overview"><span>⌂</span> Overview</a>
-<a class="nav-link" href="#school" data-view="school"><span>▦</span> School · Class 1–10</a>
-<a class="nav-link" href="#exam" data-view="exam"><span>◎</span> Entrance exams</a>
-<a class="nav-link" href="#professional" data-view="professional"><span>◇</span> Professional exams</a>
-<a class="nav-link" href="#library" data-view="library"><span>✳</span> Study tools library</a>
-<a class="nav-link" href="#planner" data-tool="planner"><span>◷</span> Study planner</a>
-</nav>
-<div class="sidebar-bottom">
-<div class="sidebar-tip"><span class="tip-icon">✦</span><b>Small steps add up.</b><p>Choose one topic and make a little progress today.</p></div>
-<button class="profile-mini" id="profileBtn"><span class="avatar">U</span><span><b>My workspace</b><small>Local study space</small></span><span class="more">···</span></button>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview" aria-label="Mindora home"><span class="brand-symbol">m</span><span>mindora<span class="brand-period">.</span></span></a>
+    <div class="workspace-label">YOUR LEARNING SPACE</div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#overview" data-view="overview"><span>⌂</span> Overview</a>
+      <a class="nav-link" href="#school" data-view="school"><span>▦</span> School · Class 1–10</a>
+      <a class="nav-link" href="#exam" data-view="exam"><span>◎</span> Entrance exams</a>
+      <a class="nav-link" href="#professional" data-view="professional"><span>◇</span> Professional exams</a>
+      <a class="nav-link" href="#library" data-view="library"><span>✳</span> Study tools</a>
+      <a class="nav-link" href="#planner" data-tool="planner"><span>◷</span> Study planner</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-tip"><span class="tip-icon">✦</span><b>Make learning feel lighter.</b><p>One clear topic. One focused session. One step forward.</p></div>
+      <button class="profile-mini" id="profileBtn"><span class="avatar">U</span><span><b>My workspace</b><small>Personal learning space</small></span><span class="more">···</span></button>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <div class="breadcrumb"><span>Mindora</span><i>/</i><b id="crumbCurrent">Overview</b></div>
+      <div class="topbar-actions">
+        <label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Find a subject, exam or tool..." aria-label="Search subjects, exams and tools"><kbd>⌘ K</kbd></label>
+        <button class="icon-btn" id="savedBtn" aria-label="Saved items">♡</button>
+        <button class="user-avatar" id="profileTop" aria-label="My workspace">U</button>
+      </div>
+    </header>
+    <div class="content-wrap">
+      <section class="welcome-row" id="overview">
+        <div class="welcome-copy">
+          <div class="overline"><span class="pulse"></span> THE MIN DORA LEARNING EXPERIENCE</div>
+          <h1>A clearer way<br>to <span>move forward.</span></h1>
+          <p>Your complete learning space for school, competitive exams and ambitious goals.</p>
+        </div>
+        <div class="date-chip"><span class="date-icon">✦</span><span><small>BUILT AROUND YOUR GOALS</small><b>Learn at your own pace</b></span></div>
+      </section>
+      <section class="feature-grid" aria-label="Featured learning pathways">
+        <article class="feature-card feature-main"><div class="feature-orb orb-a"></div><div class="feature-orb orb-b"></div><div class="feature-content"><span class="feature-kicker">01 / SCHOOL LEARNING</span><h2>Strong basics.<br>Confident future.</h2><p>Class-wise learning with individual subject spaces, chapter practice and revision.</p><a href="#school" class="feature-link" data-view="school">Explore school learning <span>↗</span></a></div><div class="feature-art"><div class="book-stack"><i></i><i></i><i></i><b>∑</b></div><span class="art-caption">CLASS 01—10</span></div></article>
+        <article class="feature-card feature-exam"><div class="feature-content"><span class="feature-kicker">02 / ENTRANCE EXAMS</span><h2>Prepare with<br>purpose.</h2><p>Dedicated preparation spaces for medical and engineering entry tests.</p><a href="#exam" class="feature-link" data-view="exam">Explore exams <span>↗</span></a></div><div class="exam-orbit"><span>M</span><i>✳</i><b>∑</b></div></article>
+        <article class="feature-card feature-pro"><div class="feature-content"><span class="feature-kicker">03 / CAREER PATHWAYS</span><h2>Think bigger.<br>Go further.</h2><p>Structured learning spaces for professional and competitive goals.</p><a href="#professional" class="feature-link" data-view="professional">Explore pathways <span>↗</span></a></div><div class="pro-mark">∞</div></article>
+      </section>
+      <section class="section-block" id="school">
+        <div class="section-head"><div><span class="section-kicker">01 — SCHOOL EDUCATION</span><h2>Find your <em>classroom.</em></h2><p>Choose a grade to discover its subjects and dedicated study tools.</p></div><a href="#school" class="subtle-link" data-view="school">Explore all classes ↗</a></div>
+        <div class="grade-grid" id="gradeGrid"></div>
+        <div class="subject-preview"><div><span class="tiny-label">SUBJECT LIBRARY</span><h3>Every subject gets its own space.</h3><p>Open a subject to access notes, practice, revision and planning tools.</p></div><div class="subject-pills" id="subjectPills"><span>Mathematics</span><span>Physics</span><span>Chemistry</span><span>Biology</span><span>Computer Science</span><span>General Science</span><span>English</span><span>Urdu</span></div></div>
+      </section>
+      <section class="section-block" id="exam">
+        <div class="section-head"><div><span class="section-kicker">02 — ENTRANCE EXAMINATIONS</span><h2>Prepare for the <em>next step.</em></h2><p>Focused learning pathways for competitive entry examinations.</p></div></div>
+        <div class="pathway-grid" id="entranceGrid"></div>
+      </section>
+      <section class="section-block" id="professional">
+        <div class="section-head"><div><span class="section-kicker">03 — PROFESSIONAL & COMPETITIVE</span><h2>Build your <em>next chapter.</em></h2><p>Dedicated preparation spaces for selection, qualifications and public service.</p></div></div>
+        <div class="pathway-grid" id="professionalGrid"></div>
+      </section>
+      <section class="section-block" id="library">
+        <div class="section-head"><div><span class="section-kicker">04 — YOUR STUDY TOOLKIT</span><h2>Small tools. <em>Meaningful progress.</em></h2><p>Organise ideas, practise recall and keep your learning on track.</p></div><span class="tool-count">12 LEARNING UTILITIES</span></div>
+        <div class="tool-grid" id="toolGrid"></div>
+      </section>
+      <section class="bottom-banner"><div><span class="section-kicker">A SPACE TO MAKE PROGRESS</span><h2>Make room for focus.<br><em>Make progress your habit.</em></h2><p>Start with one subject and build your momentum, one session at a time.</p></div><a class="banner-button" href="#school" data-view="school">Choose your class <span>↗</span></a></section>
+      <footer class="footer"><a class="brand footer-brand" href="#overview"><span class="brand-symbol">m</span><span>mindora<span class="brand-period">.</span></span></a><span>Independent learning support · Always verify official syllabi and exam notices.</span><small>© <span id="year"></span> Mindora</small></footer>
+    </div>
+  </main>
 </div>
-</aside>
-<main class="main-area">
-<header class="topbar">
-<button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
-<div class="breadcrumb"><span>Mindora</span><i>/</i><b id="crumbCurrent">Overview</b></div>
-<div class="topbar-actions"><label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search subjects, exams, tools..." aria-label="Search subjects, exams and tools"><kbd>⌘ K</kbd></label><button class="icon-btn" id="savedBtn" aria-label="Saved items">♡</button><button class="user-avatar" id="profileTop" aria-label="My workspace">U</button></div>
-</header>
-<div class="content-wrap">
-<section class="welcome-row" id="overview">
-<div><div class="overline"><span class="pulse"></span> YOUR LEARNING COMMAND CENTRE</div><h1>Make today <span>count.</span></h1><p>One focused space for school, entrance exams and your next big goal.</p></div>
-<div class="date-chip"><span class="date-icon">◷</span><span><small>YOUR NEXT STEP</small><b>Choose a learning path</b></span></div>
-</section>
-<section class="feature-grid">
-<article class="feature-card feature-main"><div class="feature-orb orb-a"></div><div class="feature-orb orb-b"></div><div class="feature-content"><span class="feature-kicker">01 / SCHOOL LEARNING</span><h2>Build your<br>foundation.</h2><p>Class-wise learning spaces with separate subjects, chapter practice and revision.</p><a href="#school" class="feature-link" data-view="school">Explore classes <span>↗</span></a></div><div class="feature-art"><div class="book-stack"><i></i><i></i><i></i><b>∑</b></div><span class="art-caption">CLASS 01—10</span></div></article>
-<article class="feature-card feature-exam"><div class="feature-content"><span class="feature-kicker">02 / ENTRANCE EXAMS</span><h2>Prepare with<br>a clear plan.</h2><p>MDCAT and ECAT subject centres, practice and revision tools.</p><a href="#exam" class="feature-link" data-view="exam">Explore exams <span>↗</span></a></div><div class="exam-orbit"><span>M</span><i>✳</i><b>∑</b></div></article>
-<article class="feature-card feature-pro"><div class="feature-content"><span class="feature-kicker">03 / CAREER PATHWAYS</span><h2>Go beyond<br>the classroom.</h2><p>ISSB, CA and CSS preparation spaces built around your goals.</p><a href="#professional" class="feature-link" data-view="professional">Explore pathways <span>↗</span></a></div><div class="pro-mark">∞</div></article>
-</section>
-<section class="section-block" id="school">
-<div class="section-head"><div><span class="section-kicker">01 — SCHOOL EDUCATION</span><h2>Choose your <em>class.</em></h2><p>Each grade opens its own subject library and study workspace.</p></div><a href="#school" class="subtle-link" data-view="school">All classes ↗</a></div>
-<div class="grade-grid" id="gradeGrid"></div>
-<div class="subject-preview"><div><span class="tiny-label">SUBJECT COLLECTION</span><h3>Separate spaces for every subject</h3><p>Subjects are shown according to the selected class and curriculum.</p></div><div class="subject-pills" id="subjectPills"><span>Mathematics</span><span>English</span><span>Urdu</span><span>Science</span><span>Computer Science</span><span>Biology</span><span>Physics</span><span>Chemistry</span><span>Islamiat</span><span>Pakistan Studies</span></div></div>
-</section>
-<section class="section-block" id="exam">
-<div class="section-head"><div><span class="section-kicker">02 — ENTRANCE EXAMINATION</span><h2>Focused exam <em>centres.</em></h2><p>Dedicated preparation areas with subject-specific learning modules.</p></div></div>
-<div class="pathway-grid" id="entranceGrid"></div>
-</section>
-<section class="section-block" id="professional">
-<div class="section-head"><div><span class="section-kicker">03 — PROFESSIONAL & COMPETITIVE</span><h2>Your next <em>milestone.</em></h2><p>Structured preparation for selection, professional and public-service examinations.</p></div></div>
-<div class="pathway-grid" id="professionalGrid"></div>
-</section>
-<section class="section-block" id="library">
-<div class="section-head"><div><span class="section-kicker">04 — UNIVERSAL STUDY TOOLS</span><h2>Your personal <em>toolkit.</em></h2><p>Practical utilities for organising, understanding and revising your learning.</p></div><span class="tool-count">12 STUDY UTILITIES</span></div>
-<div class="tool-grid" id="toolGrid"></div>
-</section>
-<section class="bottom-banner"><div><span class="section-kicker">YOUR STUDY SPACE</span><h2>Learn with intention.<br><em>Progress with confidence.</em></h2><p>Start with one subject. Build your learning habit one session at a time.</p></div><a class="banner-button" href="#school" data-view="school">Choose a class <span>↗</span></a></section>
-<footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-symbol">m</span><span>mindora<span class="brand-period">.</span></span></a><span>Independent learning support · Verify official syllabi before exam preparation.</span><small>© <span id="year"></span> Mindora</small></footer>
-</div></main></div>
 <div class="modal-backdrop" id="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><span class="section-kicker" id="modalEyebrow">MINDORA LEARNING SPACE</span><h2 id="modalTitle">Study workspace</h2></div><button class="close-btn" id="closeModal" aria-label="Close dialog">×</button></div><div id="modalBody"></div></section></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/app.js" defer></script>
