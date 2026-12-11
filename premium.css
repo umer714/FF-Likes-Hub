@@ -600,3 +600,21 @@ body.nav-open:before{content:"";position:fixed;inset:0;z-index:35;background:rgb
 .flashcard-rating-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .flashcard-rating-row button{min-height:44px;border:1px solid #dce5f3;border-radius:12px;background:#fff;color:#263b5e;font-weight:700;cursor:pointer}
 @media(max-width:640px){.mcq-timer-row{align-items:flex-start}.flashcard-rating-row{grid-template-columns:repeat(2,minmax(0,1fr))}.flashcard-review-card{min-height:160px;padding:20px}}
+
+
+/* Phase 5 — advanced learning workflows */
+.mcq-timer-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0}
+.mcq-countdown{min-width:108px;padding:12px 16px;border:1px solid #dce5f3;border-radius:14px;background:#f3f7fd;text-align:center}
+.mcq-countdown span{display:block;color:#64748b;font-size:10px;font-weight:800;letter-spacing:.1em}
+.mcq-countdown strong{display:block;color:#19345f;font-size:25px;font-variant-numeric:tabular-nums}
+.flashcard-review-head{display:flex;justify-content:space-between;gap:12px;margin:18px 0 10px;color:#64748b;font-size:11px;font-weight:800;letter-spacing:.08em}
+.flashcard-review-card{display:flex;width:100%;min-height:190px;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;border:1px solid #dce5f3;border-radius:20px;background:linear-gradient(145deg,#f8fbff,#edf3fc);color:#1c2e4c;text-align:center;cursor:pointer}
+.flashcard-review-card small{color:#54719b;font-size:11px;font-weight:800;letter-spacing:.12em}
+.flashcard-review-card strong{font-size:clamp(19px,3vw,27px);line-height:1.4}
+.flashcard-review-card span{color:#64748b;font-size:12px}
+.flashcard-rating-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.flashcard-rating-row button{min-height:44px;border:1px solid #dce5f3;border-radius:12px;background:#fff;color:#263b5e;font-weight:700;cursor:pointer}
+.flashcard-rating-row button:hover{border-color:#4778bd;background:#f4f8ff}
+#pdfExtractedText{min-height:220px;line-height:1.65;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+#pdfSaveNotes:disabled{opacity:.48;cursor:not-allowed}
+@media(max-width:640px){.mcq-timer-row{align-items:flex-start}.flashcard-rating-row{grid-template-columns:repeat(2,minmax(0,1fr))}.flashcard-review-card{min-height:160px;padding:20px}}
