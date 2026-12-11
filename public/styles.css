@@ -236,3 +236,20 @@
 .text-action{border:0;background:none;color:#b8aaff;cursor:pointer;font:inherit;font-size:12px;padding:7px}
 @media(max-width:900px){.dashboard-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-columns{grid-template-columns:1fr}}
 @media(max-width:560px){.dashboard-stat-grid article{padding:14px}.dashboard-stat-grid strong{font-size:25px}.dashboard-revision,.dashboard-mistake{align-items:flex-start;flex-direction:column}.dashboard-actions{justify-content:flex-start}}
+
+
+/* Phase 14 — interactive MCQ builder and practice engine */
+.mcq-option-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mcq-builder-row{display:grid;grid-template-columns:minmax(120px,.55fr) minmax(0,1.45fr);gap:14px}
+.mcq-bank-heading{margin-top:26px}
+.mcq-bank-item{margin:12px 0;padding:18px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:16px;background:rgba(255,255,255,.025)}
+.mcq-bank-item p{margin:8px 0;color:var(--muted,#a7a7b5);font-size:.88rem}
+.mcq-bank-item small{display:block;line-height:1.55;color:var(--muted,#a7a7b5)}
+.mcq-bank-item .text-action{margin-top:12px}
+.quiz-option.is-correct{border-color:rgba(91,196,150,.7);background:rgba(91,196,150,.1)}
+.quiz-option.is-wrong{border-color:rgba(239,112,126,.7);background:rgba(239,112,126,.1)}
+#mcqPracticeStage{margin-top:24px}
+#mcqPracticeStage .quiz-options{display:grid;gap:10px;margin:18px 0}
+#mcqPracticeStage .quiz-option{width:100%;text-align:left}
+#mcqPracticeStage .quiz-option:disabled{cursor:default;opacity:1}
+@media(max-width:640px){.mcq-option-fields,.mcq-builder-row{grid-template-columns:1fr}}
