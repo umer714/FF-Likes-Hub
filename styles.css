@@ -175,3 +175,15 @@
 .lesson-mcq .correct-option{color:#c7bcff;font-weight:700}
 .lesson-mcq p{color:#aeb3c9;font-size:13px;line-height:1.7}
 .lesson-mcq p b{color:#e0dcff}
+
+
+/* Curriculum progress and discovery controls — phase 7 */
+.curriculum-topic-controls{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(170px,.8fr);gap:12px;margin:18px 0 14px;align-items:end}
+.curriculum-topic-controls .workspace-field{margin:0}
+.curriculum-topic-controls input,.curriculum-topic-controls select{width:100%;min-height:46px}
+.curriculum-topic-card[hidden]{display:none!important}
+.curriculum-topic-card.topic-is-complete{border-color:rgba(111,190,168,.34);background:rgba(111,190,168,.045)}
+.curriculum-topic-card.topic-is-complete>strong{color:#80cbb5}
+.curriculum-topic-card>strong{white-space:nowrap}
+.curriculum-progress-summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(max-width:680px){.curriculum-topic-controls{grid-template-columns:1fr;gap:8px}.curriculum-topic-card{gap:10px}.curriculum-topic-card>strong{font-size:11px}}
