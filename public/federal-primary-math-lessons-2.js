@@ -146,16 +146,16 @@
   mcqs:[{q:"Which month comes after January?",options:["March","February","December"],answer:1,why:"February follows January."},{q:"Which is an Islamic calendar month?",options:["Muharram","August","October"],answer:0,why:"Muharram is the first Islamic month."}],
   summary:["Calendars organise dates.","Solar and Islamic calendars have twelve months.","Learn the month names in order."]
  },
- "2-D and 3-D shapes":{
-  title:"2-D and 3-D shapes",objectives:["Recognise common 2-D shapes","Identify common 3-D objects","Describe simple shape features"],
-  explanation:"A 2-D shape is flat, like a square drawn on paper. A 3-D object has length, width and height, like a box or a ball. We can compare shapes by their sides, corners and surfaces.",
+ "2-D shapes":{
+  title:"2-D shapes",objectives:["Recognise common 2-D shapes","Identify common 3-D objects","Describe simple shape features"],
+  explanation:"A 2-D shape is flat and has length and width. Common examples are squares, rectangles, circles and triangles. We can compare flat shapes by their sides, corners and curved edges.",
   definitions:[["2-D shape","A flat shape with length and width."],["3-D object","A solid object with length, width and height."],["Cube","A solid shape with six square faces."],["Sphere","A round solid shape like a ball."],["Cylinder","A solid shape with two circular flat faces and one curved surface."]],
-  breakdown:["A square, rectangle, circle and triangle are 2-D shapes.","A cube, cuboid, cylinder, cone and sphere are 3-D objects.","Some 3-D objects have flat faces and curved surfaces.","Look at everyday objects to identify the shape they resemble."],
-  example:"A book resembles a cuboid. A ball resembles a sphere. A tin can resembles a cylinder.",
-  misconceptions:["A circle is flat; a sphere is a solid object.","A cube and a cuboid are both 3-D, but their faces may have different shapes."],
-  practice:["Name one object shaped like a sphere.","Draw a rectangle and a triangle.","Find an object shaped like a cylinder."],
-  mcqs:[{q:"Which is a 3-D object?",options:["Circle","Triangle","Cube"],answer:2,why:"A cube is a solid 3-D object."},{q:"A ball is most like a:",options:["Sphere","Square","Rectangle"],answer:0,why:"A ball is round like a sphere."}],
-  summary:["2-D shapes are flat.","3-D objects are solid.","Use faces and curved surfaces to describe solid shapes."]
+  breakdown:["A square has four equal sides and four corners.","A rectangle has four sides and four corners; opposite sides are equal.","A triangle has three straight sides and three corners.","A circle is round and has no straight sides or corners."],
+  example:"A square tile has the shape of a square. A round plate has the shape of a circle.",
+  misconceptions:["A circle is flat and has no corners.","A square and a rectangle both have four corners, but a square has four equal sides."],
+  practice:["Draw a square and a triangle.","Count the corners of a rectangle.","Find two objects with a circular shape."],
+  mcqs:[{q:"Which is a flat 2-D shape?",options:["Circle","Triangle","Cube"],answer:2,why:"A circle is a flat 2-D shape."},{q:"Which shape has three sides:",options:["Triangle","Square","Circle"],answer:0,why:"A triangle has three sides."}],
+  summary:["2-D shapes are flat.","Count sides and corners to describe a shape.","Sort shapes by their features."]
  },
  "Straight and curved lines":{
   title:"Straight and curved lines",objectives:["Identify straight and curved lines","Draw simple straight and curved lines","Classify objects by the lines they show"],
