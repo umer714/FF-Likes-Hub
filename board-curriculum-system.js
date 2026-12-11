@@ -35,18 +35,18 @@
   C.primarySchoolBoards=primarySchoolBoards;
   C.boardSubjects={
     "Punjab Boards":{
-      1:["English","Urdu","Mathematics","General Knowledge","Waqfiyat e Aama","Islamiat","Nazra Quran","Religious Education"],
-      2:["English","Urdu","Mathematics","General Knowledge","Waqfiyat e Aama","Islamiat","Nazra Quran","Religious Education"],
-      3:["English","Urdu","Mathematics","General Knowledge","Waqfiyat e Aama","Islamiat","Nazra Quran","Religious Education"],
-      4:["English","Urdu","Mathematics","General Science","Social Studies","Islamiat","Nazra Quran","Religious Education"],
-      5:["English","Urdu","Mathematics","General Science","Social Studies","Islamiat","Nazra Quran","Religious Education"]
+      1:["English","Urdu","Mathematics","General Knowledge","Waqfiyat e Aama","Islamiat","Tajveedi Qaida","Akhlaqiat / Religious Education"],
+      2:["English","Urdu","Mathematics","General Knowledge","Waqfiyat e Aama","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"],
+      3:["English","Urdu","Mathematics","General Knowledge","Waqfiyat e Aama","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"],
+      4:["English","Urdu","Mathematics","General Science","Muasharti Uloom / Social Studies","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"],
+      5:["English","Urdu","Mathematics","General Science","Muasharti Uloom / Social Studies","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"]
     },
     "Federal Board (FBISE)":{
-      1:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat / Religious Education"],
-      2:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat / Religious Education"],
-      3:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat / Religious Education"],
-      4:["English","Urdu","Mathematics","Science","Social Studies","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat / Religious Education"],
-      5:["English","Urdu","Mathematics","Science","Social Studies","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat / Religious Education"]
+      1:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat","Nazra Quran","Religious Education"],
+      2:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat","Nazra Quran","Religious Education"],
+      3:["English","Urdu","Mathematics","World Around Us","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat","Nazra Quran","Religious Education"],
+      4:["English","Urdu","Mathematics","Science","Social Studies","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat","Nazra Quran","Religious Education"],
+      5:["English","Urdu","Mathematics","Science","Social Studies","Information & Communication Technology","Arts & Crafts","Health & Physical Education","Islamiat","Nazra Quran","Religious Education"]
     }
   };
   C.boardTopicMaps={
@@ -63,7 +63,7 @@
   };
 
   C.schoolContentSystem={
-    version:"1.3.0",
+    version:"1.3.1",
     coverageGrades:Array.from({length:10},(_,i)=>i+1),
     primaryBoards:primarySchoolBoards,
     contentStatus:{
