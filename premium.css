@@ -564,3 +564,24 @@ body.nav-open:before{content:"";position:fixed;inset:0;z-index:35;background:rgb
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Phase 4 — dedicated exam preparation command centre */
+.exam-command-centre{margin:22px 0 26px;padding:clamp(18px,3vw,28px);border:1px solid var(--line,#dfe5f0);border-radius:24px;background:linear-gradient(135deg,rgba(245,248,255,.96),rgba(255,255,255,.98));box-shadow:0 16px 42px rgba(29,48,87,.06)}
+.exam-command-head{display:flex;align-items:flex-start;justify-content:space-between;gap:22px}
+.exam-command-head h2{margin:7px 0 8px;font-size:clamp(20px,2.3vw,27px);letter-spacing:-.035em}
+.exam-command-head p{max-width:740px;margin:0;color:var(--muted,#65718a);line-height:1.65}
+.exam-command-stats{display:flex;gap:9px;flex-wrap:wrap}
+.exam-command-stats span{display:grid;gap:3px;min-width:84px;padding:12px;border:1px solid #e4e9f3;border-radius:14px;background:#fff;text-align:center}
+.exam-command-stats b{font-size:22px;color:#263c70}
+.exam-command-stats small{font-size:10px;color:#74809a}
+.exam-subject-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0 15px}
+.exam-subject-strip>span{margin-right:4px;font-size:10px;font-weight:800;letter-spacing:.12em;color:#7a8499}
+.exam-subject-chip{min-height:38px;padding:8px 13px;border:1px solid #dce3ef;border-radius:999px;background:#fff;color:#34415c;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.exam-subject-chip.active{border-color:#8ca8e9;background:#edf3ff;color:#254b9b}
+.exam-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.exam-module-card{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:13px 15px;border:1px solid #e1e7f1;border-radius:14px;background:#fff;color:#293751;text-align:left;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s}
+.exam-module-card:hover{transform:translateY(-2px);border-color:#a9bde9;box-shadow:0 8px 22px rgba(40,65,115,.08)}
+.exam-module-card b{white-space:nowrap;color:#5575bd;font-size:11px}
+.exam-content-note{margin:15px 0 0;padding-top:13px;border-top:1px solid #e7ebf3;color:#778198;font-size:11px;line-height:1.6}
+@media(max-width:760px){.exam-command-head{display:block}.exam-command-stats{margin-top:16px}.exam-command-stats span{flex:1;min-width:0}.exam-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.exam-module-grid{grid-template-columns:1fr}.exam-module-card{min-height:52px}}
