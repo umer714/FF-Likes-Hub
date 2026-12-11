@@ -29,16 +29,17 @@ function openPath(name){
  const pathway=MINDORA_CURRICULUM.examTracks[name];
  const subjects=grade?subjectListForClass(grade):(pathway?.subjects||[]);
  const saved=store.get("last-path",{});
- const boardOptions=Object.keys(MINDORA_CURRICULUM.boardRegistry);
+ const boardOptions=pathway?["Exam authority / current syllabus"]:Object.keys(MINDORA_CURRICULUM.boardRegistry);
  openModal(name+" · curriculum selector",'<div class="info-box">Choose the exact board or exam route. Chapter lists are only labelled official after the matching current source has been checked.</div>'+
- '<div class="field"><label for="pathBoard">CURRICULUM / BOARD</label><select id="pathBoard">'+boardOptions.map(b=>'<option '+(saved.board===b?'selected':'')+'>'+safe(b)+'</option>').join("")+'</select></div>'+
+ '<div class="field"><label for="pathBoard">'+(pathway?"EXAM SYLLABUS REFERENCE":"CURRICULUM / BOARD")+'</label><select id="pathBoard">'+(pathway?'<option selected>Exam authority / current syllabus</option>':'<option value="" disabled '+(!saved.board?'selected':'')+'>Choose your board / curriculum</option>'+boardOptions.map(b=>'<option '+(saved.board===b?'selected':'')+'>'+safe(b)+'</option>').join(""))+'</select></div>'+
  '<div class="field"><label for="pathSubject">SUBJECT / PAPER</label><select id="pathSubject">'+subjects.map(s=>'<option '+(saved.subject===s?'selected':'')+'>'+safe(s)+'</option>').join("")+'</select></div>'+
  '<div class="field"><label for="pathTopic">CHAPTER OR TOPIC (OPTIONAL)</label><input id="pathTopic" value="'+safe(saved.topic||"")+'" placeholder="Search or add a topic"></div>'+
  '<div class="module-list">'+(grade?["Chapter library","Concept explanations","Worked examples","MCQs with explanations","Revision notes","Progress tracking"]:["Subject domains","Topic learning maps","Practice and revision","Study progress"]).map(m=>'<span class="module-chip">'+m+'</span>').join("")+'</div>'+
  '<div class="action-row"><button class="primary-action" id="openSubject">Open curriculum space ↗</button></div>','PATHWAY / SUBJECT SELECTOR');
- $("#openSubject").onclick=()=>{const subject=$("#pathSubject").value,topic=$("#pathTopic").value.trim(),board=$("#pathBoard").value;const selected={path:name,subject,topic,board,grade};store.set("last-path",selected);openSubject(name,subject,topic,board,grade)};
+ $("#openSubject").onclick=()=>{const subject=$("#pathSubject").value,topic=$("#pathTopic").value.trim(),board=$("#pathBoard").value;if(!board){notify("Select your board or curriculum first.");return}const selected={path:name,subject,topic,board,grade};store.set("last-path",selected);openSubject(name,subject,topic,board,grade)};
 }
 function courseSource(path,board){
+ if(MINDORA_CURRICULUM.examTracks[path])return {code:"exam",authority:"Relevant exam authority",status:"needs-current-notice",urls:[],note:"Use the current official admission, qualification or examination notice to confirm the applicable syllabus and assessment pattern."};
  if(path.startsWith("Class ")&&board==="Federal Board (FBISE)")return MINDORA_CURRICULUM.boardRegistry[board];
  if(path.startsWith("Class ")&&board==="Punjab Boards")return MINDORA_CURRICULUM.boardRegistry[board];
  if(path.startsWith("Class ")&&board==="KPK Boards")return MINDORA_CURRICULUM.boardRegistry[board];
