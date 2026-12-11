@@ -620,3 +620,9 @@ body.nav-open:before{content:"";position:fixed;inset:0;z-index:35;background:rgb
 @media(max-width:640px){.mcq-timer-row{align-items:flex-start}.flashcard-rating-row{grid-template-columns:repeat(2,minmax(0,1fr))}.flashcard-review-card{min-height:160px;padding:20px}}
 
 .mcq-builder-row .workspace-field{min-width:0}
+
+
+/* Phase 5 — AI learning prompt studio */
+#briefPromptText{width:100%;min-height:240px;margin:12px 0;padding:14px;border:1px solid #dce5f3;border-radius:14px;background:#f7f9fd;color:#243653;line-height:1.55;resize:vertical}
+#briefPromptResult .action-row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:560px){#briefPromptResult .action-row>*{flex:1 1 100%}}
