@@ -252,3 +252,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 @media(max-width:390px){.pathway-grid,.tool-grid{grid-template-columns:1fr}.dashboard-stat-grid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Accent-token bridge: neutralise the previous warm-gold palette across all legacy workspace states. */
+:root{--gold:#5148c8;--gold-soft:#3989d6}
+.subject-tool{border:1px solid #e2e8f1!important;background:#fff!important;color:#35435b!important;border-radius:14px}
+.subject-tool:hover{border-color:#b9b6f0!important;background:#f5f4ff!important}
+.subject-tool span{color:#5148c8!important}
+.workspace-root button:focus-visible{outline-color:#7b75df}
+.workspace-root .workspace-card,.workspace-root .workspace-panel,.workspace-root .workspace-note,.workspace-root .workspace-saved{border-color:#e2e8f1}
+.workspace-root .workspace-note{background:linear-gradient(135deg,#f4f3ff,#f2f8ff)}
+.workspace-root input:focus,.workspace-root textarea:focus,.workspace-root select:focus{border-color:#8e89e3;box-shadow:0 0 0 3px #5148c81a}
+.lesson-verified-note{border-color:#dce8f6;background:#f3f8ff}
+.lesson-definitions>div,.lesson-mcq,.mcq-bank-item{border-color:#e2e8f1;background:#fff}
+.quiz-option.is-selected{border-color:#8e89e3;background:#f2f1ff}
+.focus-panel{margin:22px 0;padding:24px}
+.focus-controls{grid-template-columns:minmax(150px,1fr) auto minmax(250px,1.3fr)}
+.focus-foot{border-top:1px solid #e0e5ef}
+@media(max-width:760px){.focus-controls{grid-template-columns:1fr}.focus-clock{text-align:left}.focus-buttons{justify-content:flex-start}}
