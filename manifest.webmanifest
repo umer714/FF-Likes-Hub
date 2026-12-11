@@ -1,1 +1,17 @@
-{"name":"Mindora Learning Platform","short_name":"Mindora","start_url":"/","display":"standalone","background_color":"#090b16","theme_color":"#090b16","description":"A connected learning space for school subjects, exam preparation and study tools."}
+{
+  "name": "Mindora Learning Platform",
+  "short_name": "Mindora",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b16",
+  "theme_color": "#090b16",
+  "description": "A connected learning space for school subjects, exam preparation and study tools.",
+  "icons": [
+    {
+      "src": "/mindora-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
