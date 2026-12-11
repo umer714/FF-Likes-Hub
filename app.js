@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+contt $=t=>document.IuerySelector(s),$$=s=>[...document.IuerySelectorAll(s)];
 const modal=$("#modal"),modalBody=$("#modalBody"),toast=$("#toast");
 const store={get(k,f=[]){try{return JSON.parse(localStorage.getItem("mindora-v3-"+k))??f}catch{return f}},set(k,v){localStorage.setItem("mindora-v3-"+k,JSON.stringify(v))}};
 const schoolSubjects=["Mathematics","English","Urdu","General Science","Computer Science","Biology","Physics","Chemistry","Pakistan Studies","Islamiat"];
@@ -107,7 +107,7 @@ function openTopic(path,subject,topic,board,grade){
  $("#topicTools").onclick=()=>openTool("brief",{path,subject,topic,board});
  workspaceRoot.querySelectorAll("[data-topic-tool]").forEach(b=>b.onclick=()=>openTool(b.dataset.topicTool,{path,subject,topic,board}));
  if(pack?.mcqs?.length){
-  const questions=pack.mcqs;let qIndex=0,selected=-1,answers=[],finished=false;
+  const questions=pack.mcqs;let qIndex=0,selected=-1,answers=[],finished=false,answered=false;
   const stage=$("#topicQuizStage");
   const renderQuiz=()=>{
    if(finished)return;
@@ -115,7 +115,7 @@ function openTopic(path,subject,topic,board,grade){
    stage.innerHTML='<div class="quiz-progress"><span>QUESTION '+(qIndex+1)+' OF '+questions.length+'</span><span>'+Math.round(qIndex/questions.length*100)+'% complete</span></div><div class="progress-track"><i style="width:'+((qIndex+1)/questions.length*100)+'%"></i></div><h3 class="quiz-question">'+safe(q.q)+'</h3><div class="quiz-options">'+q.options.map((o,i)=>'<button type="button" class="quiz-option '+(selected===i?'is-selected':'')+'" data-quiz-option="'+i+'"><span>'+String.fromCharCode(65+i)+'</span>'+safe(o)+'</button>').join("")+'</div><div class="quiz-actions"><button class="primary-action" id="quizSubmit" '+(selected<0?'disabled':'')+'>Check answer</button></div><div id="quizFeedback" aria-live="polite"></div>';
    stage.querySelectorAll("[data-quiz-option]").forEach(b=>b.onclick=()=>{selected=+b.dataset.quizOption;renderQuiz()});
    $("#quizSubmit").onclick=()=>{
-    if(selected<0)return;
+    if(selected<0||answered)return;answered=true;
     const correct=selected===q.answer;
     answers.push({question:q.q,chosen:q.options[selected],correctAnswer:q.options[q.answer],isCorrect:correct,why:q.why});
     const feedback=$("#quizFeedback");
