@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b16">
+<title>Mindora — Your complete learning space</title>
+<meta name="description" content="Explore school subjects, entrance exam preparation and focused study tools in one learning platform.">
+<link rel="stylesheet" href="/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Mindora home"><span class="brand-mark">M</span><span>mindora<span class="brand-dot">.</span></span></a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href="#pathways">Study paths</a><a href="#tools">Study tools</a><a href="#how">How it works</a>
+  </nav>
+  <div class="top-actions"><button class="ghost-btn" id="savedBtn" type="button">My saved items</button><button class="profile-btn" id="profileBtn" type="button">My workspace <span>↗</span></button></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+</header>
+<main>
+<section class="hero wrap">
+ <div class="hero-copy">
+  <div class="eyebrow"><span class="eyebrow-dot"></span> A smarter way to learn</div>
+  <h1>One place for<br><span>every learning goal.</span></h1>
+  <p class="hero-lead">From your first school lessons to competitive exams and professional qualifications — build understanding, practise with purpose, and track your progress.</p>
+  <div class="hero-actions"><a class="primary-btn" href="#pathways">Explore study paths <span>↗</span></a><a class="text-btn" href="#tools">Browse study tools <span>↓</span></a></div>
+  <div class="hero-proof"><div class="proof-avatars"><i>1</i><i>2</i><i>3</i></div><span>Learning support for every stage</span></div>
+ </div>
+ <div class="hero-visual">
+  <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+  <div class="visual-card visual-main"><div class="visual-top"><span class="mini-label">YOUR LEARNING SPACE</span><span class="live-pill">● READY TO LEARN</span></div><div class="visual-symbol">M</div><h3>Make progress<br>one concept at a time.</h3><div class="visual-progress"><div><span>Learning journey</span><b>Start here</b></div><div class="progress-track"><i></i></div></div></div>
+  <div class="float-chip chip-top"><span>✦</span> AI learning tools</div><div class="float-chip chip-bottom"><span>◎</span> Personal study paths</div>
+ </div>
+</section>
+<section class="quick-stats wrap"><div><strong>10</strong><span>School grades</span></div><div><strong>6</strong><span>Learning pathways</span></div><div><strong>25+</strong><span>Study tool concepts</span></div><div><strong>1</strong><span>Connected workspace</span></div></section>
+<section class="section wrap" id="pathways">
+ <div class="section-heading"><div><div class="eyebrow">Choose your direction</div><h2>Study paths built around <span>your goals.</span></h2><p>Each pathway has its own subjects, preparation resources and dedicated tools.</p></div><span class="section-index">01 / PATHWAYS</span></div>
+ <div class="path-grid">
+  <a class="path-card school-card" href="#school"><div class="path-icon">▦</div><div class="path-meta">SCHOOL EDUCATION <span>GRADES 01–10</span></div><h3>School learning</h3><p>Build strong foundations with class-wise subjects, chapter learning, practice and revision.</p><div class="path-bottom"><span>10 individual class spaces</span><b>↗</b></div></a>
+  <a class="path-card" href="#mdcat"><div class="path-icon purple">✳</div><div class="path-meta">MEDICAL ENTRY TEST <span>ADMISSIONS</span></div><h3>MDCAT</h3><p>Biology, chemistry, physics, English and logical reasoning practice.</p><div class="path-bottom"><span>Subject-wise preparation</span><b>↗</b></div></a>
+  <a class="path-card" href="#ecat"><div class="path-icon blue">∑</div><div class="path-meta">ENGINEERING ENTRY TEST <span>ADMISSIONS</span></div><h3>ECAT</h3><p>Mathematics, physics and pathway-based subject preparation.</p><div class="path-bottom"><span>Concepts, numericals and mocks</span><b>↗</b></div></a>
+  <a class="path-card" href="#issb"><div class="path-icon violet">◇</div><div class="path-meta">SELECTION PREPARATION <span>PERSONAL DEVELOPMENT</span></div><h3>ISSB</h3><p>Reasoning, communication, interview learning and preparation guidance.</p><div class="path-bottom"><span>Skills and practice</span><b>↗</b></div></a>
+  <a class="path-card" href="#ca"><div class="path-icon blue">▤</div><div class="path-meta">PROFESSIONAL QUALIFICATION <span>ACCOUNTANCY</span></div><h3>Chartered Accountancy</h3><p>Accounting, finance, audit, taxation and business learning.</p><div class="path-bottom"><span>Structured subject learning</span><b>↗</b></div></a>
+  <a class="path-card" href="#css"><div class="path-icon purple">⌘</div><div class="path-meta">COMPETITIVE EXAMINATION <span>PUBLIC SERVICE</span></div><h3>CSS</h3><p>Essay, precis, compulsory subjects, optional subjects and current affairs.</p><div class="path-bottom"><span>Exam-focused preparation</span><b>↗</b></div></a>
+ </div>
+</section>
+<section class="section wrap" id="school">
+ <div class="section-heading"><div><div class="eyebrow">School education</div><h2>Every class. Every <span>subject.</span></h2><p>Choose a grade to open its dedicated learning space. Syllabus and board selection will be configurable.</p></div><span class="section-index">02 / CLASS 1–10</span></div>
+ <div class="grade-grid" id="gradeGrid"></div>
+ <div class="subject-strip"><div><b>Core subject library</b><span>Individual subject learning spaces, selected according to class and curriculum.</span></div><div class="subject-tags"><span>Mathematics</span><span>Physics</span><span>Chemistry</span><span>General Science</span><span>Biology</span><span>Computer Science</span><span>English</span><span>Urdu</span><span>Pakistan Studies</span><span>Islamiat</span></div></div>
+</section>
+<section class="section wrap" id="exam-centres">
+ <div class="section-heading"><div><div class="eyebrow">Focused preparation</div><h2>Dedicated <span>exam centres.</span></h2><p>Explore the main subjects and study modules for each pathway.</p></div><span class="section-index">03 / EXAM CENTRES</span></div>
+ <div class="exam-list">
+  <article class="exam-row" id="mdcat"><div class="exam-code">M</div><div class="exam-info"><span>MEDICAL ENTRY TEST</span><h3>MDCAT Preparation Centre</h3><p>Biology · Chemistry · Physics · English · Logical Reasoning</p><div class="module-tags"><i>Chapter MCQs</i><i>Timed mocks</i><i>Weak-topic review</i><i>Flashcards</i></div></div><button class="outline-btn open-path" data-path="MDCAT">Explore centre ↗</button></article>
+  <article class="exam-row" id="ecat"><div class="exam-code">E</div><div class="exam-info"><span>ENGINEERING ENTRY TEST</span><h3>ECAT Preparation Centre</h3><p>Mathematics · Physics · Chemistry · English · Computer Science where applicable</p><div class="module-tags"><i>Numerical practice</i><i>Formula revision</i><i>Timed mocks</i><i>Past papers</i></div></div><button class="outline-btn open-path" data-path="ECAT">Explore centre ↗</button></article>
+  <article class="exam-row" id="issb"><div class="exam-code">I</div><div class="exam-info"><span>PERSONAL DEVELOPMENT</span><h3>ISSB Preparation Centre</h3><p>Verbal and non-verbal reasoning · Communication · Interview preparation · General knowledge</p><div class="module-tags"><i>Reasoning practice</i><i>Interview learning</i><i>Group discussion</i><i>Reflection</i></div></div><button class="outline-btn open-path" data-path="ISSB">Explore centre ↗</button></article>
+  <article class="exam-row" id="ca"><div class="exam-code">CA</div><div class="exam-info"><span>PROFESSIONAL QUALIFICATION</span><h3>Chartered Accountancy Centre</h3><p>Accounting · Finance · Economics · Taxation · Audit · Business Law</p><div class="module-tags"><i>Journal entries</i><i>Numerical exercises</i><i>Concept tutor</i><i>Revision notes</i></div></div><button class="outline-btn open-path" data-path="CA">Explore centre ↗</button></article>
+  <article class="exam-row" id="css"><div class="exam-code">CSS</div><div class="exam-info"><span>COMPETITIVE EXAMINATION</span><h3>CSS Preparation Centre</h3><p>Essay · Precis · English composition · General Science & Ability · Pakistan Affairs · Optional subjects</p><div class="module-tags"><i>Essay outlines</i><i>Precis practice</i><i>Answer review</i><i>Current affairs</i></div></div><button class="outline-btn open-path" data-path="CSS">Explore centre ↗</button></article>
+ </div>
+ <p class="disclaimer">Exam structures and syllabi can change. Always verify the current requirements with the relevant official examination body.</p>
+</section>
+<section class="section wrap" id="tools">
+ <div class="section-heading"><div><div class="eyebrow">Universal learning toolkit</div><h2>Small tools. <span>Big progress.</span></h2><p>Open a tool to start a focused study session. Features that need an AI provider will be clearly identified.</p></div><span class="section-index">04 / STUDY TOOLS</span></div>
+ <div class="tool-grid">
+  <button class="tool-card" data-tool="notes"><span>✎</span><b>Notes workspace</b><small>Write and save study notes locally.</small><em>Open tool ↗</em></button>
+  <button class="tool-card" data-tool="quiz"><span>◉</span><b>MCQ practice builder</b><small>Turn your own notes into practice prompts.</small><em>Open tool ↗</em></button>
+  <button class="tool-card" data-tool="flashcards"><span>▣</span><b>Flashcard maker</b><small>Create and review question cards.</small><em>Open tool ↗</em></button>
+  <button class="tool-card" data-tool="planner"><span>◷</span><b>Study planner</b><small>Set a goal and organize your sessions.</small><em>Open tool ↗</em></button>
+  <button class="tool-card" data-tool="pdf"><span>▤</span><b>PDF study assistant</b><small>Select a PDF and inspect its available text locally.</small><em>Open tool ↗</em></button>
+  <button class="tool-card" data-tool="explainer"><span>✧</span><b>Concept explainer</b><small>Structure a topic into a simple learning brief.</small><em>Open tool ↗</em></button>
+ </div>
+ <div class="tool-note"><span>✦</span><p><b>Honest feature status</b><br>Local notes, flashcards, planning and text-based practice can work in your browser. AI-generated explanations, live syllabus retrieval, OCR and cloud accounts require their respective integrations and will not be presented as active until connected and tested.</p></div>
+</section>
+<section class="section wrap final-cta" id="how"><div><div class="eyebrow">Your learning journey starts here</div><h2>Make learning feel <span>manageable.</span></h2><p>Choose your path, open a tool, and build a consistent study routine.</p></div><a class="primary-btn" href="#pathways">Choose a study path ↗</a></section>
+</main>
+<footer class="footer wrap"><a class="brand" href="/"><span class="brand-mark">M</span><span>mindora<span class="brand-dot">.</span></span></a><p>Learn smarter. Go further.</p><small>© <span id="year"></span> Mindora. Study support, not a substitute for official syllabi or professional guidance.</small></footer>
+<div class="modal-backdrop" id="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">MINDORA WORKSPACE</span><h2 id="modalTitle">Study tool</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js" defer></script>
+</body></html>
