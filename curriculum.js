@@ -74,8 +74,8 @@ window.MINDORA_CURRICULUM = (() => {
       6:["Cells and organisation","Classification of living things","Matter and its properties","Force and motion","Energy and heat","Earth and space"],
       7:["Nutrition and respiration","Transport and reproduction in plants","Elements and compounds","Physical and chemical changes","Light and sound","Electricity and magnetism"],
       8:["Human body systems","Ecosystems and biodiversity","Atomic structure basics","Chemical reactions","Pressure and energy","Waves and electricity"],
-      9:["Science, technology and society","Environment and natural resources","Health and scientific reasoning"],
-      10:["Energy and environment","Science in everyday life","Technology and society"]
+      9:["Science, technology and society","Environment and natural resources","Health and scientific reasoning","Scientific method and evidence","Energy resources and sustainability","Earth systems and climate","Applied science in daily life"],
+      10:["Energy and environment","Science in everyday life","Technology and society","Human health and disease prevention","Materials, resources and recycling","Scientific investigation and data","Climate, ecosystems and sustainability"]
     },
     Biology:{
       6:["Living things and their organisation","Cells and simple microscopy","Classification of organisms","Plant nutrition","Human body and health"],
@@ -173,6 +173,22 @@ window.MINDORA_CURRICULUM = (() => {
     9:["Moral reasoning","Personal responsibility","Respect and human dignity","Community and citizenship"],
     10:["Ethical decision making","Rights and responsibilities","Justice and fairness","Interfaith respect and social harmony"]
   };
+    "General Knowledge":{
+      4:["Pakistan's provinces and regions","Maps, directions and landforms","Community services and local government","Culture, festivals and heritage","Environment and responsible citizenship"],
+      5:["Pakistan's geography and neighbouring countries","National symbols and important institutions","Rights, responsibilities and citizenship","Natural resources and conservation","Communication, transport and technology"]
+    },
+    "Religious Education":{
+      1:["Respect, kindness and sharing","Family and community values","Stories and traditions","Care for people, animals and nature"],
+      2:["Honesty and responsibility","Respecting different beliefs","Helping others and community service","Stories about kindness and courage"],
+      3:["Fairness and keeping promises","Places, practices and traditions","Peaceful living with others","Care for the environment"],
+      4:["Respectful understanding of different traditions","Moral choices in daily life","Community service and compassion","Peace, fairness and responsibility"],
+      5:["Beliefs and traditions: respectful literacy","Human dignity and equal respect","Honesty, justice and service","Interfaith understanding and peaceful citizenship"],
+      6:["Religious and ethical traditions in society","Respectful dialogue and listening","Rights, duties and compassion","Ethics in school and community"],
+      7:["Values, conscience and decision-making","Religious diversity and shared civic life","Justice, generosity and service","Respectful discussion of beliefs"],
+      8:["Ethics and social responsibility","Comparative understanding of traditions","Human rights and dignity","Conflict resolution and peaceful communities"],
+      9:["Religion, ethics and society","Freedom of belief and respectful citizenship","Moral reasoning and contemporary issues","Community welfare and social responsibility"],
+      10:["Ethical frameworks and public life","Religious diversity and constitutional citizenship","Justice, rights and responsibilities","Dialogue, tolerance and peaceful coexistence"]
+    },
   const learningTemplate = {
     sections:["Learning objectives","Simple explanation","Key definitions","Step-by-step concept breakdown","Worked examples","Common misconceptions","Practice questions","MCQs with explained answers","Quick revision summary"],
     contentPolicy:"Only show authored learning material after subject-matter review and source attribution. Never invent official syllabus coverage."
