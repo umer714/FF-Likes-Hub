@@ -24,7 +24,7 @@ window.MINDORA_SCHOOL_LESSONS_V10 = {
     example:"In 53, there are 5 tens (50) and 3 ones (3). Therefore 53 = 50 + 3. It is greater than 48 because 5 tens are more than 4 tens.",
     misconceptions:["The digit 5 does not always mean five ones; its position matters.","Zero in the ones place means there are no extra ones, not that the number disappears.","When tens are equal, the ones decide which number is greater."],
     practice:["Write 72 as tens plus ones.","Which is greater: 39 or 43? Explain using tens.","Arrange 26, 62 and 36 in ascending order."],
-    mcqs:[{q:"What is the value of 4 in 47?",options:["4","7","40","400"],answer:2,why:"The 4 is in the tens place, so its value is 4 tens or 40."},{q:"Which number is greatest?",options:["35","53","45"," thirty"],answer:1,why:"53 has five tens, more than the other two-digit numbers listed."},{q:"What is 68 written as tens and ones?",options:["6 + 8","60 + 8","8 + 60 tens","600 + 8"],answer:1,why:"Six tens equal 60 and eight ones equal 8."}],
+    mcqs:[{q:"What is the value of 4 in 47?",options:["4","7","40","400"],answer:2,why:"The 4 is in the tens place, so its value is 4 tens or 40."},{q:"Which number is greatest?",options:["35","53","45","30"],answer:1,why:"53 has five tens, more than the other two-digit numbers listed."},{q:"What is 68 written as tens and ones?",options:["6 + 8","60 + 8","8 + 60 tens","600 + 8"],answer:1,why:"Six tens equal 60 and eight ones equal 8."}],
     summary:["A digit's position gives it its place value.","Two-digit numbers contain tens and ones.","Compare tens before comparing ones."]
   },
   "Class 3::English::Singular and plural": {
