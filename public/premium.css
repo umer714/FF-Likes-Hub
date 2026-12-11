@@ -357,3 +357,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .mastery-subject-row>strong{color:#4f5fc0;font-size:14px;text-align:right}
 .mastery-disclaimer{font-size:11px;line-height:1.6;color:#8792a4;margin:18px 0 0;padding-top:13px;border-top:1px solid #edf0f5}
 @media(max-width:650px){.mastery-overview-grid{grid-template-columns:1fr}.mastery-subject-columns{grid-template-columns:1fr;gap:16px}.mastery-analytics .workspace-panel-head{display:block}.mastery-coverage{display:inline-block;margin-top:10px}}
+
+
+/* Phase 1 — subject performance, weekly learning trend and actionable recommendations */
+.learning-analytics-grid{margin:18px 0 22px;align-items:stretch}
+.quiz-subject-list,.recommended-topic-list{display:grid;gap:3px}
+.quiz-subject-row{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f5}
+.quiz-subject-row b,.recommended-topic b{display:block;color:#27354d;font-size:13px}
+.quiz-subject-row small,.recommended-topic small{display:block;color:#7a879b;font-size:10px;margin-top:3px}
+.quiz-subject-row .progress-track{height:6px;margin-top:8px;background:#edf0f6}
+.quiz-subject-row .progress-track i{background:linear-gradient(90deg,#526fae,#8ca4d0)}
+.quiz-subject-row>strong{font-size:14px;color:#405d91;text-align:right}
+.learning-trend-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;min-height:160px;padding:12px 0 2px}
+.learning-trend-day{display:grid;grid-template-rows:105px auto auto;gap:6px;justify-items:center;align-items:end;min-width:0}
+.learning-trend-bar{width:min(28px,70%);height:100%;display:flex;align-items:flex-end;border-radius:8px;background:#eef2f8;overflow:hidden}
+.learning-trend-bar i{display:block;width:100%;min-height:0;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#8da4cd,#526fae)}
+.learning-trend-day>b{font-size:10px;color:#435b85}.learning-trend-day small{font-size:9px;color:#8994a6}
+.learning-insight{padding:12px 14px;border:1px solid #e1e8f3;border-radius:12px;background:#f7f9fd;color:#53627a;font-size:12px;line-height:1.6}
+.recommended-topic{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #edf0f5}
+.recommended-topic>div{min-width:0}.recommended-topic span{display:block;color:#66758e;font-size:10px;margin-top:5px}
+.recommended-topic button{flex:0 0 auto;min-height:35px;font-size:10px}
+.learning-signal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.learning-signal-list article{display:grid;gap:4px;padding:13px;border:1px solid #e5eaf2;border-radius:12px;background:#fafbfe}
+.learning-signal-list b{font:800 21px "Manrope",sans-serif;color:#2e4265}.learning-signal-list span{font-size:10px;line-height:1.4;color:#7b879b}
+@media(max-width:650px){.learning-trend-chart{gap:5px}.learning-trend-day{grid-template-rows:85px auto auto}.recommended-topic{align-items:flex-start;flex-direction:column}.recommended-topic button{width:100%}.learning-signal-list{grid-template-columns:1fr 1fr}}
