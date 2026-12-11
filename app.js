@@ -39,7 +39,7 @@ function openPath(name){
  $("#openSubject").onclick=()=>{const subject=$("#pathSubject").value,topic=$("#pathTopic").value.trim(),board=$("#pathBoard").value;if(!board){notify("Select your board or curriculum first.");return}const selected={path:name,subject,topic,board,grade};store.set("last-path",selected);openSubject(name,subject,topic,board,grade)};
 }
 function courseSource(path,board){
- if(MINDORA_CURRICULUM.examTracks[path])return {code:"exam",authority:"Relevant exam authority",status:"needs-current-notice",urls:[],note:"Use the current official admission, qualification or examination notice to confirm the applicable syllabus and assessment pattern."};
+ if(MINDORA_CURRICULUM.examTracks[path])return MINDORA_CURRICULUM.examSources[path]||{code:"exam",authority:"Relevant exam authority",status:"needs-current-notice",urls:[],note:"Use the current official examination notice to confirm the applicable syllabus."};
  if(path.startsWith("Class ")&&board==="Federal Board (FBISE)")return MINDORA_CURRICULUM.boardRegistry[board];
  if(path.startsWith("Class ")&&board==="Punjab Boards")return MINDORA_CURRICULUM.boardRegistry[board];
  if(path.startsWith("Class ")&&board==="KPK Boards")return MINDORA_CURRICULUM.boardRegistry[board];
