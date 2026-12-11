@@ -156,3 +156,22 @@
 .topic-tool-strip>p{color:#aeb3c9}
 .topic-tool-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 @media(max-width:850px){.curriculum-grid{grid-template-columns:1fr}.topic-learning-grid{grid-template-columns:1fr}}
+
+/* Structured lesson pack presentation */
+.lesson-verified-note{display:grid;gap:7px;margin:22px 0;padding:17px 20px;border:1px solid rgba(144,130,255,.28);border-radius:15px;background:rgba(107,91,220,.09)}
+.lesson-verified-note b{color:#d8d1ff;font-size:13px}
+.lesson-verified-note span{color:#aeb3c9;font-size:12px;line-height:1.6}
+.lesson-bullet-list{padding-left:20px;margin:12px 0;color:#c1c5d7;line-height:1.8;font-size:13px}
+.lesson-bullet-list li{padding:3px 0}
+.lesson-definitions{display:grid;gap:10px;margin:14px 0}
+.lesson-definitions>div{padding:12px 14px;border:1px solid rgba(150,157,190,.12);border-radius:12px;background:rgba(255,255,255,.025)}
+.lesson-definitions dt{font-weight:700;color:#d9d4ff;margin-bottom:5px}
+.lesson-definitions dd{margin:0;color:#aeb3c9;line-height:1.65;font-size:13px}
+.topic-learning-card>p{color:#b8bed2;line-height:1.8;font-size:14px}
+.lesson-mcq-list{display:grid;gap:10px;margin-top:12px}
+.lesson-mcq{padding:14px 16px;border:1px solid rgba(150,157,190,.14);border-radius:13px;background:rgba(255,255,255,.025)}
+.lesson-mcq summary{cursor:pointer;color:#e5e7f3;line-height:1.6}
+.lesson-mcq ol{padding-left:23px;color:#b8bed2;line-height:1.8;font-size:13px}
+.lesson-mcq .correct-option{color:#c7bcff;font-weight:700}
+.lesson-mcq p{color:#aeb3c9;font-size:13px;line-height:1.7}
+.lesson-mcq p b{color:#e0dcff}
