@@ -6,15 +6,26 @@
   const boardProfiles={
     "Punjab Boards":{
       code:"punjab",label:"Punjab Board",authority:"Punjab Education, Curriculum, Training and Assessment Authority (PECTAA) / Punjab textbook authorities",
-      academicSession:"2026-27",sourceType:"Smart Syllabus, curriculum notices and official e-books",
-      urls:["https://pectaa.edu.pk/curriculum-compliance/","https://www.elearn.gov.pk/"],
-      note:"Punjab pathway: verify the current grade, subject, medium and academic-session Smart Syllabus before marking a chapter complete. Board examination notices and textbook editions may differ by year."
+      academicSession:"2026-27",sourceType:"PECTAA curriculum, grade-wise e-books and current Smart Syllabus",
+      urls:["https://pectaa.edu.pk/curriculum-compliance/","https://pectaa.edu.pk/books-and-publications/","https://www.elearn.gov.pk/"],
+      gradeSources:{
+        primary:{authority:"PECTAA / Punjab textbook authorities",sourceType:"Grades I-V curriculum standards and current official e-books",urls:["https://pectaa.edu.pk/curriculum-compliance/","https://pectaa.edu.pk/books-and-publications/"],note:"Use the current grade-wise PECTAA curriculum and e-book. Confirm the subject, medium (Urdu/English) and academic-year edition."},
+        middle:{authority:"PECTAA / Punjab textbook authorities",sourceType:"Grade VI-VIII curriculum and official textbook library",urls:["https://pectaa.edu.pk/books-and-publications/","https://www.elearn.gov.pk/"],note:"Verify each subject against the current Punjab textbook edition and applicable curriculum/SLO document. Do not substitute a generic topic outline for the official chapter order."},
+        secondary:{authority:"PECTAA / Punjab Boards",sourceType:"2026-27 Smart Syllabus, prescribed textbooks and BISE notices",urls:["https://pectaa.edu.pk/curriculum-compliance/","https://pectaa.edu.pk/books-and-publications/"],note:"Check the current 2026-27 Smart Syllabus, deleted topics, prescribed textbooks, pairing scheme and the relevant BISE notice for the student's examination session."}
+      },
+      note:"Punjab pathway: verify the current grade, subject, medium and academic-session source before marking a chapter complete. Smart Syllabus and examination notices can change by year."
     },
     "Federal Board (FBISE)":{
-      code:"fbise",label:"Federal Board (FBISE)",authority:"Federal Board of Intermediate and Secondary Education",
-      academicSession:"2026-27",sourceType:"FBISE syllabus, scheme of studies, SLOs, model papers and textbook notices",
-      urls:["https://fbise.edu.pk/syllabus.php","https://fbise.edu.pk/curriculum_model_paper.php","https://www.fbise.edu.pk/notifications/"],
-      note:"Federal pathway: map learning to the applicable FBISE scheme, curriculum/SLOs, model papers and current textbook notice. Cohort and academic-session changes must be checked before claiming full coverage."
+      code:"federal",label:"Federal Curriculum / FBISE",authority:"National Curriculum Council (NCC) / Ministry of Federal Education for school grades; FBISE for SSC examinations",
+      examinationAuthority:"Federal Board of Intermediate and Secondary Education (FBISE)",
+      academicSession:"2026-27",sourceType:"NCC / Federal school curriculum for Grades I-VIII; FBISE syllabus, scheme, SLOs and model papers for SSC Grades IX-X",
+      urls:["https://ncc.gov.pk/","https://www.mofept.gov.pk/","https://fbise.edu.pk/syllabus.php","https://fbise.edu.pk/curriculum_model_paper.php"],
+      gradeSources:{
+        primary:{authority:"National Curriculum Council / Ministry of Federal Education",sourceType:"National Curriculum of Pakistan and Federal school curriculum, Grades I-V",urls:["https://ncc.gov.pk/","https://www.mofept.gov.pk/"],note:"For Grades I-V, use the applicable National Curriculum of Pakistan subject standards and Federal school textbook edition. FBISE is not the primary-grade examination authority; do not label these chapters as an FBISE SSC syllabus."},
+        middle:{authority:"National Curriculum Council / Federal Directorate of Education",sourceType:"Federal middle-school curriculum and subject assessment frameworks, Grades VI-VIII",urls:["https://ncc.gov.pk/","https://www.mofept.gov.pk/"],note:"Use the latest approved subject curriculum, SLOs and assessment framework for Grades VI-VIII. Treat draft documents as drafts until an approved/current version is confirmed."},
+        secondary:{authority:"Federal Board of Intermediate and Secondary Education (FBISE)",sourceType:"FBISE SSC-I / SSC-II syllabus, revised scheme, model papers and textbook notices",urls:["https://fbise.edu.pk/syllabusSSC-I.php","https://fbise.edu.pk/syllabusSSC-II.php","https://fbise.edu.pk/curriculum_model_paper.php","https://fbise.edu.pk/allpaper.php"],note:"For Grades IX-X, use the applicable FBISE SSC scheme, subject syllabus/SLOs, assessment framework, model papers and current textbook notice. Confirm cohort and examination-year changes before claiming complete coverage."}
+      },
+      note:"Federal pathway: Grades I-VIII follow the relevant Federal/NCC school curriculum and approved textbook sources; FBISE's board examination syllabus applies at SSC Grades IX-X. Keep these authorities distinct."
     }
   };
   Object.entries(boardProfiles).forEach(([name,p])=>{
