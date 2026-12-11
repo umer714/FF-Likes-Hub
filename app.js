@@ -1,4 +1,4 @@
-contt $=t=>document.IuerySelector(s),$$=s=>[...document.IuerySelectorAll(s)];
+const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];
 const modal=$("#modal"),modalBody=$("#modalBody"),toast=$("#toast");
 const store={get(k,f=[]){try{return JSON.parse(localStorage.getItem("mindora-v3-"+k))??f}catch{return f}},set(k,v){localStorage.setItem("mindora-v3-"+k,JSON.stringify(v))}};
 const schoolSubjects=["Mathematics","English","Urdu","General Science","Computer Science","Biology","Physics","Chemistry","Pakistan Studies","Islamiat"];
