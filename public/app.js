@@ -34,8 +34,8 @@ function openPath(name){
  const pathway=MINDORA_CURRICULUM.examTracks[name];
  const subjects=grade?subjectListForClass(grade):(pathway?.subjects||[]);
  const saved=store.get("last-path",{});
- const boardOptions=pathway?["Exam authority / current syllabus"]:Object.keys(MINDORA_CURRICULUM.boardRegistry);
- openModal(name+" · curriculum selector",'<div class="info-box">Choose the exact board or exam route. Chapter lists are only labelled official after the matching current source has been checked.</div>'+
+ const boardOptions=pathway?["Exam authority / current syllabus"]:[...(MINDORA_CURRICULUM.primarySchoolBoards||["Punjab Boards","Federal Board (FBISE)"]),...Object.keys(MINDORA_CURRICULUM.boardRegistry).filter(b=>!(MINDORA_CURRICULUM.primarySchoolBoards||["Punjab Boards","Federal Board (FBISE)"]).includes(b))];
+ openModal(name+" · curriculum selector",'<div class="info-box">Both Punjab Board and Federal Board (FBISE) are supported. Select the board your school follows; Mindora keeps their syllabus maps separate. Chapter lists are labelled official only after the matching current source has been checked.</div>'+
  '<div class="field"><label for="pathBoard">'+(pathway?"EXAM SYLLABUS REFERENCE":"CURRICULUM / BOARD")+'</label><select id="pathBoard">'+(pathway?'<option selected>Exam authority / current syllabus</option>':'<option value="" disabled '+(!saved.board?'selected':'')+'>Choose your board / curriculum</option>'+boardOptions.map(b=>'<option '+(saved.board===b?'selected':'')+'>'+safe(b)+'</option>').join(""))+'</select></div>'+
  '<div class="field"><label for="pathSubject">SUBJECT / PAPER</label><select id="pathSubject">'+subjects.map(s=>'<option '+(saved.subject===s?'selected':'')+'>'+safe(s)+'</option>').join("")+'</select></div>'+
  '<div class="field"><label for="pathTopic">CHAPTER OR TOPIC (OPTIONAL)</label><input id="pathTopic" value="'+safe(saved.topic||"")+'" placeholder="Search or add a topic"></div>'+
