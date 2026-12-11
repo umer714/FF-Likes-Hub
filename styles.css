@@ -497,3 +497,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Focus session — a functional, persistent study timer in the student dashboard. */
+.focus-panel{margin:22px 0;padding:24px;background:linear-gradient(125deg,rgba(215,189,138,.065),rgba(198,180,244,.045) 58%,rgba(185,201,232,.035))}
+.focus-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.focus-heading h2{margin:7px 0 5px;font-size:23px}
+.focus-heading p{margin:0;color:var(--muted,#aaa6b2);font-size:13px;line-height:1.65}
+.focus-today{display:grid;gap:3px;text-align:right;min-width:94px}
+.focus-today strong{font:600 27px 'Manrope',sans-serif;color:#e6d2aa}
+.focus-today span,.focus-foot{font-size:10px;letter-spacing:.1em;color:#aaa4ae}
+.focus-controls{display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(250px,1.3fr);align-items:center;gap:24px;margin-top:23px}
+.focus-controls .workspace-field{margin:0}
+.focus-clock{font:600 clamp(34px,5vw,48px) 'Manrope',sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:#f3ecdf;min-width:150px;text-align:center}
+.focus-buttons{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.focus-buttons button{min-height:42px}
+.focus-foot{display:flex;justify-content:space-between;gap:14px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(215,189,138,.12);letter-spacing:0}
+@media(max-width:760px){.focus-controls{grid-template-columns:1fr;gap:14px}.focus-clock{text-align:left}.focus-buttons{justify-content:flex-start}.focus-heading{align-items:flex-start}}
+@media(max-width:430px){.focus-panel{padding:18px}.focus-foot{flex-direction:column}}
