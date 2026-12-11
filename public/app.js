@@ -226,6 +226,9 @@ function toolFormMarkup(id,preset){
  if(id==="flashcards")return '<label class="workspace-field"><span>QUESTION</span><input id="ws-title" placeholder="What is a cell?"></label><label class="workspace-field"><span>ANSWER</span><textarea id="ws-text" placeholder="The basic structural and functional unit of life."></textarea></label><button class="primary-action" id="wsSave">Save flashcard</button><button type="button" class="secondary-action" id="flashcardStudy">Start spaced-recall review</button><div id="flashcardStudyStage" aria-live="polite"></div><div id="wsResult"></div>';
  if(id==="planner")return '<div class="planner-intro workspace-note"><b>Build a study plan you can actually follow.</b><p>Set a clear learning target, choose a realistic session length and give it a deadline. Your plan stays saved in this browser.</p></div>'+field("title","STUDY TARGET",(preset.subject||"Subject")+" — "+(preset.topic||"Chapter"))+'<div class="planner-form-grid"><label class="workspace-field"><span>TARGET DATE</span><input id="ws-date" type="date" min="'+new Date().toISOString().slice(0,10)+'"></label><label class="workspace-field"><span>SESSION LENGTH</span><select id="ws-duration"><option value="15">15 minutes</option><option value="25" selected>25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">2 hours</option></select></label><label class="workspace-field"><span>PRIORITY</span><select id="ws-priority"><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></label></div><label class="workspace-field"><span>SESSION NOTES (OPTIONAL)</span><textarea id="ws-text" rows="3" placeholder="What exactly will you learn or practise?"></textarea></label><button class="primary-action" id="wsSave">Add study target</button><div id="wsResult" aria-live="polite"></div><section class="planner-board" id="plannerBoard"></section>';
  if(id==="pdf")return '<label class="workspace-field"><span>SELECT PDF</span><input id="ws-file" type="file" accept="application/pdf"></label><div class="workspace-note">Selectable-text PDF extraction runs locally in your browser. Scanned PDFs need OCR, which is not included. Files are not uploaded to Mindora.</div><div id="pdfExtractStatus" class="workspace-note" aria-live="polite">Choose a PDF up to 25 MB; extraction is limited to 40 pages.</div><label class="workspace-field"><span>EXTRACTED TEXT PREVIEW</span><textarea id="pdfExtractedText" rows="12" readonly placeholder="Extracted text appears here..."></textarea></label><button type="button" class="primary-action" id="pdfSaveNotes" disabled>Save extracted text to notes</button><div id="wsResult"></div>';
+
+ if(id==="brief")return field("title","TOPIC / CONCEPT",preset.topic||"Enter a topic")+'<label class="workspace-field"><span>SUBJECT CONTEXT</span><input id="briefContext" value="'+safe([preset.path,preset.subject].filter(Boolean).join(" · "))+'" placeholder="Class, exam or subject"></label><label class="workspace-field"><span>YOUR SOURCE NOTES / QUESTION</span><textarea id="ws-text" rows="6" placeholder="Paste trusted notes or describe what you want to understand..."></textarea></label><div class="workspace-note"><b>AI prompt studio</b><p>Builds a detailed prompt for an AI service you choose. It does not send your notes to an AI model or claim a live AI connection.</p></div><button type="button" class="primary-action" id="briefBuildPrompt">Build study prompt</button><div id="briefPromptResult" aria-live="polite"></div><button class="secondary-action" id="wsSave">Save study brief</button><div id="wsResult"></div>';
+
  return field("title","TOPIC / ENTRY TITLE",preset.topic||"Enter a topic")+ '<label class="workspace-field"><span>DETAILS / EXPLANATION</span><textarea id="ws-text" placeholder="Write your explanation, worked example or revision notes..."></textarea></label><button class="primary-action" id="wsSave">Save entry</button><div id="wsResult"></div>';
 }
 function openTool(id,preset={}){
@@ -287,6 +290,23 @@ function openTool(id,preset={}){
     render();stop();timer=setInterval(tick,1000);stage.scrollIntoView({behavior:"smooth",block:"start"});
    };
   renderBank();
+ }
+ if(id==="brief"){
+  $("#briefBuildPrompt").onclick=async()=>{
+   const topic=$("#ws-title").value.trim(),context=$("#briefContext").value.trim(),notes=$("#ws-text").value.trim();
+   if(!topic||!notes){notify("Add a topic and source notes or a question first.");return}
+   const prompt=[
+    "Act as a careful educational tutor. Explain the topic at the learner's level in simple language, then build toward accurate subject terminology.",
+    "Include learning objectives, key definitions, a step-by-step explanation, a worked example, common misconceptions, five practice questions with explained answers, and a concise revision summary.",
+    "Flag uncertainty. Do not invent facts or claim official syllabus alignment unless the supplied source establishes it.",
+    "Context: "+(context||"Not specified"),
+    "Topic: "+topic,
+    "Learner's source notes or question:\n"+notes
+   ].join("\n\n");
+   $("#briefPromptResult").innerHTML='<div class="workspace-note"><b>Prompt ready</b><p>Review it before sharing it with your chosen AI service.</p><textarea id="briefPromptText" rows="12" readonly></textarea><button type="button" class="secondary-action" id="briefCopyPrompt">Copy prompt</button></div>';
+   $("#briefPromptText").value=prompt;
+   $("#briefCopyPrompt").onclick=async()=>{try{await navigator.clipboard.writeText(prompt);notify("Study prompt copied.")}catch{const box=$("#briefPromptText");box.focus();box.select();notify("Select and copy the prompt manually.")}};
+  };
  }
  if(id==="pdf"){
   const input=$("#ws-file"),status=$("#pdfExtractStatus"),preview=$("#pdfExtractedText"),save=$("#pdfSaveNotes");
