@@ -160,9 +160,22 @@ window.MINDORA_CURRICULUM = (() => {
     CA:{authority:"The Institute of Chartered Accountants of Pakistan (ICAP)",status:"official-qualification-route",urls:["https://icap.org.pk/learn-about-ca/entry-routes/full-time-scheme/"],note:"Choose the applicable ICAP route and current syllabus. Paper names and exemptions can vary by route and policy."},
     CSS:{authority:"Federal Public Service Commission (FPSC)",status:"official-syllabus-index",urls:["https://www.fpsc.gov.pk/Syllabuses"],note:"Use the current FPSC CSS syllabus, rules and notices. Optional subjects and exam-cycle requirements must be confirmed from FPSC."}
   };
+  schoolTopicMaps["Islamic Studies"] = schoolTopicMaps.Islamiat;
+  schoolTopicMaps["General Mathematics"] = {
+    9:["Number systems and operations","Algebraic expressions","Linear equations","Geometry and mensuration","Ratio and proportion","Statistics"],
+    10:["Percentages and financial arithmetic","Algebra and equations","Measurement and mensuration","Graphs and data","Probability basics"]
+  };
+  schoolTopicMaps["Functional Mathematics"] = {
+    9:["Numbers in everyday contexts","Ratio, rate and proportion","Percentages and financial literacy","Measurement and unit conversion","Tables, charts and data"],
+    10:["Financial mathematics","Rates and variation","Measurement and scale","Interpreting data","Practical problem solving"]
+  };
+  schoolTopicMaps.Ethics = {
+    9:["Moral reasoning","Personal responsibility","Respect and human dignity","Community and citizenship"],
+    10:["Ethical decision making","Rights and responsibilities","Justice and fairness","Interfaith respect and social harmony"]
+  };
   const learningTemplate = {
     sections:["Learning objectives","Simple explanation","Key definitions","Step-by-step concept breakdown","Worked examples","Common misconceptions","Practice questions","MCQs with explained answers","Quick revision summary"],
     contentPolicy:"Only show authored learning material after subject-matter review and source attribution. Never invent official syllabus coverage."
   };
-  return {version:"0.4.0",grades,schoolSubjects,boardRegistry,examTracks,examSources,schoolTopicMaps,learningTemplate};
+  return {version:"0.5.0",grades,schoolSubjects,boardRegistry,examTracks,examSources,schoolTopicMaps,learningTemplate};
 })();
