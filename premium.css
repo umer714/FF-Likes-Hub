@@ -585,3 +585,18 @@ body.nav-open:before{content:"";position:fixed;inset:0;z-index:35;background:rgb
 .exam-content-note{margin:15px 0 0;padding-top:13px;border-top:1px solid #e7ebf3;color:#778198;font-size:11px;line-height:1.6}
 @media(max-width:760px){.exam-command-head{display:block}.exam-command-stats{margin-top:16px}.exam-command-stats span{flex:1;min-width:0}.exam-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.exam-module-grid{grid-template-columns:1fr}.exam-module-card{min-height:52px}}
+
+
+/* Phase 5 — advanced learning workflows */
+.mcq-timer-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.mcq-countdown{min-width:104px;padding:12px 16px;border:1px solid #dce5f3;border-radius:14px;background:#f3f7fd;text-align:center}
+.mcq-countdown span,.flashcard-review-head{display:block;color:#64748b;font-size:11px;font-weight:800;letter-spacing:.09em}
+.mcq-countdown strong{display:block;color:#19345f;font-size:25px;font-variant-numeric:tabular-nums}
+.flashcard-review-head{display:flex;justify-content:space-between;margin:18px 0 10px}
+.flashcard-review-card{display:flex;width:100%;min-height:190px;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;border:1px solid #dce5f3;border-radius:20px;background:linear-gradient(145deg,#f8fbff,#edf3fc);color:#1c2e4c;text-align:center;cursor:pointer}
+.flashcard-review-card small{color:#54719b;font-size:11px;font-weight:800;letter-spacing:.12em}
+.flashcard-review-card strong{font-size:clamp(19px,3vw,27px);line-height:1.4}
+.flashcard-review-card span{color:#64748b;font-size:12px}
+.flashcard-rating-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.flashcard-rating-row button{min-height:44px;border:1px solid #dce5f3;border-radius:12px;background:#fff;color:#263b5e;font-weight:700;cursor:pointer}
+@media(max-width:640px){.mcq-timer-row{align-items:flex-start}.flashcard-rating-row{grid-template-columns:repeat(2,minmax(0,1fr))}.flashcard-review-card{min-height:160px;padding:20px}}
