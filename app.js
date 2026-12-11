@@ -73,7 +73,8 @@ function openTopic(path,subject,topic,board,grade){
  const lessonId=[board,path,subject,topic].join("::");
  const completedLessons=store.get("completed-lessons",[]);
  const lessonDone=completedLessons.includes(lessonId);
- const pack=MINDORA_LESSONS[path+"::"+subject+"::"+topic]||MINDORA_SCHOOL_LESSONS[path+"::"+subject+"::"+topic]||MINDORA_SCHOOL_LESSONS_V2?.[path+"::"+subject+"::"+topic];
+ const lessonKey=path+"::"+subject+"::"+topic;
+ const pack=MINDORA_LESSONS[lessonKey]||MINDORA_SCHOOL_LESSONS[lessonKey]||MINDORA_SCHOOL_LESSONS_V2?.[lessonKey]||MINDORA_SCHOOL_LESSONS_V3?.[lessonKey]||MINDORA_EXAM_LESSONS_V2?.[lessonKey];
  const lessonHeader=pack?'<div class="lesson-verified-note"><b>'+safe(pack.level)+'</b><span>'+safe(pack.review)+'</span></div>':'<div class="curriculum-source"><b>Detailed lesson pack pending</b><p>This topic is listed in the learning map, but its full explanation has not yet been authored and reviewed. The page structure is ready; content will be published in subject-wise batches.</p></div>';
  const section=(title,body)=>'<section class="workspace-panel topic-learning-card"><h2>'+safe(title)+'</h2>'+body+'</section>';
  const list=(items)=>'<ul class="lesson-bullet-list">'+items.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul>';
