@@ -73,9 +73,14 @@ window.MINDORA_CURRICULUM = (() => {
       5:["Cells and simple organisms","Human body systems","Mixtures and materials","Force, work and energy","Environment and resources"],
       6:["Cells and organisation","Classification of living things","Matter and its properties","Force and motion","Energy and heat","Earth and space"],
       7:["Nutrition and respiration","Transport and reproduction in plants","Elements and compounds","Physical and chemical changes","Light and sound","Electricity and magnetism"],
-      8:["Human body systems","Ecosystems and biodiversity","Atomic structure basics","Chemical reactions","Pressure and energy","Waves and electricity"]
+      8:["Human body systems","Ecosystems and biodiversity","Atomic structure basics","Chemical reactions","Pressure and energy","Waves and electricity"],
+      9:["Science, technology and society","Environment and natural resources","Health and scientific reasoning"],
+      10:["Energy and environment","Science in everyday life","Technology and society"]
     },
     Biology:{
+      6:["Living things and their organisation","Cells and simple microscopy","Classification of organisms","Plant nutrition","Human body and health"],
+      7:["Cell structure and function","Plant reproduction","Human nutrition","Respiration","Ecosystems"],
+      8:["Transport in plants","Human transport system","Coordination and response","Reproduction and inheritance basics","Biodiversity"],
       9:["Introduction to Biology","Solving a Biological Problem","Biodiversity","Cells and Cell Organelles","Cell Cycle","Enzymes","Bioenergetics","Nutrition","Transport"],
       10:["Gaseous Exchange","Homeostasis","Coordination and Control","Support and Movement","Reproduction","Inheritance","Man and His Environment","Biotechnology","Pharmacology"]
     },
@@ -86,6 +91,13 @@ window.MINDORA_CURRICULUM = (() => {
     Chemistry:{
       9:["Fundamentals of Chemistry","Structure of Atoms","Periodic Table and Periodicity","Chemical Bonding","Physical States of Matter","Solutions","Electrochemistry","Chemical Reactivity"],
       10:["Chemical Equilibrium","Acids, Bases and Salts","Organic Chemistry","Hydrocarbons","Biochemistry","The Atmosphere","Water","Chemical Industries"]
+    },
+    "Computer Studies":{
+      1:["Computer parts","Using a keyboard and mouse","Computer care and safety","Drawing and simple digital work"],
+      2:["Input and output devices","Files and folders","Keyboard skills","Safe and responsible computer use"],
+      3:["Hardware and software","Operating a computer","Word processing basics","Internet safety"],
+      4:["Computer components","Operating systems","Word processing and presentations","Algorithms in daily life"],
+      5:["Data and information","Storage devices","Internet and digital citizenship","Step-by-step algorithms"]
     },
     "Computer Science":{
       1:["Computer parts","Using a keyboard and mouse","Computer care and safety","Drawing and simple digital work"],
@@ -98,6 +110,28 @@ window.MINDORA_CURRICULUM = (() => {
       8:["Computer architecture","Number systems","Algorithm design","Programming fundamentals","Databases and networks"],
       9:["Computer fundamentals","Problem solving and algorithms","Programming basics","Data representation","Networks and communication"],
       10:["Programming constructs","Data structures: introduction","Database concepts","Computer networks","Web and digital security"]
+    },
+    "General Knowledge":{
+      1:["Myself and my family","Home and school","People who help us","Weather and seasons","Road and personal safety"],
+      2:["Community helpers","Our neighbourhood","Plants and animals around us","Transport and communication","Good citizenship"],
+      3:["Pakistan and its symbols","Maps and directions","Community and culture","Natural environment","Important national days"]
+    },
+    "Social Studies":{
+      4:["Family and community","Maps and directions","Local history and culture","Resources and occupations"],
+      5:["Pakistan: land and people","Citizenship and responsibilities","Culture and heritage","Natural resources","Community and government"],
+      6:["Geography and maps","Early human societies","Culture and heritage","Citizenship and community"],
+      7:["Physical geography","Historical societies","Culture and identity","Civic responsibilities"],
+      8:["Geography and population","Historical change","Government and citizenship","Resources and development"]
+    },
+    History:{
+      6:["Introduction to history","Early civilisations","Historical sources","Ancient societies"],
+      7:["Regional history","Muslim civilisation: overview","Historical timelines","Culture and heritage"],
+      8:["South Asian history: overview","Reform and change","Historical evidence","Modern developments"]
+    },
+    Geography:{
+      6:["The Earth and maps","Landforms","Weather and climate","Water resources"],
+      7:["Continents and oceans","Climate and vegetation","Population and settlement","Natural resources"],
+      8:["Physical geography","Human geography","Environment and sustainability","Economic activities"]
     },
     "Pakistan Studies":{
       6:["Geography of Pakistan","People and culture","Natural resources","Citizenship and responsibilities"],
@@ -123,5 +157,5 @@ window.MINDORA_CURRICULUM = (() => {
     sections:["Learning objectives","Simple explanation","Key definitions","Step-by-step concept breakdown","Worked examples","Common misconceptions","Practice questions","MCQs with explained answers","Quick revision summary"],
     contentPolicy:"Only show authored learning material after subject-matter review and source attribution. Never invent official syllabus coverage."
   };
-  return {version:"0.2.0",grades,schoolSubjects,boardRegistry,examTracks,schoolTopicMaps,learningTemplate};
+  return {version:"0.3.0",grades,schoolSubjects,boardRegistry,examTracks,schoolTopicMaps,learningTemplate};
 })();
