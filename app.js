@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // All Mindora controls are buttons, not form-submit controls. Apply this to initial and dynamically rendered buttons.
 const setSafeButtonTypes=root=>{if(root.matches?.("button")&&!root.hasAttribute("type"))root.type="button";root.querySelectorAll?.("button:not([type])").forEach(button=>button.type="button")};
 document.addEventListener("DOMContentLoaded",()=>{setSafeButtonTypes(document);new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)setSafeButtonTypes(node)}))).observe(document.body,{childList:true,subtree:true})});
