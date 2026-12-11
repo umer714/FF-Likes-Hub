@@ -282,8 +282,85 @@ $("#profileBtn").onclick=profile;$("#profileTop").onclick=profile;
 $("#savedBtn").onclick=()=>{const n=store.get("notes"),f=store.get("flashcards"),p=store.get("plans");openModal("Saved learning items",'<div class="result-box">Notes: '+n.length+'\nFlashcards: '+f.length+'\nStudy plans: '+p.length+'</div>')};
 document.addEventListener("click",e=>{if(e.target.id==="export"){const data={notes:store.get("notes"),flashcards:store.get("flashcards"),plans:store.get("plans"),exportedAt:new Date().toISOString()};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="mindora-learning-backup.json";a.click();URL.revokeObjectURL(a.href);notify("Export started.")}});
 $("#menuToggle").onclick=()=>$("#sidebar").classList.toggle("open");
-$("#globalSearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();$$(".path-card,.tool-card,.grade-card").forEach(el=>el.hidden=q&&!el.textContent.toLowerCase().includes(q));if(q){$("#crumbCurrent").textContent="Search results";}else{$$(".path-card,.tool-card,.grade-card").forEach(el=>el.hidden=false)}});
-$("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Escape"){e.target.value="";e.target.dispatchEvent(new Event("input"))}if(e.key==="Enter"){const q=e.target.value.toLowerCase();const found=$$(".path-card,.tool-card,.grade-card").find(el=>!el.hidden);if(found)found.click()}});
+// Global discovery searches across grades, subjects, exam domains, tools and lesson packs.
+const searchPanel=$("#globalSearchResults");
+let searchMatches=[],searchActive=-1;
+const normaliseSearch=s=>String(s||"").toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").trim();
+function makeSearchIndex(){
+ const items=[];
+ for(let grade=1;grade<=10;grade++){
+  const path="Class "+grade, subjects=subjectListForClass(grade);
+  items.push({kind:"grade",title:"Class "+grade,meta:"School learning · Grade "+grade,path});
+  subjects.forEach(subject=>{
+   items.push({kind:"subject",title:subject,meta:path+" · Subject",path,subject,board:"Punjab Boards",grade});
+   const topics=MINDORA_CURRICULUM.schoolTopicMaps?.[subject]?.[grade]||[];
+   topics.forEach(topic=>items.push({kind:"topic",title:topic,meta:path+" · "+subject,path,subject,topic,board:"Punjab Boards",grade}));
+  });
+ }
+ Object.entries(MINDORA_CURRICULUM.examTracks||{}).forEach(([path,track])=>{
+  items.push({kind:"path",title:path,meta:"Exam pathway · "+(track.cycle||"Current route"),path});
+  (track.subjects||[]).forEach(subject=>{
+   items.push({kind:"subject",title:subject,meta:path+" · Subject",path,subject,board:"Exam authority / current syllabus"});
+   (track.domains?.[subject]||[]).forEach(topic=>items.push({kind:"topic",title:topic,meta:path+" · "+subject,path,subject,topic,board:"Exam authority / current syllabus"}));
+  });
+ });
+ tools.forEach(t=>items.push({kind:"tool",title:t[1],meta:"Study tool · "+t[2],tool:t[0]}));
+ return items;
+}
+const mindoraSearchIndex=makeSearchIndex();
+function searchScore(item,q){
+ const title=normaliseSearch(item.title),meta=normaliseSearch(item.meta),hay=title+" "+meta;
+ if(title===q)return 100;
+ if(title.startsWith(q))return 80;
+ if(title.includes(q))return 65;
+ if(hay.includes(q))return 45;
+ const words=q.split(/\s+/).filter(Boolean);
+ const hits=words.filter(w=>hay.includes(w)).length;
+ return hits===words.length&&hits?25+hits:0;
+}
+function chooseSearchResult(item){
+ searchPanel.hidden=true;$("#globalSearch").value=item.title;
+ if(item.kind==="tool"){openTool(item.tool);return}
+ if(item.kind==="grade"){store.set("last-path",{board:"Punjab Boards"});openPath(item.path);return}
+ if(item.kind==="path"){openPath(item.path);return}
+ if(item.kind==="topic"||item.kind==="subject"){
+  const grade=item.grade||null,board=item.board||(grade?"Punjab Boards":"Exam authority / current syllabus");
+  store.set("last-path",{path:item.path,subject:item.subject,topic:item.topic||"",board,grade});
+  if(item.kind==="topic")openSubject(item.path,item.subject,item.topic,board,grade);
+  else openPath(item.path);
+ }
+}
+function paintSearchResults(query){
+ const q=normaliseSearch(query);
+ if(q.length<2){searchPanel.hidden=true;searchMatches=[];return}
+ searchMatches=mindoraSearchIndex.map(item=>({item,score:searchScore(item,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.item.title.localeCompare(b.item.title)).slice(0,12).map(x=>x.item);
+ searchActive=-1;
+ searchPanel.innerHTML=searchMatches.length?'<div class="search-panel-heading">BEST MATCHES <span>'+searchMatches.length+' results</span></div>'+searchMatches.map((item,index)=>'<button type="button" class="search-result" role="option" aria-selected="false" data-search-index="'+index+'"><span class="search-result-icon">'+(item.kind==="topic"?"↳":item.kind==="tool"?"✦":item.kind==="grade"?"▦":item.kind==="path"?"◎":"◈")+'</span><span class="search-result-copy"><b>'+safe(item.title)+'</b><small>'+safe(item.meta)+'</small></span><span class="search-result-kind">'+(item.kind==="topic"?"TOPIC":item.kind==="tool"?"TOOL":item.kind==="grade"?"CLASS":item.kind==="path"?"PATHWAY":"SUBJECT")+'</span></button>').join(""):'<div class="search-empty"><b>No matching learning resources</b><span>Try a subject, chapter, exam or study tool.</span></div>';
+ searchPanel.hidden=false;
+ searchPanel.querySelectorAll("[data-search-index]").forEach(button=>button.addEventListener("click",()=>chooseSearchResult(searchMatches[Number(button.dataset.searchIndex)])));
+}
+function setSearchActive(index){
+ const buttons=[...searchPanel.querySelectorAll("[data-search-index]")];
+ if(!buttons.length)return;
+ searchActive=(index+buttons.length)%buttons.length;
+ buttons.forEach((b,i)=>{b.classList.toggle("is-active",i===searchActive);b.setAttribute("aria-selected",String(i===searchActive))});
+ buttons[searchActive].scrollIntoView({block:"nearest"});
+}
+$("#globalSearch").setAttribute("aria-controls","globalSearchResults");
+$("#globalSearch").setAttribute("aria-autocomplete","list");
+$("#globalSearch").addEventListener("input",e=>paintSearchResults(e.target.value));
+$("#globalSearch").addEventListener("focus",e=>{if(e.target.value.trim().length>=2)paintSearchResults(e.target.value)});
+$("#globalSearch").addEventListener("keydown",e=>{
+ if(e.key==="Escape"){e.preventDefault();e.target.value="";searchPanel.hidden=true;searchMatches=[];return}
+ if(e.key==="ArrowDown"&&!searchPanel.hidden){e.preventDefault();setSearchActive(searchActive+1);return}
+ if(e.key==="ArrowUp"&&!searchPanel.hidden){e.preventDefault();setSearchActive(searchActive<0?searchMatches.length-1:searchActive-1);return}
+ if(e.key==="Enter"){
+  e.preventDefault();
+  if(searchActive>=0&&searchMatches[searchActive])chooseSearchResult(searchMatches[searchActive]);
+  else if(searchMatches.length)chooseSearchResult(searchMatches[0]);
+ }
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".topbar-actions"))searchPanel.hidden=true});
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
 // Keyboard-first navigation and mobile drawer refinement
 window.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#globalSearch").focus()}});
