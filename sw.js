@@ -1,6 +1,6 @@
-const CACHE="mindora-platform-v4";
+const CACHE="mindora-platform-v5";
 const ASSETS=[
-  "/","/index.html","/styles.css","/app.js","/curriculum.js",
+  "/","/index.html","/styles.css","/premium.css","/app.js","/curriculum.js",
   "/lesson-packs.js","/school-lesson-packs.js","/school-lesson-packs-2.js",
   "/school-lesson-packs-3.js","/exam-lesson-packs-2.js",
   "/lesson-packs-4.js","/lesson-packs-5.js","/lesson-packs-6.js",
