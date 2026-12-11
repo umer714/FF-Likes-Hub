@@ -28,9 +28,100 @@ window.MINDORA_CURRICULUM = (() => {
     CA:{subjects:["Accounting","Business & Finance","Economics","Taxation","Auditing","Business Law","Financial Reporting"],domains:{Accounting:["Accounting Concepts","Double Entry","Journal and Ledger","Trial Balance","Adjustments","Financial Statements"],"Business & Finance":["Business Environment","Business Finance","Financial Mathematics"],Economics:["Microeconomics","Macroeconomics","Markets","National Income"],Taxation:["Tax Fundamentals","Tax Computation","Tax Compliance"],Auditing:["Audit Concepts","Audit Evidence","Risk and Controls"],"Business Law":["Contracts","Company Law","Legal Framework"],"Financial Reporting":["Reporting Principles","Presentation","Assets and Liabilities"]},notice:"CA is a staged professional qualification. The applicable institute, route and current syllabus must be selected before publishing official paper coverage."},
     CSS:{subjects:["Essay","English (Precis & Composition)","General Science & Ability","Current Affairs","Pakistan Affairs","Islamic Studies","Optional Subjects"],domains:{Essay:["Thesis and Argument","Essay Structure","Evidence and Examples","Critical Analysis"],"English (Precis & Composition)":["Precis Writing","Comprehension","Grammar","Vocabulary","Sentence Correction"],"General Science & Ability":["General Science","Basic Mathematics","Logical Reasoning","Data Interpretation"],"Current Affairs":["Pakistan","Regional Affairs","International Relations","Economy and Environment"],"Pakistan Affairs":["History","Constitutional Development","Geography","Governance"],"Islamic Studies":["Core Concepts","History","Ethics and Society"],"Optional Subjects":["Subject Selection","Syllabus Mapping","Answer Practice"]},notice:"CSS subjects, marks and syllabus must be checked against the current FPSC notice and rules. Optional subjects are candidate-selected."}
   };
+  const schoolTopicMaps = {
+    Mathematics:{
+      1:["Counting and number names","Place value","Addition","Subtraction","Shapes and patterns","Length and weight","Time and money"],
+      2:["Place value and ordering","Addition and subtraction with regrouping","Multiplication and division basics","Fractions","2D and 3D shapes","Measurement and time"],
+      3:["Multiplication and division","Fractions","Introduction to decimals","Geometry and symmetry","Measurement","Tables and graphs"],
+      4:["Factors and multiples","Fractions and equivalent fractions","Decimals","Angles and shapes","Perimeter and area","Data handling"],
+      5:["Whole numbers and operations","Fractions and decimals","Ratio basics","Geometry","Area and volume","Data and averages"],
+      6:["Integers","Factors, multiples and divisibility","Fractions, decimals and percentages","Algebraic expressions","Ratio and proportion","Geometry and mensuration","Data handling"],
+      7:["Rational numbers","Powers and roots","Algebraic expressions","Linear equations","Percentages and profit/loss","Geometry","Statistics"],
+      8:["Real numbers","Algebraic manipulation","Linear equations and graphs","Polynomials","Geometry and constructions","Mensuration","Probability and statistics"],
+      9:["Sets and functions","Real numbers","Matrices and determinants","Quadratic equations","Sequences and series","Trigonometry","Coordinate geometry","Statistics"],
+      10:["Functions and graphs","Quadratic equations","Theory of equations","Sequences and series","Trigonometry","Analytical geometry","Probability"]
+    },
+    English:{
+      1:["Alphabet and sounds","Common words","Naming words","Simple sentences","Reading short passages","Basic punctuation"],
+      2:["Word families","Nouns and pronouns","Verbs","Adjectives","Sentence building","Reading comprehension"],
+      3:["Parts of speech","Singular and plural","Tenses: introduction","Punctuation","Paragraph writing","Comprehension"],
+      4:["Nouns, pronouns and verbs","Adjectives and adverbs","Present and past tense","Prepositions and conjunctions","Comprehension","Guided writing"],
+      5:["Parts of speech review","Tenses","Subject-verb agreement","Direct and indirect speech: introduction","Comprehension","Letters and paragraphs"],
+      6:["Sentence types","Nouns and pronouns","Verb forms and tenses","Adjectives and adverbs","Prepositions and conjunctions","Comprehension and summary","Paragraph writing"],
+      7:["Phrases and clauses","Active and passive voice","Direct and indirect speech","Conditionals","Punctuation","Comprehension","Formal and informal writing"],
+      8:["Complex sentences","Verbals and modals","Voice and narration","Clauses and conjunctions","Vocabulary in context","Comprehension and precis","Essay and letter writing"],
+      9:["Grammar and sentence structure","Tenses and verb agreement","Voice and narration","Punctuation and vocabulary","Reading comprehension","Paraphrasing and summary","Essay and application writing"],
+      10:["Advanced sentence correction","Clauses and transformations","Voice and narration","Vocabulary and idiom","Comprehension and precis","Formal writing","Essay composition"]
+    },
+    Urdu:{
+      1:["حروفِ تہجی","آوازیں اور الفاظ","آسان جملے","اسم کی پہچان","مختصر عبارت خوانی"],
+      2:["الفاظ اور معنی","واحد اور جمع","مذکر اور مؤنث","آسان جملہ سازی","کہانی اور عبارت"],
+      3:["اسم، فعل اور صفت","واحد جمع اور متضاد","زمانہ کی پہچان","محاوروں کا تعارف","تفہیم اور مختصر تحریر"],
+      4:["قواعد کی بنیادی اقسام","مترادف اور متضاد","واحد جمع","محاورے","تفہیمِ عبارت","درخواست اور خط"],
+      5:["اسم، فعل، صفت اور ضمیر","جملوں کی اقسام","زمانے","محاورے اور ضرب الامثال","خلاصہ نویسی","مضمون اور خط"],
+      6:["قواعد و انشا","مرکب الفاظ","محاورات","فہمِ عبارت","خلاصہ اور مرکزی خیال","درخواست نویسی"],
+      7:["جملے اور اجزائے جملہ","قواعد و املا","محاورات و ضرب الامثال","تشریحِ نظم و نثر","مضمون نویسی","خط اور درخواست"],
+      8:["قواعد کی اطلاقی مشق","مرکبات اور جملوں کی تبدیلی","محاورات","تشریح اور خلاصہ","تخلیقی تحریر","رسمی خط نویسی"],
+      9:["قواعد و انشا","نثر اور نظم کی تفہیم","تشریحِ اشعار","خلاصہ نویسی","مضمون نویسی","درخواست اور خط"],
+      10:["اعلیٰ قواعد و املا","تنقیدی فہمِ نثر و نظم","تشریح و مرکزی خیال","تلخیص","مضمون اور مکالمہ","رسمی تحریر"]
+    },
+    "General Science":{
+      1:["Living and non-living things","Plants around us","Our body and senses","Weather","Water and cleanliness"],
+      2:["Needs of living things","Plant parts","Animals and habitats","Materials around us","Sun, Earth and weather"],
+      3:["Life cycles","Human body and health","Matter and materials","Light and sound","Earth and environment"],
+      4:["Food chains","Plant processes","States of matter","Forces and motion","Energy and electricity safety","Earth and space"],
+      5:["Cells and simple organisms","Human body systems","Mixtures and materials","Force, work and energy","Environment and resources"],
+      6:["Cells and organisation","Classification of living things","Matter and its properties","Force and motion","Energy and heat","Earth and space"],
+      7:["Nutrition and respiration","Transport and reproduction in plants","Elements and compounds","Physical and chemical changes","Light and sound","Electricity and magnetism"],
+      8:["Human body systems","Ecosystems and biodiversity","Atomic structure basics","Chemical reactions","Pressure and energy","Waves and electricity"]
+    },
+    Biology:{
+      9:["Introduction to Biology","Solving a Biological Problem","Biodiversity","Cells and Cell Organelles","Cell Cycle","Enzymes","Bioenergetics","Nutrition","Transport"],
+      10:["Gaseous Exchange","Homeostasis","Coordination and Control","Support and Movement","Reproduction","Inheritance","Man and His Environment","Biotechnology","Pharmacology"]
+    },
+    Physics:{
+      9:["Physical Quantities and Measurement","Kinematics","Dynamics","Turning Effect of Forces","Gravitation","Work and Energy","Properties of Matter","Thermal Properties of Matter","Transfer of Heat"],
+      10:["Simple Harmonic Motion and Waves","Sound","Geometrical Optics","Electrostatics","Current Electricity","Electromagnetism","Basic Electronics","Information and Communication Technology","Atomic and Nuclear Physics"]
+    },
+    Chemistry:{
+      9:["Fundamentals of Chemistry","Structure of Atoms","Periodic Table and Periodicity","Chemical Bonding","Physical States of Matter","Solutions","Electrochemistry","Chemical Reactivity"],
+      10:["Chemical Equilibrium","Acids, Bases and Salts","Organic Chemistry","Hydrocarbons","Biochemistry","The Atmosphere","Water","Chemical Industries"]
+    },
+    "Computer Science":{
+      1:["Computer parts","Using a keyboard and mouse","Computer care and safety","Drawing and simple digital work"],
+      2:["Input and output devices","Files and folders","Keyboard skills","Safe and responsible computer use"],
+      3:["Hardware and software","Operating a computer","Word processing basics","Internet safety"],
+      4:["Computer components","Operating systems","Word processing and presentations","Algorithms in daily life"],
+      5:["Data and information","Storage devices","Internet and digital citizenship","Step-by-step algorithms"],
+      6:["Computer systems","Data representation","Operating systems","Algorithms and flowcharts","Word processing and spreadsheets"],
+      7:["Problem solving","Flowcharts and pseudocode","Programming concepts","Networks and internet","Digital safety"],
+      8:["Computer architecture","Number systems","Algorithm design","Programming fundamentals","Databases and networks"],
+      9:["Computer fundamentals","Problem solving and algorithms","Programming basics","Data representation","Networks and communication"],
+      10:["Programming constructs","Data structures: introduction","Database concepts","Computer networks","Web and digital security"]
+    },
+    "Pakistan Studies":{
+      6:["Geography of Pakistan","People and culture","Natural resources","Citizenship and responsibilities"],
+      7:["Historical background","Geography and climate","Culture and heritage","Government and citizenship"],
+      8:["Pakistan movement: introduction","Constitution and governance","Natural resources and economy","Society and culture"],
+      9:["Ideological foundations","Pakistan movement","Land and people","Constitutional development"],
+      10:["Constitutional framework","Political and democratic development","Economy and resources","Foreign relations","Citizenship and national development"]
+    },
+    Islamiat:{
+      1:["Basic beliefs","Cleanliness and good manners","Short prayers","Stories of Prophets"],
+      2:["Belief in Allah","Respect and kindness","Basic worship","Life of the Prophet ﷺ"],
+      3:["Pillars of Islam","Truthfulness and responsibility","Selected prayers","Seerah and examples"],
+      4:["Faith and worship","Good character","Rights of parents and neighbours","Selected Seerah events"],
+      5:["Articles of faith","Pillars of Islam","Moral values","Seerah and practical lessons"],
+      6:["Quranic teachings","Hadith and Sunnah","Beliefs and worship","Seerah","Rights and responsibilities"],
+      7:["Quran and Hadith study","Faith and worship","Seerah and leadership","Ethics and social conduct"],
+      8:["Selected Quranic passages","Hadith and their lessons","Worship and character","Islamic social values"],
+      9:["Quranic teachings","Hadith and Sunnah","Faith and worship","Seerah","Islamic ethics and society"],
+      10:["Quranic guidance","Hadith and practical application","Worship and social responsibilities","Seerah and Islamic civilisation"]
+    }
+  };
   const learningTemplate = {
     sections:["Learning objectives","Simple explanation","Key definitions","Step-by-step concept breakdown","Worked examples","Common misconceptions","Practice questions","MCQs with explained answers","Quick revision summary"],
     contentPolicy:"Only show authored learning material after subject-matter review and source attribution. Never invent official syllabus coverage."
   };
-  return {version:"0.1.0",grades,schoolSubjects,boardRegistry,examTracks,learningTemplate};
+  return {version:"0.2.0",grades,schoolSubjects,boardRegistry,examTracks,schoolTopicMaps,learningTemplate};
 })();
