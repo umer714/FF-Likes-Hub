@@ -358,7 +358,11 @@ function profile(){const data={notes:store.get("notes").length,flashcards:store.
 $("#profileBtn").onclick=profile;$("#profileTop").onclick=profile;
 $("#savedBtn").onclick=()=>{const n=store.get("notes"),f=store.get("flashcards"),p=store.get("plans");openModal("Saved learning items",'<div class="result-box">Notes: '+n.length+'\nFlashcards: '+f.length+'\nStudy plans: '+p.length+'</div>')};
 document.addEventListener("click",e=>{if(e.target.id==="export"){const data={notes:store.get("notes"),flashcards:store.get("flashcards"),plans:store.get("plans"),exportedAt:new Date().toISOString()};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="mindora-learning-backup.json";a.click();URL.revokeObjectURL(a.href);notify("Export started.")}});
-$("#menuToggle").onclick=()=>$("#sidebar").classList.toggle("open");
+const sidebar=$("#sidebar"),menuButton=$("#menuToggle");
+function setSidebarOpen(open){sidebar.classList.toggle("open",open);menuButton.setAttribute("aria-expanded",String(open));document.body.classList.toggle("nav-open",open)}
+menuButton.onclick=()=>setSidebarOpen(!sidebar.classList.contains("open"));
+document.addEventListener("click",e=>{if(sidebar.classList.contains("open")&&!e.target.closest("#sidebar")&&!e.target.closest("#menuToggle"))setSidebarOpen(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sidebar.classList.contains("open"))setSidebarOpen(false)});
 // Global discovery searches across grades, subjects, exam domains, tools and lesson packs.
 const searchPanel=$("#globalSearchResults");
 let searchMatches=[],searchActive=-1;
@@ -441,4 +445,4 @@ document.addEventListener("click",e=>{if(!e.target.closest(".topbar-actions"))se
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
 // Keyboard-first navigation and mobile drawer refinement
 window.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#globalSearch").focus()}});
-$$(".side-nav .nav-link").forEach(link=>link.addEventListener("click",()=>$("#sidebar").classList.remove("open")));
+$(".side-nav .nav-link").forEach(link=>link.addEventListener("click",()=>setSidebarOpen(false)));
