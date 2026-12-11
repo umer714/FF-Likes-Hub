@@ -4,7 +4,7 @@ const ASSETS=[
   "/lesson-packs.js","/school-lesson-packs.js","/school-lesson-packs-2.js",
   "/school-lesson-packs-3.js","/exam-lesson-packs-2.js",
   "/lesson-packs-4.js","/lesson-packs-5.js","/lesson-packs-6.js",
-  "/lesson-packs-7.js","/lesson-packs-8.js",
+  "/lesson-packs-7.js","/lesson-packs-8.js","/lesson-packs-9.js",
   "/manifest.webmanifest","/mindora-mark.svg"
 ];
 self.addEventListener("install",event=>event.waitUntil(
