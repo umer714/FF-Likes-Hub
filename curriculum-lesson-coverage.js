@@ -16,7 +16,11 @@
    for(const [subject,topics] of Object.entries(subjects)){
     const genericPrefix="Class "+grade+"::"+subject+"::";
     const boardPrefix="Class "+grade+"::"+board+"::"+subject+"::";
-    const extras=Object.keys(packs).filter(key=>key.startsWith(genericPrefix)).map(key=>key.slice(genericPrefix.length)).filter(topic=>!topics.includes(topic));
+    const extras=Object.keys(packs).filter(key=>key.startsWith(genericPrefix)).map(key=>key.slice(genericPrefix.length)).filter(topic=>{
+     if(topics.includes(topic))return false;
+     const tag=String(packs[genericPrefix+topic]?.board||"").toLowerCase();
+     return !tag||tag.includes("punjab and federal")||tag.includes("shared concept")||(board==="Punjab Boards"&&tag.includes("punjab"))||(board==="Federal Board (FBISE)"&&(tag.includes("federal")||tag.includes("ncc")||tag.includes("fbise")));
+    });
     supplemental[board][grade][subject]=extras;
     let subjectBoard=0,subjectShared=0,subjectMissing=0;
     for(const topic of topics){
