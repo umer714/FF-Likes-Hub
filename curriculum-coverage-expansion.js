@@ -154,6 +154,19 @@
       })
     ]));
   }
+  if(C.grades){
+    for(let g=3;g<=10;g++){
+      const band=g<=5?"primary":g<=8?"middle":"secondary";
+      C.grades[g]=C.grades[g]||{grade:g,band:band==="primary"?"Primary":band==="middle"?"Middle":"Secondary",subjects:[]};
+      C.grades[g].subjects=Object.keys(buildMap("Punjab Boards")[g]||{});
+    }
+    for(let g=11;g<=12;g++){
+      C.grades[g]={grade:g,band:"Higher Secondary",subjects:[...new Set([...hssc.common,...Object.values(hssc).flat()])],streams:Object.keys(hssc).filter(x=>x!=="common")};
+    }
+  }
+  C.schoolSubjects=C.schoolSubjects||{};
+  C.schoolSubjects.higherSecondary=[...new Set([...hssc.common,...Object.values(hssc).flat()])];
+  C.schoolContentSystem.gradeBands={primary:[1,2,3,4,5],middle:[6,7,8],secondary:[9,10],higherSecondary:[11,12]};
   C.gradeStreamOptions={11:["Pre-Medical","Pre-Engineering","ICS","ICS-Statistics","Commerce","Humanities"],12:["Pre-Medical","Pre-Engineering","ICS","ICS-Statistics","Commerce","Humanities"]};
   C.curriculumExpansion={version:"1.4.0",gradesCovered:[3,4,5,6,7,8,9,10,11,12],boards:["Punjab Boards","Federal Board (FBISE)"],streamOptions:C.gradeStreamOptions,disclaimer:"Grades 3-12 topic domains are original provisional planning maps, not verified official chapter titles/order. Detailed lesson packs and official source alignment remain separate completion requirements."};
 })();
