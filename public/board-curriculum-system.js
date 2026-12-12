@@ -87,7 +87,7 @@
 
   C.schoolContentSystem={
     version:"1.3.6",
-    coverageGrades:Array.from({length:10},(_,i)=>i+1),
+    coverageGrades:Array.from({length:12},(_,i)=>i+1),
     primaryBoards:primarySchoolBoards,
     contentStatus:{
       authored:"Lesson content written and reviewed",
@@ -117,14 +117,21 @@
       "A lesson pack shared across boards is a concept resource, not proof that the chapter is officially mapped for both boards."
     ],
     sourcePolicy:"Use official curriculum and board notices for syllabus alignment. Write original explanations and questions; do not reproduce copyrighted textbook chapters.",
-    gradeBands:{primary:[1,2,3,4,5],middle:[6,7,8],secondary:[9,10]},
+    gradeBands:{primary:[1,2,3,4,5],middle:[6,7,8],secondary:[9,10],higherSecondary:[11,12]},
+    higherSecondaryNote:"Grades XI-XII are stream-dependent. Map Pre-Medical, Pre-Engineering, ICS/Computer Science, Commerce and Humanities subjects separately according to the selected board, institution and academic session; do not treat the subject list as universal.",
+    gradeBandSubjectFramework:{
+      primary:["Mathematics","English","Urdu","General Science","General Knowledge / Waqfiyat e Aama","Islamiat / Religious Education","Nazra Quran where prescribed","Art / Drawing","Physical Education"],
+      middle:["Mathematics","English","Urdu","General Science","Computer Science / ICT","Social Studies","Islamiat / Religious Education","Arabic / regional language where prescribed","Art / Physical Education"],
+      secondary:["Mathematics or General Mathematics","English","Urdu","Physics / General Science","Chemistry / General Science","Biology / Computer Science / elective","Pakistan Studies","Islamiat / Ethics","Technical / Humanities electives as prescribed"],
+      higherSecondary:["English","Urdu","Islamiat / Ethics","Pakistan Studies where prescribed","Physics","Chemistry","Biology","Mathematics","Computer Science / ICS subjects","Statistics","Economics","Accounting","Business / Commerce subjects","Humanities and elective subjects"]
+    },
     authorityBoundaries:{
       "Punjab Boards":"PECTAA / Punjab textbook authorities provide the school curriculum and textbooks; relevant BISE notices govern secondary examinations.",
       "Federal Board (FBISE)":"Grades I-VIII use the applicable NCC / Ministry of Federal Education / Federal school curriculum and approved textbooks. FBISE is the SSC examination authority for Grades IX-X."
     },
-    boardCoverageMatrix:Object.fromEntries(primarySchoolBoards.map(board=>[board,Array.from({length:10},(_,i)=>{
+    boardCoverageMatrix:Object.fromEntries(primarySchoolBoards.map(board=>[board,Array.from({length:12},(_,i)=>{
       const grade=i+1;
-      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?"partial-subject-maps":"chapter-map-pending",mappedSubjects:board==="Punjab Boards"&&grade===2?["Mathematics","English","Urdu","Waqfiyat e Aama","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"]:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?["Mathematics"]:[],lessonStatus:board==="Punjab Boards"&&grade===1?"original-lessons-authored-review-pending":board==="Punjab Boards"&&grade===2?"partial-subject-lessons-authored-review-pending":"audit-required"};
+      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":grade<=10?"FBISE":"FBISE / applicable higher-secondary board scheme",status:(board==="Punjab Boards"&&grade<=2)||(board==="Federal Board (FBISE)"&&grade<=5)?"partial-subject-maps":"chapter-map-pending",mappedSubjects:board==="Punjab Boards"&&grade===2?["Mathematics","English","Urdu","Waqfiyat e Aama","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"]:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade===1)?["Mathematics"]:[],lessonStatus:board==="Punjab Boards"&&grade===1?"original-lessons-authored-review-pending":board==="Punjab Boards"&&grade===2?"partial-subject-lessons-authored-review-pending":"not-authored"};
     })])),
     verificationPolicy:{
       sourceIndex:"Official authority source located; chapter-by-chapter review is still required.",
