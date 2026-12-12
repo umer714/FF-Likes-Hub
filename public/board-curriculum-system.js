@@ -124,7 +124,7 @@
     },
     boardCoverageMatrix:Object.fromEntries(primarySchoolBoards.map(board=>[board,Array.from({length:10},(_,i)=>{
       const grade=i+1;
-      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?"partial-subject-maps":"chapter-map-pending",mappedSubjects:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?["Mathematics"]:[],lessonStatus:board==="Punjab Boards"&&grade<=2?"original-lessons-authored-review-pending":"audit-required"};
+      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?"partial-subject-maps":"chapter-map-pending",mappedSubjects:board==="Punjab Boards"&&grade===2?["Mathematics","English","Urdu","Waqfiyat e Aama","Islamiat","Nazra Quran","Akhlaqiat / Religious Education"]:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?["Mathematics"]:[],lessonStatus:board==="Punjab Boards"&&grade<=2?"original-lessons-authored-review-pending":"audit-required"};
     })])),
     verificationPolicy:{
       sourceIndex:"Official authority source located; chapter-by-chapter review is still required.",
