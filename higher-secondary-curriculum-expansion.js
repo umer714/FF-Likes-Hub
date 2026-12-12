@@ -163,6 +163,7 @@
     }
   }
   if (C.schoolContentSystem) {
+    C.schoolContentSystem.gradeBands = C.schoolContentSystem.gradeBands || {};
     C.schoolContentSystem.coverageGrades = Array.from({ length: 12 }, (_, i) => i + 1);
     C.schoolContentSystem.gradeBands.higherSecondary = [11, 12];
     C.schoolContentSystem.higherSecondaryNote = "Grades XI-XII now expose stream-based subject choices and original topic maps. These remain provisional until checked against the selected board's current syllabus, textbook and academic session.";
