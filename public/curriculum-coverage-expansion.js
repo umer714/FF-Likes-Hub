@@ -202,6 +202,15 @@
   C.schoolSubjects=C.schoolSubjects||{};
   C.schoolSubjects.higherSecondary=[...new Set([...hssc.common,...Object.values(hssc).flat()])];
   C.schoolContentSystem.gradeBands={primary:[1,2,3,4,5],middle:[6,7,8],secondary:[9,10],higherSecondary:[11,12]};
+  if(C.schoolContentSystem?.boardCoverageMatrix){
+    for(const board of ["Punjab Boards","Federal Board (FBISE)"]){
+      C.schoolContentSystem.boardCoverageMatrix[board]=Array.from({length:12},(_,i)=>{
+        const grade=i+1, subjects=Object.keys(C.boardTopicMaps[board].grades[grade]||{});
+        const prior=C.schoolContentSystem.boardCoverageMatrix[board][i]||{};
+        return {...prior,grade,mappedSubjects:subjects};
+      });
+    }
+  }
   C.gradeStreamOptions={11:["Pre-Medical","Pre-Engineering","ICS","ICS-Statistics","Commerce","Humanities"],12:["Pre-Medical","Pre-Engineering","ICS","ICS-Statistics","Commerce","Humanities"]};
   C.curriculumExpansion={version:"1.4.0",gradesCovered:[3,4,5,6,7,8,9,10,11,12],boards:["Punjab Boards","Federal Board (FBISE)"],streamOptions:C.gradeStreamOptions,disclaimer:"Grades 3-12 topic domains are original provisional planning maps, not verified official chapter titles/order. Detailed lesson packs and official source alignment remain separate completion requirements."};
 })();
