@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d1b">
+<meta name="description" content="Track your Mindora study goals, streaks, saved notes, daily focus, subject activity, and weekly learning progress in your personal dashboard.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://mindorapk.vercel.app/dashboard.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mindora"><meta property="og:title" content="Mindora Study Dashboard"><meta property="og:description" content="Review study goals, streaks, saved notes, and weekly progress."><meta property="og:url" content="https://mindorapk.vercel.app/dashboard.html"><meta name="twitter:card" content="summary">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml">
+<title>My Dashboard — Mindora</title>
+<style>
+:root{color-scheme:dark;--bg:#090d1b;--panel:#11182a;--panel2:#151f35;--line:#27334b;--text:#f4f7ff;--muted:#9ba9c4;--blue:#42d9ff;--purple:#9b83ff;--lime:#b3a1ff;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#18264a 0,transparent 40%),radial-gradient(ellipse at 100% 20%,#211b48 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:0 22px}nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;letter-spacing:-1px}.brand b{color:var(--blue)}.mark{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#080c18;font-weight:900}.navlinks{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.navbtn,.ghost{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#ffffff08;color:var(--text);padding:10px 15px;border-radius:12px;font-weight:700}.navbtn.primary{background:linear-gradient(100deg,var(--blue),#9c91ff);color:#07101b;border:0}.intro{padding:36px 0 24px}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:2px;font-weight:800;text-transform:uppercase}.intro h1{font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-1.8px;margin:8px 0 12px}.intro p{color:var(--muted);margin:0;max-width:680px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding-bottom:34px}.card{background:linear-gradient(145deg,#151e33f5,#0f1628f5);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0;box-shadow:0 15px 50px #00000018}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}.card-label{color:var(--muted);font-weight:700;font-size:13px}.big{font-size:36px;font-weight:850;line-height:1.2;letter-spacing:-1px;margin:9px 0 4px}.sub{font-size:12px;color:var(--muted)}.accent{color:var(--lime)}.card h2{font-size:18px;margin:0 0 5px}.card p{color:var(--muted);margin:0 0 14px}.progress{height:9px;background:#27334b;border-radius:99px;overflow:hidden;margin:16px 0 9px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple),var(--lime));border-radius:99px;transition:width .25s}.split{display:flex;justify-content:space-between;gap:12px;align-items:center}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(100deg,var(--blue),#aaa0ff);color:#09101d;font-weight:800}.btn.secondary{background:#ffffff08;color:var(--text);border:1px solid var(--line)}.chart{height:155px;display:flex;align-items:end;gap:10px;padding:12px 0 0}.barcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px}.bar{width:min(34px,75%);min-height:4px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--blue),var(--purple));box-shadow:0 0 18px #42d9ff20}.bar.today{background:linear-gradient(180deg,var(--lime),var(--blue))}.barlabel{font-size:11px;color:var(--muted)}.barvalue{font-size:10px;color:#dbe7ff}.subject-list,.saved-list{display:grid;gap:11px}.subject-row{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 46px;align-items:center;gap:10px;font-size:12px}.track{height:7px;border-radius:9px;background:#27334b;overflow:hidden}.track span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--purple))}.subject-minutes{text-align:right;color:var(--muted)}.saved-item{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}.saved-item strong{display:block;overflow-wrap:anywhere}.saved-item small{color:var(--muted)}.empty{color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}.quickgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.quick{display:block;padding:16px;border:1px solid var(--line);background:#ffffff06;border-radius:16px;transition:transform .15s,border-color .15s}.quick:hover{transform:translateY(-2px);border-color:#42d9ff88}.quick .icon{font-size:23px}.quick strong{display:block;margin:8px 0 3px}.quick small{color:var(--muted)}.tip{border-left:3px solid var(--lime);padding:12px 14px;background:#b3a1ff38;border-radius:0 12px 12px 0;color:#dce7ff}footer{border-top:1px solid #ffffff12;color:var(--muted);font-size:12px;padding:22px 0 30px}.notice{font-size:12px;color:var(--muted);margin-top:12px}@media(max-width:850px){.span-3,.span-4,.span-5,.span-7,.span-8{grid-column:span 6}.span-12{grid-column:span 12}.quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding:0 14px}nav{align-items:flex-start}.navlinks{justify-content:flex-end}.navlinks a{font-size:12px;padding:8px 10px}.brand{font-size:21px}.span-3,.span-4,.span-5,.span-7,.span-8,.span-12{grid-column:span 12}.card{padding:18px}.quickgrid{grid-template-columns:1fr 1fr}.big{font-size:32px}.intro{padding-top:28px}}
+
+.menu{position:relative;z-index:100}.menu summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:#0b1020;color:var(--text);font-size:27px;line-height:1;font-weight:700;flex-shrink:0}.menu summary::-webkit-details-marker{display:none}.menu[open] summary{border-color:#b3a1ff88;color:var(--purple)}.menu-panel{position:absolute;right:0;top:54px;width:min(320px,calc(100vw - 28px));max-height:min(68vh,620px);overflow-y:auto;overscroll-behavior:contain;padding:10px;border:1px solid #55517d;border-radius:17px;background-color:#090e1e!important;background-image:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 20px 60px #000b;display:grid;gap:3px;isolation:isolate}.menu-panel a{display:block;width:100%;padding:12px;border-radius:10px;color:#e7eaff;font-size:14px;font-weight:650;line-height:1.4}.menu-panel a:hover,.menu-panel a:focus-visible{background:#a99aff20;color:var(--blue);outline:none}.menu-panel a:focus-visible{box-shadow:0 0 0 2px var(--purple)}
+/* Keep the menu panel fully opaque on mobile so page content never shows through. */
+.menu-panel{background-color:#090e1e!important;background-image:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;isolation:isolate}
+.menu-panel a:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+/* Dashboard account access is intentionally visible on desktop and mobile. */
+.mindora-dashboard-account{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;margin-left:auto;border:1px solid rgba(140,234,245,.36);border-radius:13px;background:linear-gradient(120deg,rgba(64,130,255,.17),rgba(181,164,255,.16));color:#f4f6ff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 7px 24px rgba(72,113,255,.1)}
+.mindora-dashboard-account:hover{border-color:rgba(140,234,245,.8);background:linear-gradient(120deg,rgba(64,130,255,.27),rgba(181,164,255,.25))}
+@media(max-width:520px){.mindora-dashboard-account{min-height:36px;padding:0 10px;font-size:11px}}
+</style>
+<style id="mindora-dashboard-library-upgrade">
+.library-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.library-tools input{flex:1 1 210px;min-width:0;border:1px solid #b9c9ef30;border-radius:11px;padding:11px 13px;background:#080e1c;color:#f5f7ff;font:inherit}
+.library-tools select{border:1px solid #b9c9ef30;border-radius:11px;padding:11px;background:#080e1c;color:#f5f7ff}
+.saved-item{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:15px;margin:10px 0;border:1px solid #b9c9ef20;border-radius:15px;background:#ffffff03}
+.saved-item>div:first-child{min-width:0;flex:1 1 200px}.saved-item strong{display:block;overflow-wrap:anywhere}.saved-item small{display:block;margin-top:4px;color:#a8b4cb}
+.saved-actions{display:flex;flex-wrap:wrap;gap:7px}.saved-actions button{border:1px solid #b9c9ef30;border-radius:9px;padding:8px 11px;background:#ffffff07;color:#e7ecff;font-size:12px;font-weight:750;cursor:pointer}
+.saved-actions button:hover{border-color:#83e9ef70;color:#a8f0ef}.saved-actions button.danger:hover{border-color:#ff8eaa80;color:#ffb4c4}
+.saved-countline{font-size:12px;color:#a8b4cb}
+#savedNoteDialog{width:min(720px,calc(100% - 28px));max-height:82vh;overflow:auto;padding:0;border:1px solid #66749a;border-radius:20px;background:#0a1020;color:#f5f7ff;box-shadow:0 30px 100px #000c}
+#savedNoteDialog::backdrop{background:#02040bd9;backdrop-filter:blur(7px)}
+.saved-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:19px 20px;border-bottom:1px solid #b9c9ef22}
+.saved-dialog-head h2{margin:0;font-size:21px;overflow-wrap:anywhere}.saved-dialog-head button{border:1px solid #b9c9ef30;border-radius:9px;padding:7px 11px;background:#ffffff08;color:#fff}
+#savedNoteText{white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;line-height:1.8;color:#dce5f8}
+@media(max-width:560px){.saved-item{align-items:flex-start}.saved-actions{width:100%}.saved-actions button{flex:1}#savedNoteDialog{max-height:86vh}}
+</style>
+<style id="mindora-premium-polish">
+:root{--bg:#070a14;--panel:#0e1526;--panel2:#141e34;--line:#a8bfff20;--blue:#73f0f4;--purple:#b3a1ff;--lime:#b3a1ff;--text:#f7f8ff;--muted:#a9b4cd;--radius:22px}
+body{background-color:var(--bg);background-image:linear-gradient(#a8bfff05 1px,transparent 1px),linear-gradient(90deg,#a8bfff05 1px,transparent 1px),radial-gradient(ellipse at 8% 0%,#1c628044,transparent 40%),radial-gradient(ellipse at 100% 12%,#663e9b35,transparent 35%);background-size:42px 42px,42px 42px,auto,auto;background-attachment:fixed}
+.wrap{max-width:1240px}
+nav{position:sticky;top:0;z-index:20;background:#070a14d9;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom-color:#a8bfff20}
+.brand{gap:12px}.mark{box-shadow:0 0 0 5px #73f0f40a,0 8px 30px #73f0f426}
+.navbtn,.ghost,.btn{border-radius:13px;transition:transform .18s,border-color .18s,box-shadow .18s}.navbtn.primary,.btn:not(.secondary){background:linear-gradient(110deg,#73f0f4,#b3a1ff 70%,#b3a1ff);box-shadow:0 8px 28px #73f0f41b}.navbtn:hover,.ghost:hover,.btn:hover{transform:translateY(-2px);border-color:#73f0f46b}
+.intro{padding:48px 0 28px}.intro h1{font-size:clamp(36px,5.5vw,58px);letter-spacing:-2.4px}.eyebrow{letter-spacing:2.5px}
+.grid{gap:17px;padding-bottom:42px}
+.card{position:relative;overflow:hidden;border-color:#b4c7ff20;border-radius:23px;padding:24px;background:linear-gradient(145deg,#151e33e8,#0b1122f5);box-shadow:0 18px 55px #0002,0 1px #ffffff06 inset;transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover{border-color:#73f0f43b;box-shadow:0 22px 60px #0003,0 1px #ffffff08 inset}
+.big{font-size:clamp(32px,3.3vw,42px);letter-spacing:-1.6px}
+.progress{background:#ffffff0c;height:10px}.progress span{background:linear-gradient(90deg,#73f0f4,#b3a1ff,#b3a1ff)}
+.chart{height:170px}.bar{background:linear-gradient(180deg,#73f0f4,#8f8bff);box-shadow:0 0 22px #73f0f41a}.bar.today{background:linear-gradient(180deg,#b3a1ff,#73f0f4)}
+.track{background:#ffffff0c}.track span{background:linear-gradient(90deg,#73f0f4,#b3a1ff)}
+.saved-item{border-color:#b4c7ff20;background:#ffffff03;border-radius:15px;transition:border-color .2s,background .2s}.saved-item:hover{border-color:#73f0f45e;background:#73f0f408}
+.quick{border-color:#b4c7ff20;border-radius:17px;background:#ffffff04;transition:transform .2s,border-color .2s,background .2s}.quick:hover{border-color:#73f0f46b;background:#73f0f409;box-shadow:0 12px 30px #0002}
+.quick .icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#73f0f41b,#b3a1ff16)}
+.tip{border-left-color:#b3a1ff;background:#b3a1ff18;border-radius:0 14px 14px 0}
+.empty{border-color:#b4c7ff28;border-radius:16px}
+footer{border-top-color:#a8bfff20}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media(max-width:560px){.intro{padding-top:33px}.intro h1{letter-spacing:-1.6px}.grid{gap:12px}.card{border-radius:19px;padding:18px}.navlinks{gap:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<style id="mindora-signature-redesign">
+:root{--bg:#070b17;--panel:#10192c;--panel2:#151f36;--blue:#83e9ef;--purple:#b5a5ff;--lime:#b5a5ff;--text:#f6f7ff;--muted:#a8b4cb;--line:#b9c9ef20}
+body{background-color:#070b17;background-image:radial-gradient(ellipse at 10% 0%,#24486b60,transparent 38%),radial-gradient(ellipse at 100% 20%,#392c6745,transparent 35%),linear-gradient(180deg,#080d1a,#070b17 72%);background-attachment:fixed}
+.wrap{max-width:1240px}
+nav{height:76px;align-items:center;background:#070b17d9;border-bottom-color:#b9c9ef1c;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.mark{border-radius:13px;background:linear-gradient(145deg,#9af4f2,#aaa0ff);box-shadow:0 0 0 5px #75e7ef0c,0 10px 30px #75e7ef18}
+.brand{font-size:21px;letter-spacing:-1px}.brand b{color:#9aeeef}
+.intro{padding:52px 0 32px}.intro h1{font-size:clamp(38px,5.5vw,62px);letter-spacing:-2.8px;line-height:1.03}.intro h1 span{color:#a6eeef!important;background:linear-gradient(105deg,#9af1ed,#a8b8ff 65%,#d0b8ff);background-clip:text;-webkit-background-clip:text}
+.eyebrow{letter-spacing:2.7px;color:#a2efef}
+.grid{gap:16px;padding-bottom:48px}
+.card{position:relative;overflow:hidden;border-radius:19px;padding:23px;background:linear-gradient(145deg,#121e34ed,#0b1121f5);border-color:#b9c9ef20;box-shadow:0 15px 42px #0002,0 1px #ffffff08 inset;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{border-color:#83e9ef45;box-shadow:0 20px 50px #0003,0 1px #ffffff09 inset}
+.card-label{letter-spacing:1.5px;color:#aebbd5}.big{font-size:clamp(32px,3.2vw,43px);letter-spacing:-1.8px;color:#f8f8ff}.accent{color:#a5eeee}
+.progress{height:9px;background:#ffffff0c}.progress span{background:linear-gradient(90deg,#83e9ef,#b5a5ff)}
+.chart{height:165px}.bar{background:linear-gradient(180deg,#83e9ef,#928cff);box-shadow:0 0 18px #83e9ef15}.bar.today{background:linear-gradient(180deg,#b5a5ff,#83e9ef)}
+.track{background:#ffffff0d}.track span{background:linear-gradient(90deg,#83e9ef,#b5a5ff)}
+.btn{border-radius:11px;background:linear-gradient(110deg,#a3f0ef,#c2b4ff);box-shadow:none;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.secondary{background:#ffffff06;color:var(--text);border:1px solid #b9c9ef27}.btn.secondary:hover{border-color:#83e9ef70}
+.quick{border-radius:15px;border-color:#b9c9ef20;background:#ffffff03;transition:transform .2s,border-color .2s,background .2s}.quick:hover{border-color:#83e9ef68;background:#83e9ef08;box-shadow:0 12px 28px #0002}
+.quick .icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#83e9ef19,#b5a5ff15)}
+.tip{border-left-color:#b5a5ff;background:#b5a5ff12;border-radius:0 12px 12px 0;color:#dfe6ff}
+.saved-item{border-color:#b9c9ef20;background:#ffffff03;border-radius:13px}.saved-item:hover{border-color:#83e9ef55;background:#83e9ef07}
+.empty{border-color:#b9c9ef28;border-radius:14px}
+.menu summary{border-radius:12px;background:#0c1425;border-color:#b9c9ef25}.menu[open] summary{border-color:#83e9ef75;color:#a9f1f0}
+.menu-panel{background:#0a1020!important;border-color:#566080;box-shadow:0 24px 65px #000c}
+.menu-panel a:hover,.menu-panel a:focus-visible{background:#83e9ef12;color:#a8f0ef}
+footer{border-top-color:#b9c9ef1c}
+:focus-visible{outline:2px solid #83e9ef;outline-offset:4px}
+@media(max-width:560px){.intro{padding-top:36px}.intro h1{letter-spacing:-1.8px}.grid{gap:12px}.card{border-radius:17px;padding:18px}.navlinks{gap:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Ultra-premium dashboard refinement */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.14;background-image:linear-gradient(#9eb4ff0b 1px,transparent 1px),linear-gradient(90deg,#9eb4ff0b 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.wrap{width:min(1200px,calc(100% - 48px))}
+nav{height:82px;position:relative;z-index:10}
+.menu summary{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#ffffff06;border-color:#d2dcff24;cursor:pointer}
+.menu-panel{border:1px solid #d2dcff26!important;border-radius:17px!important;background:#0b1121f7!important;backdrop-filter:blur(22px)}
+.intro{position:relative;overflow:hidden;padding:64px 0 38px;max-width:850px}
+.intro:after{content:"";display:block;width:64px;height:3px;margin-top:23px;border-radius:9px;background:linear-gradient(90deg,#8ce9ee,#b5a3ff)}
+.intro .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #8ce9ee30;border-radius:99px;background:#8ce9ee09;font-size:10px}
+.intro h1{max-width:820px;font-size:clamp(42px,5.5vw,68px);letter-spacing:-3.4px;line-height:1.04;margin:20px 0 15px}
+.intro h1 span{background:linear-gradient(105deg,#9cece9,#b7c3ff 58%,#d7bfff);background-clip:text;-webkit-background-clip:text;color:transparent!important}
+.intro p{max-width:650px;color:#a5b0c8;font-size:14px;line-height:1.9}
+.grid{gap:17px;padding-bottom:60px}
+.card{border-radius:21px;padding:25px;background:linear-gradient(145deg,#121c30e8,#0a0f1ef5);border-color:#d2dcff1c;box-shadow:0 17px 45px #00025,0 1px #ffffff08 inset;transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover{border-color:#8ce9ee42;box-shadow:0 22px 55px #0003,0 1px #ffffff0a inset}
+.card-label{font-size:10px;letter-spacing:1.65px;color:#aab7d2}
+.big{font-size:clamp(34px,3.3vw,45px);letter-spacing:-2px;margin:11px 0 4px}
+.sub{color:#8e9bb8;font-size:12px;line-height:1.7}
+.card h2{font-size:20px;letter-spacing:-.6px;margin-top:0}
+.card>p,.split p{color:#9eabc6;font-size:12px;line-height:1.8}
+.progress{height:8px;border-radius:99px;background:#ffffff0d;overflow:hidden}.progress span{border-radius:99px}
+.chart{min-height:160px}
+.btn{border-radius:12px;background:linear-gradient(110deg,#a2eeec,#c0b3ff);color:#07111e;font-weight:800;box-shadow:0 8px 25px #8ce9ee10,0 1px #ffffff80 inset}
+.btn.secondary{background:#ffffff05;color:#edf0ff;border-color:#d2dcff25}
+.quick{padding:15px;border-radius:16px;border-color:#d2dcff1b;background:linear-gradient(145deg,#ffffff05,#ffffff02);gap:12px}
+.quick strong{font-size:12px;letter-spacing:-.15px}.quick small{color:#8f9bb6;line-height:1.65}
+.quick .icon{width:43px;height:43px;border-radius:13px;border:1px solid #8ce9ee25;background:linear-gradient(145deg,#8ce9ee12,#b5a3ff12)}
+.tip{border-left:2px solid #b5a3ff;background:#b5a3ff0c;border-radius:0 13px 13px 0}
+.saved-item{border-radius:15px;background:#ffffff03;border-color:#d2dcff1d}
+.empty{border-radius:15px;background:#ffffff03;color:#8f9bb6}
+.notice{border-radius:14px;background:#ffffff03;color:#8793af}
+footer{padding:27px 0 34px;color:#8793af}
+:focus-visible{outline:2px solid #8ce9ee;outline-offset:4px}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.intro{padding:48px 0 28px}.intro h1{letter-spacing:-2.4px}.grid{gap:13px}.card{padding:20px;border-radius:18px}}
+@media(max-width:480px){.wrap{width:calc(100% - 28px)}.intro{padding-top:37px}.intro h1{font-size:clamp(39px,11vw,53px);letter-spacing:-2px}.grid{grid-template-columns:1fr}.card{padding:19px}.big{font-size:36px}.quickgrid{grid-template-columns:1fr 1fr}}
+</style>
+<style id="mindora-dashboard-atmosphere">
+/* Large-scale dashboard visual refresh: animated study-night atmosphere */
+body{position:relative;isolation:isolate;overflow-x:hidden;background-color:#070a14}
+.mindora-dashboard-atmosphere{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict;background:radial-gradient(ellipse at 50% -20%,#162c4b 0%,transparent 58%),#070a14}
+.mindora-dashboard-atmosphere:before,.mindora-dashboard-atmosphere:after,.mindora-dashboard-orb{content:"";position:absolute;display:block;width:min(78vw,820px);height:min(78vw,820px);border-radius:50%;filter:blur(82px);mix-blend-mode:screen;will-change:transform;opacity:.34}
+.mindora-dashboard-atmosphere:before{left:-28%;top:-35%;background:radial-gradient(circle,#24b9d5 0%,#3455a7 34%,transparent 70%);animation:mindoraDashDriftA 20s ease-in-out infinite alternate}
+.mindora-dashboard-atmosphere:after{right:-32%;top:4%;background:radial-gradient(circle,#8054e8 0%,#4e338f 38%,transparent 70%);animation:mindoraDashDriftB 24s ease-in-out infinite alternate}
+.mindora-dashboard-orb{left:18%;bottom:-58%;width:min(92vw,960px);height:min(65vw,680px);background:radial-gradient(ellipse,#176d8c 0%,#393584 37%,transparent 72%);opacity:.22;animation:mindoraDashDriftA 28s ease-in-out infinite alternate-reverse}
+.mindora-dashboard-atmosphere .dash-grid{position:absolute;inset:0;opacity:.2;background-image:linear-gradient(#a8bfff08 1px,transparent 1px),linear-gradient(90deg,#a8bfff08 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000 0%,transparent 85%)}
+.wrap{position:relative;z-index:1}
+@keyframes mindoraDashDriftA{0%{transform:translate3d(-3%,0,0) scale(.9)}100%{transform:translate3d(12%,10%,0) scale(1.12)}}
+@keyframes mindoraDashDriftB{0%{transform:translate3d(3%,-3%,0) scale(1)}100%{transform:translate3d(-12%,12%,0) scale(.9)}}
+.intro{position:relative;padding-top:54px;padding-bottom:34px}
+.intro:before{content:"";position:absolute;left:0;top:30px;width:4px;height:calc(100% - 55px);border-radius:9px;background:linear-gradient(180deg,var(--blue),var(--purple),transparent);opacity:.8}
+.intro h1{max-width:850px;font-size:clamp(40px,6vw,66px);line-height:1.02;letter-spacing:-2.8px}
+.intro h1 span{background:linear-gradient(100deg,#73f0f4 0%,#b3a1ff 72%,#e2d8ff 100%);color:transparent;-webkit-background-clip:text;background-clip:text}
+.intro p{max-width:720px;font-size:14px;line-height:1.9}
+.grid{align-items:stretch}
+.card{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card.span-3{min-height:150px}
+.card.span-3:after{content:"";position:absolute;right:-36px;top:-52px;width:125px;height:125px;border-radius:50%;background:radial-gradient(circle,#73f0f41c,transparent 70%);pointer-events:none}
+.card.span-3:nth-child(2):after{background:radial-gradient(circle,#b3a1ff22,transparent 70%)}
+.card.span-3:nth-child(3):after{background:radial-gradient(circle,#73f0f416,transparent 70%)}
+.card.span-3:nth-child(4):after{background:radial-gradient(circle,#b3a1ff1c,transparent 70%)}
+.card h2{display:flex;align-items:center;gap:8px}
+.card .split p{margin-top:5px}
+.card.span-7,.card.span-5{min-height:250px}
+.card:hover{transform:translateY(-2px)}
+.chart .bar{transform-origin:bottom;animation:mindoraBarRise .7s cubic-bezier(.2,.75,.25,1) both}
+.chart .barcol:nth-child(2) .bar{animation-delay:.05s}.chart .barcol:nth-child(3) .bar{animation-delay:.1s}.chart .barcol:nth-child(4) .bar{animation-delay:.15s}.chart .barcol:nth-child(5) .bar{animation-delay:.2s}.chart .barcol:nth-child(6) .bar{animation-delay:.25s}.chart .barcol:nth-child(7) .bar{animation-delay:.3s}
+@keyframes mindoraBarRise{from{transform:scaleY(.08);opacity:.25}to{transform:scaleY(1);opacity:1}}
+.quick{min-height:145px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.quick strong{line-height:1.45}
+.quick small{line-height:1.7}
+.btn,.navbtn,.ghost{min-height:42px}
+.saved-item{gap:16px}
+.saved-item>div{min-width:0}
+.saved-item .btn{flex-shrink:0}
+footer{position:relative;z-index:1}
+@media(max-width:760px){
+ .mindora-dashboard-atmosphere:before,.mindora-dashboard-atmosphere:after{opacity:.3;filter:blur(68px)}
+ .intro{padding-top:42px}.intro:before{top:24px;height:calc(100% - 45px)}
+ .card.span-3{min-height:136px}
+ .card.span-7,.card.span-5{min-height:unset}
+}
+@media(max-width:560px){
+ .intro{padding:36px 0 24px 12px}.intro h1{font-size:clamp(37px,10vw,49px);letter-spacing:-1.8px;line-height:1.06}
+ .intro p{font-size:13px}.grid{padding-bottom:28px}
+ .card{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+ .quick{min-height:140px;padding:13px}.quick .icon{width:39px;height:39px}
+ .saved-item{align-items:flex-start}.saved-item .btn{white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){.mindora-dashboard-atmosphere:before,.mindora-dashboard-atmosphere:after,.mindora-dashboard-orb,.chart .bar{animation:none!important}}
+</style>
+
+<style id="mindora-global-experience">
+:root{--mindora-glass:rgba(11,17,36,.78);--mindora-border:rgba(159,190,255,.16);--mindora-cyan:#6ce9f5;--mindora-violet:#a99aff}
+html{scroll-padding-top:96px}
+body{isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 18%,rgba(38,117,190,.11),transparent 36%),radial-gradient(ellipse at 92% 8%,rgba(131,74,203,.12),transparent 34%);opacity:.95}
+nav[aria-label="Main navigation"],body>nav:not(.mindora-mobile-dock){position:sticky;top:0;z-index:100;isolation:isolate;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);background:linear-gradient(120deg,rgba(8,13,29,.94),rgba(18,21,47,.88));border-bottom:1px solid var(--mindora-border);box-shadow:0 10px 35px rgba(0,0,0,.16);transition:background .25s,border-color .25s}
+nav[aria-label="Main navigation"]:after,body>nav:not(.mindora-mobile-dock):after{content:"";position:absolute;left:5%;right:5%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(108,233,245,.42),rgba(169,154,255,.5),transparent);pointer-events:none}
+nav .brand{letter-spacing:-.04em;transition:filter .2s,transform .2s}
+nav .brand:hover{filter:drop-shadow(0 0 12px rgba(108,233,245,.3));transform:translateY(-1px)}
+nav .links{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+nav .links a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 10px;border:1px solid transparent;border-radius:12px;color:#bdc9e4;transition:background .2s,border-color .2s,color .2s,transform .2s}
+nav .links a:hover,nav .links a:focus-visible{background:rgba(108,233,245,.08);border-color:rgba(108,233,245,.18);color:#fff;transform:translateY(-1px);outline:none}
+nav .links a[href="/dashboard.html"]{color:#e5e1ff;background:rgba(169,154,255,.09);border-color:rgba(169,154,255,.17)}
+nav .menu summary{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;border:1px solid rgba(169,154,255,.24);background:linear-gradient(145deg,rgba(108,233,245,.12),rgba(169,154,255,.14));cursor:pointer;transition:transform .2s,box-shadow .2s}
+nav .menu summary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(108,233,245,.12)}
+nav .menu-panel{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);background:rgba(10,15,32,.96);border:1px solid rgba(169,154,255,.2);box-shadow:0 24px 70px rgba(0,0,0,.42)}
+.mindora-mobile-dock{display:none}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--mindora-cyan);outline-offset:3px}
+@media(max-width:760px){
+  html{scroll-padding-top:76px}
+  nav[aria-label="Main navigation"],body>nav:not(.mindora-mobile-dock){min-height:66px;padding-top:8px;padding-bottom:8px}
+  nav .links{gap:4px;max-width:68%;justify-content:flex-end}
+  nav .links a{font-size:12px;min-height:32px;padding:4px 7px}
+  nav .links a[href="/about.html"],nav .links a[href="/contact.html"],nav .links a[href="/privacy.html"],nav .links a[href="/study-guides.html"]{display:none}
+  .mindora-mobile-dock{position:fixed;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));z-index:150;padding:7px;border-radius:22px;border:1px solid rgba(161,184,255,.2);background:rgba(8,13,29,.84);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 16px 48px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.06)}
+  .mindora-mobile-dock a{display:flex;min-width:0;min-height:47px;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:15px;color:#b9c5df;font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;transition:background .2s,color .2s}
+  .mindora-mobile-dock a span{font-size:17px;line-height:1.1}
+  .mindora-mobile-dock a[aria-current="page"],.mindora-mobile-dock a:hover{background:linear-gradient(135deg,rgba(108,233,245,.16),rgba(169,154,255,.18));color:#fff}
+  body{padding-bottom:82px}
+  footer{padding-bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){nav .brand,nav .links a,nav .menu summary,.mindora-mobile-dock a{transition:none!important}}
+</style>
+
+<style id="mindora-dashboard-ambient-style">
+/* Premium, study-focused ambient wallpaper for the dashboard */
+body{position:relative;isolation:isolate;background-attachment:fixed!important}
+#mindora-dashboard-ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% -15%,#172c50 0%,transparent 56%),#070a14}
+#mindora-dashboard-ambient:before,#mindora-dashboard-ambient:after{content:"";position:absolute;width:min(76vw,760px);height:min(76vw,760px);border-radius:50%;filter:blur(78px);opacity:.29;mix-blend-mode:screen;will-change:transform}
+#mindora-dashboard-ambient:before{top:-34%;left:-22%;background:radial-gradient(circle,#27b9df 0%,#3658b9 35%,transparent 70%);animation:mindoraDashDriftA 17s ease-in-out infinite alternate}
+#mindora-dashboard-ambient:after{right:-28%;top:12%;background:radial-gradient(circle,#8757ef 0%,#5336a9 38%,transparent 70%);animation:mindoraDashDriftB 21s ease-in-out infinite alternate}
+body>.wrap{position:relative;z-index:1}
+@keyframes mindoraDashDriftA{0%{transform:translate3d(-3%,0,0) scale(.92)}100%{transform:translate3d(11%,12%,0) scale(1.12)}}
+@keyframes mindoraDashDriftB{0%{transform:translate3d(4%,-3%,0) scale(1)}100%{transform:translate3d(-12%,13%,0) scale(.9)}}
+@media(max-width:600px){#mindora-dashboard-ambient:before,#mindora-dashboard-ambient:after{filter:blur(46px);opacity:.23}}
+@media(prefers-reduced-motion:reduce){#mindora-dashboard-ambient:before,#mindora-dashboard-ambient:after{animation:none!important}}
+</style>
+  <link rel="stylesheet" href="/assets/mindora-premium.css?v=3">
+<link rel="stylesheet" href="/assets/mindora-rebuild.css?v=2">
+</head>
+<body class="mx-rebuilt">
+<div class="mindora-dashboard-atmosphere" aria-hidden="true"><span class="mindora-dashboard-orb"></span><span class="dash-grid"></span></div>
+<div id="mindora-dashboard-ambient" aria-hidden="true"></div>
+<div class="wrap">
+<nav><a class="brand" href="/" aria-label="Mindora home"><span class="mark">M</span><span>mind<b>ora</b></span></a><a class="mindora-dashboard-account" href="/login.html">Sign in / Create account ↗</a><details class="menu"><summary aria-label="Open site menu" title="Menu">⋮</summary><div class="menu-panel"><a href="/">Home</a><a href="/#ai-study">AI Study Tools</a><a href="/#study-planner">Study Planner</a><a href="/dashboard.html">Dashboard</a><a href="/login.html">Sign in / Create account</a><a href="/ai-study-tools.html">AI study tools guide</a><a href="/pdf-study-assistant.html">PDF study assistant</a><a href="/study-planner.html">Study planner guide</a><a href="/about.html">About Mindora</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a></div></details></nav>
+<header class="intro"><span class="eyebrow">Your learning command centre</span><h1>Welcome to your <span style="color:var(--blue)">Dashboard.</span></h1><p>See your study progress, keep your learning streak going, and jump back into your work. Your progress and saved notes are stored locally in this browser.</p></header>
+<main class="grid">
+<section class="card span-3"><div class="card-label">TODAY'S STUDY TIME</div><div class="big" id="todayMinutes">0 <span style="font-size:15px">min</span></div><div class="sub" id="todaySub">Start with one focused session.</div></section>
+<section class="card span-3"><div class="card-label">CURRENT STREAK 🔥</div><div class="big" id="currentStreak">0 <span style="font-size:15px">days</span></div><div class="sub" id="streakSub">Record study time to begin.</div></section>
+<section class="card span-3"><div class="card-label">SAVED STUDY ITEMS</div><div class="big" id="savedCount">0</div><div class="sub">Notes and PDF guides on this device</div></section>
+<section class="card span-3"><div class="card-label">THIS WEEK</div><div class="big" id="weekMinutes">0 <span style="font-size:15px">min</span></div><div class="sub" id="weekDays">0 of 7 days studied</div></section>
+<section class="card span-7"><div class="split"><div><h2>📈 Weekly activity</h2><p>Your recorded study minutes for the last seven days.</p></div><span class="sub" id="weekRange">Last 7 days</span></div><div class="chart" id="weeklyChart" role="img" aria-label="Weekly study minutes chart"></div><div class="split"><span class="sub">Daily goal: <strong id="goalLabel">30 minutes</strong></span><span class="sub">Longest streak: <strong id="longestStreak">0 days</strong></span></div></section>
+<section class="card span-5"><h2>🎯 Today's goal</h2><p>Small steps, repeated consistently.</p><div class="split"><span class="card-label" id="goalProgressText">0 / 30 minutes</span><strong id="goalPercent" class="accent">0%</strong></div><div class="progress" role="progressbar" id="goalProgress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Today's study goal"><span id="goalFill"></span></div><div class="tip" id="goalTip">Your next study session is a chance to make progress.</div><div class="actions"><a class="btn" href="/#ai-study">Study now →</a><a class="btn secondary" href="/#study-planner">Make a plan</a></div></section>
+<section class="card span-7"><h2>📚 This week's subjects</h2><p>See where your study time went.</p><div class="subject-list" id="subjectList"><div class="empty">No subject data yet. Record a session from the home page.</div></div></section>
+<section class="card span-5"><h2>⚡ Quick actions</h2><p>Pick up where you left off.</p><div class="quickgrid"><a class="quick" href="/#ai-study"><span class="icon">✦</span><strong>AI Study Tools</strong><small>Summaries, quizzes and more</small></a><a class="quick" href="/#study-planner"><span class="icon">🗓️</span><strong>Study Planner</strong><small>Plan for your exam</small></a><a class="quick" href="/#ai-study"><span class="icon">⏱️</span><strong>Focus Timer</strong><small>Track a study session</small></a><a class="quick" href="/#ai-study"><span class="icon">📖</span><strong>My Study Notes</strong><small>Save and revisit results</small></a><a class="quick" href="/pdf-study-assistant.html"><span class="icon">📄</span><strong>PDF Assistant</strong><small>Turn PDFs into revision guides</small></a><a class="quick" href="/#ai-study"><span class="icon">🎯</span><strong>Daily Goal</strong><small>Update your target</small></a></div></section>
+<section class="card span-12"><div class="split"><div><h2>📝 Recently saved</h2><p>Your latest study notes and guides.</p></div><a class="btn secondary" href="/#ai-study">Open study library ↗</a></div><div class="library-tools"><input id="savedSearch" type="search" placeholder="Search saved notes…" aria-label="Search saved notes"><select id="savedKindFilter" aria-label="Filter saved items"><option value="all">All saved items</option><option value="note">Study notes</option><option value="pdf">PDF guides</option></select><span class="saved-countline" id="savedLibraryCount" aria-live="polite">0 items</span></div><div class="saved-list" id="savedList"><div class="empty">No saved notes yet. Generate a study result and choose “Save to this device”.</div></div><dialog id="savedNoteDialog" aria-labelledby="savedNoteTitle"><div class="saved-dialog-head"><h2 id="savedNoteTitle">Saved study item</h2><button type="button" id="closeSavedNote">Close ✕</button></div><div id="savedNoteText"></div></dialog><div class="notice">Privacy note: this dashboard does not create an account or upload your progress. Data is saved only in this browser. Clearing browser data or changing devices can remove or hide it.</div></section>
+</main>
+<footer>© <span id="year"></span> Mindora · Learn Smarter. Go Further. <span style="float:right"><a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/">Back to home ↑</a></span></footer>
+</div>
+<script>
+const GOAL_KEY='mindora_daily_study_goal_v1',HISTORY_KEY='mindora_daily_study_history_v1',SAVED_KEY='mindora_saved_study_items_v1';
+const $=id=>document.getElementById(id);
+const safeParse=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value}catch{return fallback}};
+const localKey=(date)=>date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+const dateFromKey=key=>{const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d)};
+const history=safeParse(HISTORY_KEY,{}),items=safeParse(SAVED_KEY,[]),goalData=safeParse(GOAL_KEY,{minutes:30}),goal=Number.isInteger(goalData.minutes)&&goalData.minutes>=5&&goalData.minutes<=600?goalData.minutes:30;
+const validHistory=history&&typeof history==='object'&&!Array.isArray(history)?history:{};
+const minutesFor=key=>Array.isArray(validHistory[key])?validHistory[key].reduce((sum,e)=>sum+(Number.isInteger(e?.minutes)&&e.minutes>0?e.minutes:0),0):0;
+const today=new Date(),todayKey=localKey(today),todayMins=minutesFor(todayKey);
+const days=Array.from({length:7},(_,i)=>{const date=new Date(today);date.setHours(12,0,0,0);date.setDate(date.getDate()-6+i);const key=localKey(date);return {date,key,minutes:minutesFor(key)}});
+const total=days.reduce((s,d)=>s+d.minutes,0),studied=days.filter(d=>d.minutes>0).length;
+let current=0,longest=0,run=0;
+const keys=Object.keys(validHistory).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+for(const key of keys){if(minutesFor(key)>0){const idx=keys.indexOf(key);const previous=idx?dateFromKey(keys[idx-1]):null;const gap=previous?(dateFromKey(key)-previous)/86400000:999;run=gap===1?run+1:1;longest=Math.max(longest,run)}else run=0}
+const yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);
+let cursor=new Date(today);if(minutesFor(todayKey)===0)cursor=yesterday;
+while(minutesFor(localKey(cursor))>0){current++;cursor.setDate(cursor.getDate()-1)}
+$('year').textContent=today.getFullYear();
+$('todayMinutes').innerHTML=todayMins+' <span style="font-size:15px">min</span>';
+$('todaySub').textContent=todayMins>=goal?'Daily goal completed — great work!':Math.max(0,goal-todayMins)+' minutes to reach your goal';
+$('currentStreak').innerHTML=current+' <span style="font-size:15px">days</span>';
+$('streakSub').textContent=current?'Keep your momentum going!':'Record study time to begin.';
+$('savedCount').textContent=Array.isArray(items)?items.filter(x=>x&&typeof x.title==='string'&&typeof x.text==='string').length:0;
+$('weekMinutes').innerHTML=total+' <span style="font-size:15px">min</span>';
+$('weekDays').textContent=studied+' of 7 days studied';
+$('goalLabel').textContent=goal+' minutes';
+$('longestStreak').textContent=longest+' days';
+const percent=Math.min(100,Math.round(todayMins/goal*100));
+$('goalProgressText').textContent=todayMins+' / '+goal+' minutes';
+$('goalPercent').textContent=percent+'%';
+$('goalFill').style.width=percent+'%';
+$('goalProgress').setAttribute('aria-valuenow',String(percent));
+$('goalTip').textContent=percent>=100?'Goal reached! Celebrate your consistency.':(goal-todayMins)+' more minutes to reach today’s goal.';
+$('weekRange').textContent=days[0].date.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' – '+days[6].date.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const chart=$('weeklyChart'),max=Math.max(1,...days.map(d=>d.minutes));chart.replaceChildren();
+for(const day of days){const col=document.createElement('div');col.className='barcol';const value=document.createElement('span');value.className='barvalue';value.textContent=day.minutes+'m';const bar=document.createElement('div');bar.className='bar'+(day.key===todayKey?' today':'');bar.style.height=Math.max(4,day.minutes/max*100)+'%';bar.title=day.minutes+' minutes';bar.setAttribute('aria-label',day.minutes+' minutes');const label=document.createElement('span');label.className='barlabel';label.textContent=day.date.toLocaleDateString(undefined,{weekday:'short'});col.append(value,bar,label);chart.append(col)}
+const subjectTotals={};
+for(const day of days){const entries=validHistory[day.key];if(Array.isArray(entries))for(const e of entries){const m=Number.isInteger(e?.minutes)&&e.minutes>0?e.minutes:0;if(m)subjectTotals[typeof e.subject==='string'&&e.subject.trim()?e.subject:'General study']=(subjectTotals[typeof e.subject==='string'&&e.subject.trim()?e.subject:'General study']||0)+m}}
+const subjectList=$('subjectList'),subjects=Object.entries(subjectTotals).sort((a,b)=>b[1]-a[1]);subjectList.replaceChildren();
+if(!subjects.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No subject data yet. Record a session from the home page.';subjectList.append(empty)}
+else{const maxSubject=Math.max(...subjects.map(s=>s[1]));for(const [name,mins] of subjects){const row=document.createElement('div');row.className='subject-row';const label=document.createElement('span');label.textContent=name;const track=document.createElement('div');track.className='track';const fill=document.createElement('span');fill.style.width=Math.round(mins/maxSubject*100)+'%';track.append(fill);const value=document.createElement('span');value.className='subject-minutes';value.textContent=mins+'m';row.append(label,track,value);subjectList.append(row)}}
+const savedList=$('savedList'),savedSearch=$('savedSearch'),savedKindFilter=$('savedKindFilter'),savedDialog=$('savedNoteDialog');
+const getSavedItems=()=>{const v=safeParse(SAVED_KEY,[]);return Array.isArray(v)?v.filter(x=>x&&typeof x.title==='string'&&typeof x.text==='string'):[]};
+const saveItems=items=>{try{localStorage.setItem(SAVED_KEY,JSON.stringify(items));return true}catch{return false}};
+const renderSavedItems=()=>{
+ const all=getSavedItems(),query=(savedSearch.value||'').trim().toLocaleLowerCase(),kind=savedKindFilter.value;
+ $('savedCount').textContent=all.length;
+ const filtered=all.filter(item=>(kind==='all'||(kind==='pdf'?item.kind==='pdf':item.kind!=='pdf'))&&(!query||(item.title+' '+item.text).toLocaleLowerCase().includes(query))).sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+ $('savedLibraryCount').textContent=filtered.length+' of '+all.length+' item'+(all.length===1?'':'s');
+ savedList.replaceChildren();
+ if(!filtered.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=all.length?'No saved items match your search or filter.':'No saved notes yet. Generate a study result and choose “Save to this device”.';savedList.append(empty);return}
+ for(const item of filtered){
+  const row=document.createElement('article');row.className='saved-item';
+  const info=document.createElement('div'),title=document.createElement('strong'),date=document.createElement('small');
+  title.textContent=item.title;const parsed=new Date(item.createdAt);
+  date.textContent=(Number.isNaN(parsed.getTime())?'Saved on this device':parsed.toLocaleDateString())+' · '+(item.kind==='pdf'?'PDF guide':'Study notes');
+  info.append(title,date);
+  const actions=document.createElement('div');actions.className='saved-actions';
+  const view=document.createElement('button');view.type='button';view.textContent='View';view.addEventListener('click',()=>{ $('savedNoteTitle').textContent=item.title;$('savedNoteText').textContent=item.text;if(typeof savedDialog.showModal==='function')savedDialog.showModal();else alert(item.text.slice(0,1800))});
+  const copy=document.createElement('button');copy.type='button';copy.textContent='Copy';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(item.text);copy.textContent='Copied ✓';setTimeout(()=>copy.textContent='Copy',1500)}catch{const area=document.createElement('textarea');area.value=item.text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();copy.textContent=ok?'Copied ✓':'Copy unavailable';setTimeout(()=>copy.textContent='Copy',1800)}});
+  const download=document.createElement('button');download.type='button';download.textContent='Export .txt';download.addEventListener('click',()=>{const blob=new Blob([item.title+'\n\n'+item.text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(item.title||'mindora-study-notes').replace(/[^a-z0-9-_]+/gi,'-').slice(0,70)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+  const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Delete';remove.addEventListener('click',()=>{if(!confirm('Delete this saved study item from this device?'))return;const current=getSavedItems(),index=current.findIndex(x=>x===item||(x.title===item.title&&x.text===item.text&&x.createdAt===item.createdAt));if(index>=0)current.splice(index,1);if(saveItems(current))renderSavedItems();else alert('Could not update browser storage. Please try again.')});
+  actions.append(view,copy,download,remove);row.append(info,actions);savedList.append(row)
+ }
+};
+savedSearch.addEventListener('input',renderSavedItems);savedKindFilter.addEventListener('change',renderSavedItems);
+$('closeSavedNote').addEventListener('click',()=>savedDialog.close());
+savedDialog.addEventListener('click',e=>{if(e.target===savedDialog)savedDialog.close()});
+renderSavedItems();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script>
+<script>document.addEventListener('click',e=>{const m=document.querySelector('.menu');if(m&&m.open&&!m.contains(e.target))m.open=false});</script><nav class="mindora-mobile-dock" aria-label="Quick navigation">
+<a href="/" aria-label="Home"><span aria-hidden="true">⌂</span>Home</a>
+<a href="/ai-study-tools.html" aria-label="AI study tools"><span aria-hidden="true">✧</span>AI Tools</a>
+<a href="/subjects.html" aria-label="Subjects"><span aria-hidden="true">∑</span>Subjects</a>
+<a href="/study-planner.html" aria-label="Study planner"><span aria-hidden="true">◷</span>Planner</a>
+<a href="/dashboard.html" aria-label="Dashboard"><span aria-hidden="true">▦</span>Dashboard</a>
+<a href="/login.html" aria-label="Account"><span aria-hidden="true">♙</span>Account</a>
+</nav>
+<script id="mindora-mobile-dock-active-state">
+(()=>{const p=location.pathname.replace(/\/$/,"")||"/";document.querySelectorAll(".mindora-mobile-dock a").forEach(a=>{const h=new URL(a.href,location.origin).pathname.replace(/\/$/,"")||"/";if(h===p)a.setAttribute("aria-current","page")})})();
+</script>
+</body>
+</html>
