@@ -60,7 +60,7 @@
       source:{title:"Mathematics Grade 1 — PECTAA 2026-27 textbook structure",authority:"Punjab Education, Curriculum, Training and Assessment Authority (PECTAA)",url:"https://pectaa.edu.pk/books-and-publications/",session:"2026-27",status:"official-textbook-structure;subtopic-verification-pending",coverage:"partial",note:"Six-unit structure is listed by PECTAA. Detailed subtopic order and exercise references require direct edition review."},
       sourceByGrade:{
         1:{title:"Mathematics Grade 1 — PECTAA 2026-27 textbook structure",authority:"PECTAA",url:"https://pectaa.edu.pk/books-and-publications/",status:"official-textbook-structure;subtopic-verification-pending"},
-        2:{title:"Punjab Grade 2 Mathematics — PECTAA 2026-27 book plus PEF AY 2026-27 SLO support map",authority:"PECTAA textbook listing; Punjab Education Foundation partner-school Content Book",url:"https://pectaa.edu.pk/books-and-publications/",supportUrl:"https://www.pef.edu.pk/pdf/downloads/Content-List/Content%20Book%20Primary%2020-4-2026.pdf",status:"textbook-units-listed;detailed-slo-reference-map",note:"PEF weekly SLO sequence is for PEF partner schools. Use as supplementary Punjab learning-outcome guidance, not as a claim that every Punjab school follows the same weekly scheme."}
+        2:{title:"Punjab Grade 2 Mathematics — PECTAA 2026-27 book plus PEF AY 2026-27 SLO support map",authority:"PECTAA textbook listing; Punjab Education Foundation partner-school Content Book",url:"https://pectaa.edu.pk/books-and-publications/",supportUrl:"https://www.pef.edu.pk/pdf/downloads/Content-List/Content%20Book%20Primary%2020-4-2026.pdf",status:"textbook-units-listed;38-original-lessons-authored;teacher-review-pending",lessonStatus:"original-lessons-authored-review-pending",note:"PEF weekly SLO sequence is for PEF partner schools. Use as supplementary Punjab learning-outcome guidance, not as a claim that every Punjab school follows the same weekly scheme."}
       },
       grades:{
         1:{Mathematics:["Numbers 0 to 9","Numbers up to 100","Place value: tens and ones","Comparing and ordering numbers","Addition within 20","Subtraction within 20","Addition and subtraction stories","Comparing length and mass","Pakistani coins and notes","Changing money and equivalent amounts","Adding and subtracting money","Telling time to the hour","Days of the week and daily routines","Basic 2-D shapes and patterns","Position and directions"]},
@@ -80,7 +80,7 @@
   };
 
   C.schoolContentSystem={
-    version:"1.3.5",
+    version:"1.3.6",
     coverageGrades:Array.from({length:10},(_,i)=>i+1),
     primaryBoards:primarySchoolBoards,
     contentStatus:{
@@ -118,7 +118,7 @@
     },
     boardCoverageMatrix:Object.fromEntries(primarySchoolBoards.map(board=>[board,Array.from({length:10},(_,i)=>{
       const grade=i+1;
-      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?"partial-subject-maps":"chapter-map-pending",mappedSubjects:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?["Mathematics"]:[],lessonStatus:board==="Punjab Boards"&&grade===1?"original-lessons-authored-review-pending":"audit-required"};
+      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?"partial-subject-maps":"chapter-map-pending",mappedSubjects:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?["Mathematics"]:[],lessonStatus:board==="Punjab Boards"&&grade<=2?"original-lessons-authored-review-pending":"audit-required"};
     })])),
     verificationPolicy:{
       sourceIndex:"Official authority source located; chapter-by-chapter review is still required.",
