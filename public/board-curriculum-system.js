@@ -56,6 +56,10 @@
     }
   };
   C.boardTopicMaps={
+    "Punjab Boards":{
+      source:{title:"Mathematics Grade 1 — PECTAA 2026-27 textbook structure",authority:"Punjab Education, Curriculum, Training and Assessment Authority (PECTAA)",url:"https://pectaa.edu.pk/books-and-publications/",session:"2026-27",status:"official-textbook-structure;subtopic-verification-pending",coverage:"partial",note:"Six-unit structure is listed by PECTAA. Detailed subtopic order and exercise references require direct edition review."},
+      grades:{1:{Mathematics:["Numbers 0 to 9","Numbers up to 100","Place value: tens and ones","Comparing and ordering numbers","Addition within 20","Subtraction within 20","Addition and subtraction stories","Comparing length and mass","Pakistani coins and notes","Changing money and equivalent amounts","Adding and subtracting money","Telling time to the hour","Days of the week and daily routines","Basic 2-D shapes and patterns","Position and directions"]}}
+    },
     "Federal Board (FBISE)":{
       source:{title:"New National Curriculum of Pakistan 2026 — Mathematics Grades I-V",authority:"National Curriculum Council Wing, Ministry of Federal Education & Professional Training",url:"https://ncc.gov.pk/SiteImage/Misc/files/Maths%20Grade%20%28I-V%29.pdf",session:"NNCP 2026",status:"partial-official-slo-map",coverage:"partial"},
       grades:{
@@ -69,7 +73,7 @@
   };
 
   C.schoolContentSystem={
-    version:"1.3.3",
+    version:"1.3.4",
     coverageGrades:Array.from({length:10},(_,i)=>i+1),
     primaryBoards:primarySchoolBoards,
     contentStatus:{
@@ -107,7 +111,7 @@
     },
     boardCoverageMatrix:Object.fromEntries(primarySchoolBoards.map(board=>[board,Array.from({length:10},(_,i)=>{
       const grade=i+1;
-      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:board==="Federal Board (FBISE)"&&grade<=5?"partial-subject-maps":"chapter-map-pending",mappedSubjects:board==="Federal Board (FBISE)"&&grade<=5?["Mathematics"]:[],lessonStatus:"audit-required"};
+      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade===1)?"partial-subject-maps":"chapter-map-pending",mappedSubjects:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade===1)?["Mathematics"]:[],lessonStatus:board==="Punjab Boards"&&grade===1?"original-lessons-authored-review-pending":"audit-required"};
     })])),
     verificationPolicy:{
       sourceIndex:"Official authority source located; chapter-by-chapter review is still required.",
