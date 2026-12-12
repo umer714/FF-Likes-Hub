@@ -66,15 +66,23 @@ function getLessonPack(path,subject,topic,board="Punjab Boards"){
  const boardKey=path+"::"+board+"::"+subject+"::"+topic;
  const key=path+"::"+subject+"::"+topic;
  const boardPack=window.MINDORA_SCHOOL_LESSONS?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V2?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V3?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V4?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V5?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V6?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V7?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V8?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V9?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V10?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V11?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V12?.[boardKey];
- if(boardPack)return boardPack;
- const pack=window.MINDORA_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V3?.[key]||window.MINDORA_EXAM_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V4?.[key]||window.MINDORA_EXAM_LESSONS_V3?.[key]||window.MINDORA_SCHOOL_LESSONS_V5?.[key]||window.MINDORA_EXAM_LESSONS_V4?.[key]||window.MINDORA_SCHOOL_LESSONS_V6?.[key]||window.MINDORA_EXAM_LESSONS_V5?.[key]||window.MINDORA_SCHOOL_LESSONS_V7?.[key]||window.MINDORA_EXAM_LESSONS_V6?.[key]||window.MINDORA_SCHOOL_LESSONS_V8?.[key]||window.MINDORA_SCHOOL_LESSONS_V9?.[key]||window.MINDORA_EXAM_LESSONS_V7?.[key]||window.MINDORA_SCHOOL_LESSONS_V10?.[key]||window.MINDORA_EXAM_LESSONS_V8?.[key]||window.MINDORA_SCHOOL_LESSONS_V11?.[key]||window.MINDORA_SCHOOL_LESSONS_V12?.[key]||null;
+ const pack=boardPack||window.MINDORA_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V3?.[key]||window.MINDORA_EXAM_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V4?.[key]||window.MINDORA_EXAM_LESSONS_V3?.[key]||window.MINDORA_SCHOOL_LESSONS_V5?.[key]||window.MINDORA_EXAM_LESSONS_V4?.[key]||window.MINDORA_SCHOOL_LESSONS_V6?.[key]||window.MINDORA_EXAM_LESSONS_V5?.[key]||window.MINDORA_SCHOOL_LESSONS_V7?.[key]||window.MINDORA_EXAM_LESSONS_V6?.[key]||window.MINDORA_SCHOOL_LESSONS_V8?.[key]||window.MINDORA_SCHOOL_LESSONS_V9?.[key]||window.MINDORA_EXAM_LESSONS_V7?.[key]||window.MINDORA_SCHOOL_LESSONS_V10?.[key]||window.MINDORA_EXAM_LESSONS_V8?.[key]||window.MINDORA_SCHOOL_LESSONS_V11?.[key]||window.MINDORA_SCHOOL_LESSONS_V12?.[key]||null;
  if(!pack)return null;
  const tag=String(pack.board||"").toLowerCase();
- const isShared=!tag||tag.includes("punjab and federal")||tag.includes("shared concept");
- if(isShared)return pack;
- if(board==="Punjab Boards"&&tag.includes("punjab"))return pack;
- if(board==="Federal Board (FBISE)"&&(tag.includes("federal")||tag.includes("ncc")||tag.includes("fbise")))return pack;
- return null;
+ const shared=!tag||tag.includes("punjab and federal")||tag.includes("shared concept");
+ const matchesBoard=shared||(board==="Punjab Boards"&&tag.includes("punjab"))||(board==="Federal Board (FBISE)"&&(tag.includes("federal")||tag.includes("ncc")||tag.includes("fbise")));
+ if(!matchesBoard)return null;
+ return {
+  ...pack,
+  objectives:Array.isArray(pack.objectives)?pack.objectives:[],
+  definitions:Array.isArray(pack.definitions)?pack.definitions:[],
+  breakdown:Array.isArray(pack.breakdown)?pack.breakdown:[],
+  practice:Array.isArray(pack.practice)?pack.practice:[],
+  shortAnswerPractice:Array.isArray(pack.shortAnswerPractice)?pack.shortAnswerPractice:[],
+  longAnswerPractice:Array.isArray(pack.longAnswerPractice)?pack.longAnswerPractice:[],
+  summary:Array.isArray(pack.summary)?pack.summary:[],
+  mcqs:(Array.isArray(pack.mcqs)?pack.mcqs:[]).map(m=>({...m,options:Array.isArray(m.options)?m.options:Array.isArray(m.o)?m.o:Array.isArray(m.choices)?m.choices:[],answer:Number.isInteger(m.answer)?m.answer:Number.isInteger(m.a)?m.a:0,why:m.why||m.w||""}))
+ };
 }
 const examQuickModules={
  MDCAT:[["mcq","MCQ practice"],["flashcards","Recall cards"],["planner","Study schedule"],["mistakes","Mistake review"],["formula","Formula desk"],["readiness","Readiness review"]],
