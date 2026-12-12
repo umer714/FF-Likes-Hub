@@ -8,7 +8,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Explain how biology studies living systems; distinguish observation, hypothesis, experiment and conclusion."],
   explanation:"A biologist notices that a plant near a window grows toward light. The observation leads to a testable hypothesis: light direction affects shoot growth. A controlled experiment changes light direction while keeping water, soil and plant type similar. Repeated measurements help decide whether the evidence supports the hypothesis.",
   workedExamples:["A biologist notices that a plant near a window grows toward light."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"Which statement is a testable hypothesis?",options:["A plant exposed to more light will grow taller than a similar plant in less light.","Plants are beautiful.","All plants are identical.","Biology is interesting."],answer:0,why:"It predicts an observable outcome that can be tested."],
   summary:["A testable hypothesis can be investigated with evidence; conclusions should match the data."]
  },
@@ -20,7 +20,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Identify carbohydrates, lipids, proteins and nucleic acids and connect their structures to broad functions."],
   explanation:"Carbohydrates commonly provide quick energy and structural support. Lipids store energy and form cell membranes. Proteins perform many jobs, including catalysis and transport. DNA and RNA are nucleic acids involved in storing and using genetic information. Food tests and molecular models provide evidence about these substances.",
   workedExamples:["Carbohydrates commonly provide quick energy and structural support."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"Which group includes most enzymes?",options:["Proteins","Lipids","Mineral salts","Water"],answer:0,why:"Most enzymes are proteins that catalyse biological reactions."],
   summary:["Molecule structure is related to function; different biological molecules have different roles."]
  },
@@ -32,7 +32,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Use relative formula mass and the mole concept to interpret balanced chemical equations."],
   explanation:"The mole is a counting unit for particles. Molar mass links a mass in grams to an amount in moles: n = m/M. A balanced equation gives particle and mole ratios. For 2H₂ + O₂ → 2H₂O, two moles of hydrogen react with one mole of oxygen to form two moles of water, assuming the reaction proceeds as written.",
   workedExamples:["The mole is a counting unit for particles."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"What is the amount of substance in 18 g of water (M = 18 g mol⁻¹)?",options:["1 mol","2 mol","18 mol","0.5 mol"],answer:0,why:"n = m/M = 18/18 = 1 mol."],
   summary:["Balance equations first, then use coefficients as mole ratios; keep units through each calculation."]
  },
@@ -44,7 +44,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Describe protons, neutrons and electrons and interpret atomic number and mass number."],
   explanation:"The nucleus contains positively charged protons and neutral neutrons. Electrons occupy regions around the nucleus. Atomic number equals the number of protons; in a neutral atom it also equals the number of electrons. Mass number is the total number of protons and neutrons. Isotopes have the same proton number but different neutron numbers.",
   workedExamples:["The nucleus contains positively charged protons and neutral neutrons."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"An atom has 11 protons and 12 neutrons. Its mass number is:",options:["23","11","12","1"],answer:0,why:"Mass number is the sum of protons and neutrons."],
   summary:["Atomic number identifies the element; isotopes differ in neutron count."]
  },
@@ -56,7 +56,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Distinguish scalar and vector quantities and use SI units in simple calculations."],
   explanation:"A physical measurement is reported with a number and a unit. Scalars have magnitude only, such as mass and time. Vectors have magnitude and direction, such as displacement and velocity. When vectors act along one straight line, choose a positive direction and add signed values consistently.",
   workedExamples:["A physical measurement is reported with a number and a unit."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"Which of these is a vector quantity?",options:["Displacement","Mass","Time","Temperature"],answer:0,why:"Displacement has magnitude and direction."],
   summary:["Always state units; distinguish distance from displacement and scalar from vector."]
  },
@@ -68,7 +68,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Use set notation and understand a function as a rule assigning one output to each allowed input."],
   explanation:"A set is a well-defined collection. If A = {1,2,3} and B = {2,3,4}, then A ∩ B = {2,3}. A function maps every element in its domain to exactly one output. For f(x)=2x+1, input 3 gives output 7. The domain is the set of permitted inputs.",
   workedExamples:["A set is a well-defined collection."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"If f(x) = 3x − 2, what is f(4)?",options:["10","7","12","14"],answer:0,why:"Substitute x = 4: 3(4) − 2 = 10."],
   summary:["A function gives one output for each valid input; check the domain before substituting."]
  },
@@ -80,7 +80,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Describe the input-process-output-storage model and the roles of the CPU, memory and storage."],
   explanation:"A computer system combines hardware and software. Input devices provide data, the processor executes instructions, main memory holds data currently in use, and storage keeps data for later. The CPU includes a control unit and an arithmetic-logic unit. A simple diagram can show how data moves between these parts.",
   workedExamples:["A computer system combines hardware and software."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"Which CPU component performs arithmetic and logical operations?",options:["ALU","Control unit","Hard disk","Monitor"],answer:0,why:"The arithmetic-logic unit performs arithmetic and logical comparisons."],
   summary:["The CPU processes instructions; RAM is temporary working memory; storage keeps files when power is off."]
  },
@@ -92,7 +92,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Distinguish population, sample, variable and common data types."],
   explanation:"Statistics is the process of collecting, organising, analysing and interpreting data. A population is the full group of interest; a sample is a subset selected for study. Variables may be categorical, such as subject choice, or numerical, such as test score. A representative sample reduces the risk of misleading conclusions.",
   workedExamples:["Statistics is the process of collecting, organising, analysing and interpreting data."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"A survey selects 80 learners from a school of 900. The 80 learners are the:",options:["Sample","Population","Variable","Census"],answer:0,why:"A sample is a subset selected from the population."],
   summary:["Define the population and variable before collecting data; sample selection affects how reliable conclusions are."]
  },
@@ -104,7 +104,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Explain why scarcity requires choices and define opportunity cost."],
   explanation:"Resources such as time, labour and materials are limited, while wants can exceed available resources. Scarcity means choices must be made. Opportunity cost is the next best alternative given up when a choice is made. A student who spends an hour revising economics instead of mathematics gives up the mathematics revision that could have been completed in that hour.",
   workedExamples:["Resources such as time, labour and materials are limited, while wants can exceed available resources."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"Opportunity cost is:",options:["The next best alternative given up","The total money in a bank","The selling price of a product","A tax paid by a business"],answer:0,why:"It is the value of the next best alternative forgone."],
   summary:["Scarcity leads to choice; every choice has an opportunity cost."]
  },
@@ -116,7 +116,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Explain how accounting records and communicates financial information to different users."],
   explanation:"Accounting identifies, records, classifies and summarises financial transactions. Owners may use reports to assess performance; managers use them for planning; lenders consider repayment ability; and suppliers may assess whether invoices are likely to be paid. Useful information should be understandable, relevant and reliable.",
   workedExamples:["Accounting identifies, records, classifies and summarises financial transactions."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"Which user may examine statements to assess lending risk?",options:["A bank","A school librarian","A sports coach","A tourist"],answer:0,why:"Lenders use financial information when assessing repayment ability."],
   summary:["Accounting reports support decisions, but users should consider the context and limitations of the information."]
  },
@@ -128,7 +128,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Explain homeostasis as regulation of internal conditions and outline negative feedback."],
   explanation:"Cells work best within suitable internal conditions. Homeostasis helps regulate factors such as temperature, blood glucose and water balance. Negative feedback detects a change and triggers responses that oppose it. Osmoregulation controls water and dissolved salt balance; kidneys help regulate the composition of blood and produce urine.",
   workedExamples:["Cells work best within suitable internal conditions."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"Negative feedback generally:",options:["Counteracts a change","Increases every change","Stops all metabolism","Removes all variation"],answer:0,why:"Negative feedback opposes a deviation and helps restore a suitable range."],
   summary:["Homeostasis is dynamic regulation, not a completely unchanging internal state."]
  },
@@ -140,7 +140,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Relate an element's position in the periodic table to broad trends in atomic size and chemical behaviour."],
   explanation:"Elements are arranged by increasing atomic number. Elements in the same group have related outer-electron patterns and often similar chemical properties. Across a period, effective nuclear attraction generally increases, so atomic radius tends to decrease. Down a group, additional electron shells generally increase atomic size.",
   workedExamples:["Elements are arranged by increasing atomic number."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"Atomic radius generally increases down a group because:",options:["Additional electron shells are occupied","Proton number decreases","Atoms lose all electrons","Nuclear charge becomes zero"],answer:0,why:"Each step down a group adds an occupied electron shell."],
   summary:["Use group and period position to explain trends; remember that trends have known exceptions."]
  },
@@ -152,7 +152,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Distinguish heat from temperature and describe energy transfer and the first law of thermodynamics."],
   explanation:"Temperature relates to the average random kinetic energy of particles, while heat is energy transferred because of a temperature difference. Energy can move by conduction, convection and radiation. The first law expresses conservation of energy: energy supplied to a system changes its internal energy and/or is transferred as work, depending on the sign convention used.",
   workedExamples:["Temperature relates to the average random kinetic energy of particles, while heat is energy transferred because of a temperature difference."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"Heat is best described as:",options:["Energy transferred due to a temperature difference","The same thing as temperature","The mass of an object","The volume of a gas"],answer:0,why:"Heat describes energy in transfer because of a temperature difference."],
   summary:["Temperature and heat are different concepts; clearly state the sign convention when using thermodynamic equations."]
  },
@@ -164,7 +164,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Interpret a limit as the value a function approaches and connect continuity to limits."],
   explanation:"A limit describes the value approached by f(x) as x approaches a point. The function may or may not be defined at that point. A function is continuous at x=a when f(a) exists, the limit as x approaches a exists, and both values are equal. Graphs help identify holes, jumps and vertical asymptotes.",
   workedExamples:["A limit describes the value approached by f(x) as x approaches a point."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"A function is continuous at x = a when:",options:["Its limit exists and equals f(a)","Its graph must be a straight line","It has no domain","Its value is always zero"],answer:0,why:"Continuity requires the function value and limit to exist and be equal."],
   summary:["A limit concerns nearby behaviour; continuity additionally requires the function value to equal that limit."]
  },
@@ -176,7 +176,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Explain classes, objects, attributes, methods and the basic idea of encapsulation."],
   explanation:"A class describes a kind of object. An object is an instance created from that class. Attributes store an object's data; methods describe actions it can perform. Encapsulation groups data with the methods that operate on it and controls how internal state is accessed. These ideas help organise larger programs.",
   workedExamples:["A class describes a kind of object."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"An object is:",options:["An instance of a class","A type of monitor","A programming error","A database table only"],answer:0,why:"A class defines a type; an object is an instance of that class."],
   summary:["A class is a blueprint; an object is one instance with its own state."]
  },
@@ -188,7 +188,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Define a random variable and interpret a probability distribution."],
   explanation:"A random variable assigns a numerical value to each outcome of a random process. A discrete random variable has countable possible values; a continuous variable can take values across an interval. A probability distribution describes the likelihood of possible values. For a valid discrete distribution, each probability is between zero and one and all probabilities sum to one.",
   workedExamples:["A random variable assigns a numerical value to each outcome of a random process."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"The probabilities of all outcomes in a complete discrete distribution add to:",options:["1","0","10","100"],answer:0,why:"The total probability of all possible outcomes is one."],
   summary:["Check that probabilities are valid and sum to one; identify whether the variable is discrete or continuous."]
  },
@@ -200,7 +200,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Describe GDP as a measure of production and distinguish nominal from real GDP."],
   explanation:"Gross domestic product measures the market value of final goods and services produced within a country during a period. Nominal GDP uses current prices; real GDP adjusts for price changes to make comparisons over time more meaningful. GDP is useful but does not describe every aspect of wellbeing or how income is distributed.",
   workedExamples:["Gross domestic product measures the market value of final goods and services produced within a country during a period."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"Real GDP differs from nominal GDP because real GDP:",options:["Adjusts for price changes","Uses only imported goods","Excludes all services","Measures only tax revenue"],answer:0,why:"Real GDP adjusts for changes in the price level."],
   summary:["GDP measures production, not every dimension of welfare; use real values for growth comparisons."]
  },
@@ -212,7 +212,7 @@ window.MINDORA_SCHOOL_LESSONS_V16 = {
   objectives:["Explain how partners share profit or loss according to an agreed arrangement."],
   explanation:"A partnership is owned by two or more partners. The partnership agreement may specify capital contributions, profit-sharing ratios, salaries or interest on capital. If the agreement is silent on a matter, the applicable legal and accounting rules should be checked rather than assumed. A profit appropriation statement shows how the agreed profit is allocated.",
   workedExamples:["A partnership is owned by two or more partners."],
-  practice:[${1}+" "+${2}],
+  practice:["Explain the main idea in your own words, then answer the MCQ below."] ,
   mcqs:[{question:"Partners share divisible profit according to:",options:["The agreed profit-sharing arrangement","Their ages","The order of their names","The number of customers"],answer:0,why:"The partnership agreement determines the agreed allocation."],
   summary:["Apply the agreement first; show the ratio calculation and distinguish business expenses from profit appropriations."]
  }
