@@ -129,6 +129,19 @@
    }
   }
  }
+ for(const [subject,topics] of Object.entries(C.boardTopicMaps["Federal Board (FBISE)"]?.grades?.[2]||{})){
+  if(subject==="Mathematics") continue;
+  for(const topic of topics){
+   const key="Class 2::"+subject+"::"+topic;
+   if(result[key]||window.MINDORA_SCHOOL_LESSONS?.[key]) continue;
+   const pack=build(subject,topic);
+   pack.level="Class 2 · Federal primary curriculum";
+   pack.board="Federal school curriculum (NCC / MoFEPT)";
+   pack.source="https://ncc.gov.pk/ ; https://www.mofept.gov.pk/";
+   pack.review="Original foundational concept guide. Verify the approved Federal textbook and school scheme; teacher review is pending.";
+   result[key]=pack;
+  }
+ }
  const class2Islamiat=[
   {topic:"سلام، دعا اور اچھے آداب",explanation:"سلام کہنا مسلمانوں کے درمیان محبت اور خیر خواہی کا اظہار ہے۔ اچھی دعا اللہ تعالیٰ سے بھلائی مانگنا ہے۔ روزمرہ آداب میں نرمی سے بات کرنا، اجازت لینا اور دوسروں کا خیال رکھنا شامل ہے۔",example:"گھر یا اسکول میں کسی سے ملیں تو ادب سے سلام کریں اور جواب دیں۔",practice:["سلام کے الفاظ بتائیں۔","کسی سے بات کرنے کے دو اچھے آداب لکھیں۔","ایک موقع بتائیں جہاں دعا کی جا سکتی ہے۔"]},
   {topic:"ضرورت مندوں کی مدد اور نرمی",explanation:"اسلام ہمیں ضرورت مندوں کے ساتھ نرمی اور مدد کا رویہ اپنانے کی تعلیم دیتا ہے۔ مدد اپنی استطاعت کے مطابق، عزت اور اچھے انداز سے کرنی چاہیے۔",example:"کسی ساتھی کو سبق سمجھ نہ آئے تو اسے نرمی سے سمجھانے میں مدد دیں۔",practice:["مدد کرنے کی دو مثالیں دیں۔","کسی کی مدد کرتے وقت عزت کا خیال کیوں رکھنا چاہیے؟","ایک نیکی کا کام بتائیں۔"]},
