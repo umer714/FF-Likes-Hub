@@ -37,6 +37,7 @@ function openPath(name){
  const boardOptions=pathway?["Exam authority / current syllabus"]:[...(MINDORA_CURRICULUM.primarySchoolBoards||["Punjab Boards","Federal Board (FBISE)"]),...Object.keys(MINDORA_CURRICULUM.boardRegistry).filter(b=>!(MINDORA_CURRICULUM.primarySchoolBoards||["Punjab Boards","Federal Board (FBISE)"]).includes(b))];
  openModal(name+" · curriculum selector",'<div class="info-box">Both Punjab Board and Federal Board (FBISE) are supported. Select the board your school follows; Mindora keeps their syllabus maps separate. Chapter lists are labelled official only after the matching current source has been checked.</div>'+
  '<div class="field"><label for="pathBoard">'+(pathway?"EXAM SYLLABUS REFERENCE":"CURRICULUM / BOARD")+'</label><select id="pathBoard">'+(pathway?'<option selected>Exam authority / current syllabus</option>':'<option value="" disabled '+(!saved.board?'selected':'')+'>Choose your board / curriculum</option>'+boardOptions.map(b=>'<option '+(saved.board===b?'selected':'')+'>'+safe(b)+'</option>').join(""))+'</select></div>'+
+  (grade>=11?'<div class="field"><label for="pathStream">ACADEMIC STREAM</label><select id="pathStream"><option value="">Choose your stream</option>'+(MINDORA_CURRICULUM.gradeStreamOptions?.[grade]||[]).map(s=>'<option '+(saved.stream===s?'selected':'')+'>'+safe(s)+'</option>').join("")+'</select></div>':'')+
  '<div class="field"><label for="pathSubject">SUBJECT / PAPER</label><select id="pathSubject">'+subjects.map(s=>'<option '+(saved.subject===s?'selected':'')+'>'+safe(s)+'</option>').join("")+'</select></div>'+
  '<div class="field"><label for="pathTopic">CHAPTER OR TOPIC (OPTIONAL)</label><input id="pathTopic" value="'+safe(saved.topic||"")+'" placeholder="Search or add a topic"></div>'+
  '<div class="module-list">'+(grade?["Chapter library","Concept explanations","Worked examples","MCQs with explanations","Revision notes","Progress tracking"]:["Subject domains","Topic learning maps","Practice and revision","Study progress"]).map(m=>'<span class="module-chip">'+m+'</span>').join("")+'</div>'+
@@ -44,13 +45,15 @@ function openPath(name){
  const boardSelect=$("#pathBoard"),subjectSelect=$("#pathSubject");
  const refreshBoardSubjects=()=>{
   const selectedBoard=boardSelect.value,preferred=subjectSelect.value||saved.subject||"";
-  const choices=grade?(MINDORA_CURRICULUM.boardSubjects?.[selectedBoard]?.[grade]||subjects):subjects;
+  const stream=grade>=11?($("#pathStream")?.value||saved.stream||""):"";
+   const streamMap=grade>=11?MINDORA_CURRICULUM.gradeStreamSubjects?.[grade]:null;
+   const choices=grade>=11&&streamMap?(stream?[...(streamMap.common||[]),...(streamMap[stream]||[])]:[...(streamMap.common||[])]):grade?(MINDORA_CURRICULUM.boardSubjects?.[selectedBoard]?.[grade]||subjects):subjects;
   subjectSelect.innerHTML=choices.map(s=>'<option>'+safe(s)+'</option>').join("");
   if(choices.includes(preferred))subjectSelect.value=preferred;
  };
  boardSelect.addEventListener("change",refreshBoardSubjects);
  if(saved.board)refreshBoardSubjects();
- $("#openSubject").onclick=()=>{const subject=$("#pathSubject").value,topic=$("#pathTopic").value.trim(),board=$("#pathBoard").value;if(!board){notify("Select your board or curriculum first.");return}const selected={path:name,subject,topic,board,grade};store.set("last-path",selected);openSubject(name,subject,topic,board,grade)};
+ $("#openSubject").onclick=()=>{const subject=$("#pathSubject").value,topic=$("#pathTopic").value.trim(),board=$("#pathBoard").value;if(!board){notify("Select your board or curriculum first.");return}const selected={path:name,subject,topic,board,grade,stream:grade>=11?$("#pathStream")?.value||"":undefined};store.set("last-path",selected);openSubject(name,subject,topic,board,grade)};
 }
 function courseSource(path,board,grade=null){
  if(MINDORA_CURRICULUM.examTracks[path])return MINDORA_CURRICULUM.examSources[path]||{code:"exam",authority:"Relevant exam authority",status:"needs-current-notice",urls:[],note:"Use the current official examination notice to confirm the applicable syllabus."};
