@@ -9,8 +9,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"Enzymes are biological catalysts. They speed reactions by providing a pathway with lower activation energy and are not used up in the reaction. The active site binds a suitable substrate. Each enzyme has conditions in which it works best. Very high temperatures can alter the enzyme's shape, while pH changes can affect the active site and reduce activity.",
   workedExamples:["Enzymes are biological catalysts."],
   practice:["Why can very high temperature reduce enzyme activity? It can alter the enzyme's three-dimensional shape and active site."],
-  mcqs:[{question:"E",options:"nzym",answer:e,why:"s"}],
-  summary:[["What is the main role of an enzyme?","Lower activation energy","Increase product mass","Change the reaction's equilibrium permanently","Become the final product",0,"Enzymes provide a lower-activation-energy pathway."]]
+  mcqs:[{question:"What is the main role of an enzyme?",options:["Lower activation energy","Increase product mass","Change the reaction's equilibrium permanently","Become the final product"],answer:0,why:"Enzymes provide a lower-activation-energy pathway."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 11::Chemistry::Chemical bonding": {
   title:"Chemical bonding and molecular structure",
@@ -21,8 +21,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"Atoms form bonds because the resulting arrangement can be more stable. Ionic bonding involves attraction between oppositely charged ions after electron transfer. Covalent bonding involves shared electron pairs. Metallic bonding is explained by positive metal ions attracted to delocalised electrons. Bonding type helps explain properties such as conductivity, melting point and solubility.",
   workedExamples:["Atoms form bonds because the resulting arrangement can be more stable."],
   practice:["Why can solid sodium chloride conduct electricity when molten but not as a solid? In the molten state its ions can move and carry charge; in the solid lattice they are fixed."],
-  mcqs:[{question:"I",options:"onic",answer:,,why:" "}],
-  summary:[["A covalent bond involves:","A shared pair of electrons","Transfer of a proton","A sea of neutrons","Only gravitational attraction",0,"Covalent bonding is based on shared electron pairs."]]
+  mcqs:[{question:"A covalent bond involves:",options:["A shared pair of electrons","Transfer of a proton","A sea of neutrons","Only gravitational attraction"],answer:0,why:"Covalent bonding is based on shared electron pairs."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 11::Physics::Motion in one and two dimensions": {
   title:"Motion in one and two dimensions",
@@ -33,8 +33,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"Displacement is the change in position and includes direction. Average velocity is displacement divided by time. Acceleration is the rate of change of velocity. On a displacement-time graph, gradient represents velocity; on a velocity-time graph, gradient represents acceleration and area represents displacement. In two dimensions, perpendicular components can be analysed separately.",
   workedExamples:["Displacement is the change in position and includes direction."],
   practice:["A velocity changes from 4 m/s to 16 m/s in 3 s. What is the average acceleration? (16−4)/3 = 4 m/s²."],
-  mcqs:[{question:"U",options:"se c",answer:o,why:"n"}],
-  summary:[["The gradient of a velocity-time graph represents:","Acceleration","Displacement","Mass","Force",0,"Acceleration is the rate of change of velocity."]]
+  mcqs:[{question:"The gradient of a velocity-time graph represents:",options:["Acceleration","Displacement","Mass","Force"],answer:0,why:"Acceleration is the rate of change of velocity."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 11::Mathematics::Matrices and determinants": {
   title:"Matrices and determinants",
@@ -45,8 +45,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"A matrix is a rectangular arrangement of numbers. Its order is rows by columns. Matrices can be added when their orders match. If A is an m×n matrix and B is an n×p matrix, AB is defined and has order m×p. Matrix multiplication is generally not commutative, so AB need not equal BA.",
   workedExamples:["A matrix is a rectangular arrangement of numbers."],
   practice:["Can a 2×3 matrix be multiplied by a 3×4 matrix? Yes. The inner dimensions match; the product has order 2×4."],
-  mcqs:[{question:"C",options:"heck",answer: ,why:"d"}],
-  summary:[["The order of a matrix with 3 rows and 2 columns is:","3×2","2×3","3+2","6×6",0,"Matrix order is written as rows by columns."]]
+  mcqs:[{question:"The order of a matrix with 3 rows and 2 columns is:",options:["3×2","2×3","3+2","6×6"],answer:0,why:"Matrix order is written as rows by columns."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 11::Computer Science::Data representation and number systems": {
   title:"Data representation and number systems",
@@ -57,8 +57,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"Digital systems represent data using bits, each with value 0 or 1. Binary place values are powers of two: 1, 2, 4, 8, 16 and so on. For example, decimal 13 is 8 + 4 + 1, so its binary form is 1101. Text, images and sound are also encoded using agreed digital representations.",
   workedExamples:["Digital systems represent data using bits, each with value 0 or 1."],
   practice:["What is the decimal value of binary 1010? 10, because 8 + 2 = 10."],
-  mcqs:[{question:"B",options:"inar",answer:y,why:" "}],
-  summary:[["Which digits are used in the binary number system?","0 and 1","0 to 7","0 to 9","1 and 2 only",0,"Binary is base two and uses only 0 and 1."]]
+  mcqs:[{question:"Which digits are used in the binary number system?",options:["0 and 1","0 to 7","0 to 9","1 and 2 only"],answer:0,why:"Binary is base two and uses only 0 and 1."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 11::Statistics::Data collection and sampling": {
   title:"Data collection and sampling",
@@ -69,8 +69,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"Primary data is collected directly for the current study; secondary data already exists and was collected for another purpose. A sampling frame lists the units that may be selected. Random sampling gives members a known chance of selection, while convenience sampling may over-represent easily reached groups. Bias can make conclusions misleading.",
   workedExamples:["Primary data is collected directly for the current study; secondary data already exists and was collected for another purpose."],
   practice:["Why might a convenience sample be unrepresentative? It may over-represent people who are easiest to reach."],
-  mcqs:[{question:"C",options:"hoos",answer:e,why:" "}],
-  summary:[["Data collected first-hand for a study is called:","Primary data","Secondary data","Archived data only","A census result",0,"Primary data is gathered directly for the investigation."]]
+  mcqs:[{question:"Data collected first-hand for a study is called:",options:["Primary data","Secondary data","Archived data only","A census result"],answer:0,why:"Primary data is gathered directly for the investigation."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 11::Economics::Demand, supply and market equilibrium": {
   title:"Demand, supply and market equilibrium",
@@ -81,8 +81,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"Demand describes quantities consumers are willing and able to buy at different prices, other things equal. Supply describes quantities producers are willing and able to sell. A demand increase tends to raise equilibrium price and quantity, while a supply increase tends to lower price and raise quantity, assuming other factors stay constant.",
   workedExamples:["Demand describes quantities consumers are willing and able to buy at different prices, other things equal."],
   practice:["If supply increases while demand stays the same, what usually happens to equilibrium price? It tends to fall."],
-  mcqs:[{question:"S",options:"epar",answer:a,why:"t"}],
-  summary:[["A rise in supply, with demand unchanged, usually causes equilibrium price to:","Fall","Rise","Remain impossible to predict in every case","Become zero",0,"An outward supply shift tends to lower equilibrium price."]]
+  mcqs:[{question:"A rise in supply, with demand unchanged, usually causes equilibrium price to:",options:["Fall","Rise","Remain impossible to predict in every case","Become zero"],answer:0,why:"An outward supply shift tends to lower equilibrium price."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 11::Accounting::Accounting principles and equation": {
   title:"Accounting principles and the accounting equation",
@@ -93,8 +93,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"The accounting equation expresses the relationship between resources and claims on those resources. Assets are resources controlled by a business. Liabilities are obligations to outsiders. Owner's equity is the residual interest. Each transaction affects at least two elements while preserving the equation. For example, an owner investing cash increases both cash and owner's equity.",
   workedExamples:["The accounting equation expresses the relationship between resources and claims on those resources."],
   practice:["A business receives a cash loan from a bank. Which two elements increase? Cash (asset) and loan payable (liability)."],
-  mcqs:[{question:"E",options:"very",answer: ,why:"t"}],
-  summary:[["The accounting equation is:","Assets = Liabilities + Owner's Equity","Assets = Income − Expenses","Liabilities = Assets + Equity","Capital = Sales + Purchases",0,"The equation balances assets against liabilities and owner's equity."]]
+  mcqs:[{question:"The accounting equation is:",options:["Assets = Liabilities + Owner's Equity","Assets = Income − Expenses","Liabilities = Assets + Equity","Capital = Sales + Purchases"],answer:0,why:"The equation balances assets against liabilities and owner's equity."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 12::Biology::Support and movement": {
   title:"Support and movement",
@@ -105,8 +105,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"The skeleton supports the body, protects organs and provides attachment points for muscles. At a movable joint, bones are connected by ligaments. Tendons connect muscles to bones. Skeletal muscles usually work in antagonistic pairs: when one contracts, the opposing muscle relaxes to produce controlled movement. Joint structure influences the range of movement.",
   workedExamples:["The skeleton supports the body, protects organs and provides attachment points for muscles."],
   practice:["What connects a skeletal muscle to a bone? A tendon."],
-  mcqs:[{question:"B",options:"ones",answer:,,why:" "}],
-  summary:[["A tendon connects:","Muscle to bone","Bone to bone","Nerve to gland","Skin to hair",0,"Tendons attach muscles to bones."]]
+  mcqs:[{question:"A tendon connects:",options:["Muscle to bone","Bone to bone","Nerve to gland","Skin to hair"],answer:0,why:"Tendons attach muscles to bones."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 12::Chemistry::s- and p-block elements": {
   title:"s-block and p-block elements",
@@ -117,8 +117,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"The s-block contains elements whose differentiating electrons enter an s subshell. Many Group 1 metals form +1 ions and many Group 2 metals form +2 ions. The p-block contains a wider range of metals, metalloids and non-metals. Their chemistry varies with group position and valence-electron arrangement. Trends should be considered with exceptions and the element's period.",
   workedExamples:["The s-block contains elements whose differentiating electrons enter an s subshell."],
   practice:["Why do Group 1 elements commonly form +1 ions? They have one outer s electron that can be lost to form a stable ion."],
-  mcqs:[{question:"G",options:"roup",answer: ,why:"p"}],
-  summary:[["Group 2 elements commonly form ions with charge:","+2","+1","−1","−2",0,"Group 2 atoms commonly lose two outer electrons."]]
+  mcqs:[{question:"Group 2 elements commonly form ions with charge:",options:["+2","+1","−1","−2"],answer:0,why:"Group 2 atoms commonly lose two outer electrons."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 12::Physics::Electrostatics": {
   title:"Electrostatic charge and electric fields",
@@ -129,8 +129,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"Electric charge can be positive or negative. Like charges repel and unlike charges attract. Coulomb's law describes the force between point charges: its magnitude is proportional to the product of the charges and inversely proportional to the square of their separation. An electric field describes the force per unit positive test charge at a point.",
   workedExamples:["Electric charge can be positive or negative."],
   practice:["If the separation between two point charges doubles, how does the force magnitude change, with charges unchanged? It becomes one quarter, because force varies as 1/r²."],
-  mcqs:[{question:"U",options:"se t",answer:h,why:"e"}],
-  summary:[["Coulomb force magnitude varies with separation r as:","1/r²","r²","1/r","r",0,"Coulomb's law has an inverse-square dependence on separation."]]
+  mcqs:[{question:"Coulomb force magnitude varies with separation r as:",options:["1/r²","r²","1/r","r"],answer:0,why:"Coulomb's law has an inverse-square dependence on separation."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 12::Mathematics::Differentiation and its applications": {
   title:"Differentiation and rates of change",
@@ -141,8 +141,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"The derivative measures the instantaneous rate at which a function changes with its input. Geometrically, it is the gradient of the tangent to a curve. For a power function, d(xⁿ)/dx = n xⁿ⁻¹. If s(t) describes position, its derivative gives velocity; differentiating velocity gives acceleration.",
   workedExamples:["The derivative measures the instantaneous rate at which a function changes with its input."],
   practice:["Differentiate f(x)=x³. f′(x)=3x²."],
-  mcqs:[{question:"D",options:"iffe",answer:r,why:"e"}],
-  summary:[["The derivative of x⁴ is:","4x³","x³","4x⁴","x⁵",0,"Apply the power rule: bring the exponent down and reduce it by one."]]
+  mcqs:[{question:"The derivative of x⁴ is:",options:["4x³","x³","4x⁴","x⁵"],answer:0,why:"Apply the power rule: bring the exponent down and reduce it by one."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 12::Computer Science::Functions, modules and file handling": {
   title:"Functions, modules and file handling",
@@ -153,8 +153,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"A function packages a task behind a named interface. Parameters provide inputs and a return value can provide a result. A module groups related definitions for reuse. File handling allows a program to read persistent information or write results. Programs should handle missing files, permissions and invalid data rather than assuming every operation succeeds.",
   workedExamples:["A function packages a task behind a named interface."],
   practice:["Why is a function useful when the same calculation is needed in several places? It avoids repeating the implementation and makes the program easier to maintain."],
-  mcqs:[{question:"U",options:"se c",answer:l,why:"e"}],
-  summary:[["A function's return value is:","The result sent back to the caller","The program's screen colour","A file's extension","The computer's IP address",0,"A return value is the result a function sends to its caller."]]
+  mcqs:[{question:"A function's return value is:",options:["The result sent back to the caller","The program's screen colour","A file's extension","The computer's IP address"],answer:0,why:"A return value is the result a function sends to its caller."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 12::Statistics::Binomial and normal distributions": {
   title:"Binomial and normal distributions",
@@ -165,8 +165,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"A binomial model applies to a fixed number of independent trials, each with two outcomes and the same probability of success. The normal distribution is continuous, symmetric and bell-shaped, described by its mean and standard deviation. Model choice depends on the data-generating process; a distribution should not be selected only because calculations are convenient.",
   workedExamples:["A binomial model applies to a fixed number of independent trials, each with two outcomes and the same probability of success."],
   practice:["Name one condition required for a binomial model. A fixed number of independent trials with the same probability of success and two outcomes per trial."],
-  mcqs:[{question:"C",options:"heck",answer: ,why:"t"}],
-  summary:[["A binomial experiment requires each trial to have:","Two possible outcomes","Any number of changing outcomes","No defined probability","A continuously changing result",0,"A binomial trial has two outcomes, often called success and failure."]]
+  mcqs:[{question:"A binomial experiment requires each trial to have:",options:["Two possible outcomes","Any number of changing outcomes","No defined probability","A continuously changing result"],answer:0,why:"A binomial trial has two outcomes, often called success and failure."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 12::Economics::Money, banking and monetary policy": {
   title:"Money, banking and monetary policy",
@@ -177,8 +177,8 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"Money commonly serves as a medium of exchange, unit of account and store of value. Commercial banks provide payment services and may create deposit money through lending under regulation. A central bank influences monetary conditions through policy tools such as its policy rate and liquidity operations. Effects on borrowing, spending and inflation occur with time lags.",
   workedExamples:["Money commonly serves as a medium of exchange, unit of account and store of value."],
   practice:["How can an increase in the policy interest rate affect borrowing? It generally makes borrowing more expensive and may reduce credit demand."],
-  mcqs:[{question:"M",options:"onet",answer:a,why:"r"}],
-  summary:[["Which is a core function of money?","Medium of exchange","Weather forecasting","Measuring temperature","Producing electricity",0,"Money is commonly used to exchange goods and services."]]
+  mcqs:[{question:"Which is a core function of money?",options:["Medium of exchange","Weather forecasting","Measuring temperature","Producing electricity"],answer:0,why:"Money is commonly used to exchange goods and services."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  },
  "Class 12::Accounting::Company accounts and share capital": {
   title:"Company accounts and share capital",
@@ -189,7 +189,7 @@ window.MINDORA_SCHOOL_LESSONS_V17 = {
   explanation:"A company is a separate legal entity. Share capital represents amounts contributed by shareholders in exchange for ownership interests. Borrowings create liabilities that generally require repayment under agreed terms. Company financial statements classify and present these sources of finance according to applicable reporting rules and the company's legal framework.",
   workedExamples:["A company is a separate legal entity."],
   practice:["Is a bank loan normally share capital? No. It is a liability because the company has an obligation to repay it."],
-  mcqs:[{question:"D",options:"isti",answer:n,why:"g"}],
-  summary:[["Share capital is generally provided by:","Shareholders","Trade debtors","Employees' unpaid wages","Utility suppliers",0,"Shareholders contribute capital in return for ownership interests."]]
+  mcqs:[{question:"Share capital is generally provided by:",options:["Shareholders","Trade debtors","Employees' unpaid wages","Utility suppliers"],answer:0,why:"Shareholders contribute capital in return for ownership interests."],
+  summary:["Review the key terms, explanation and worked example for this topic."]
  }
 };
