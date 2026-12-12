@@ -781,7 +781,54 @@
     ]
   }
 };
+ const answerGuide={
+ "Numbers 0 to 9":["four","7 dots","0"],
+ "Numbers up to 100":["40","15, 14, 13, 12, 11, 10","6 tens"],
+ "Place value: tens and ones":["5 tens and 3 ones; 50 + 3","62","40"],
+ "Comparing and ordering numbers":["28 < 32","4, 7, 9","51, 25, 15"],
+ "Addition within 20":["9","15","13 birds"],
+ "Subtraction within 20":["8","9 counters remain","12 mangoes"],
+ "Addition and subtraction stories":["8 + 4 = 12 marbles","13 − 5 = 8 cups","Answers vary; e.g. 7 + 2 = 9"],
+ "Comparing length and mass":["Answers vary; choose an object shorter than a pencil.","Answers vary; the heavier object tips the balance down.","Answers vary; draw one tall and one short object."],
+ "Pakistani coins and notes":["Rs.5","Rs.20","Answers vary; show a coin and a banknote."],
+ "Changing money and equivalent amounts":["Rs.10 + Rs.10 or four Rs.5 coins","Yes; Rs.5 + Rs.5 = Rs.10","Rs.15"],
+ "Adding and subtracting money":["Rs.13","Rs.12","Rs.17"],
+ "Telling time to the hour":["Minute hand at 12 and hour hand at 7.","2:00","Answers vary; e.g. school begins at 8 o'clock."],
+ "Days of the week and daily routines":["Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday","Saturday","Waking up, lunch, bedtime"],
+ "Basic 2-D shapes and patterns":["Answers vary; draw a triangle and square.","4 corners","Circle"],
+ "Position and directions":["Answers vary; draw a ball below the chair.","Answers vary; describe the book beside the bag.","One step forward, then one step left."]
+ };
+ const moreMcqs={
+ "Numbers 0 to 9":[["Which number comes before 8?","6","7","9",1,"Seven comes immediately before eight."],["How many objects are in a group of three dots?","2","3","4",1,"Count each dot once."]],
+ "Numbers up to 100":[["Which number has 5 tens and 2 ones?","25","52","502",1,"Five tens are 50; add 2 ones to make 52."],["What comes before 30?","29","31","20",0,"Twenty-nine comes before thirty."]],
+ "Place value: tens and ones":[["What is the value of 6 in 64?","6","60","4",1,"The 6 is in the tens place."],["Which number has 8 tens and 1 one?","18","81","801",1,"Eight tens and one one make 81."]],
+ "Comparing and ordering numbers":[["Which symbol makes 45 __ 54 correct?","<",">","=",0,"45 is less than 54."],["Smallest to largest is called:","Descending","Ascending","Equal",1,"Ascending order goes from small to large."]],
+ "Addition within 20":[["What is 9 + 4?","12","13","14",1,"Nine plus four equals thirteen."],["Which sign joins amounts?","−","+","=",1,"The plus sign joins amounts."]],
+ "Subtraction within 20":[["What is 13 − 5?","7","8","9",1,"Thirteen take away five leaves eight."],["Subtraction means:","Joining groups","Taking away","Counting only",1,"Subtraction takes away or finds a difference."]],
+ "Addition and subtraction stories":[["Four cats are joined by three more. Which operation?","Addition","Subtraction","Division",0,"More cats join the group, so add."],["Nine toys; two are put away. Which operation?","Addition","Subtraction","Multiplication",1,"Some toys are taken away, so subtract."]],
+ "Comparing length and mass":[["Which tool can compare mass?","Balance","Clock","Ruler",0,"A balance compares mass."],["Which word describes length?","Heavier","Shorter","Lighter",1,"Shorter compares length."]],
+ "Pakistani coins and notes":[["Which is a rupee amount?","Rs.10","10 cm","10 kg",0,"Rs.10 is an amount of money."],["What should you read to know a coin's value?","Printed number","Colour only","Size only",0,"The printed value identifies the amount."]],
+ "Changing money and equivalent amounts":[["Two Rs.5 coins make:","Rs.5","Rs.10","Rs.15",1,"5 + 5 = 10."],["Equivalent amounts have:","Different totals","Equal totals","No value",1,"Equivalent means the same total value."]],
+ "Adding and subtracting money":[["Rs.10 + Rs.6 equals:","Rs.15","Rs.16","Rs.17",1,"Ten plus six equals sixteen."],["Rs.18 − Rs.5 equals:","Rs.12","Rs.13","Rs.14",1,"Eighteen take away five is thirteen."]],
+ "Telling time to the hour":[["At 9 o'clock, the minute hand points to:","3","6","12",2,"The minute hand points to 12 for o'clock."],["Which hand shows the hour?","Short hand","Long hand","Second hand",0,"The short hand shows the hour."]],
+ "Days of the week and daily routines":[["Which day comes before Friday?","Thursday","Saturday","Monday",0,"Thursday comes before Friday."],["Which comes after today?","Yesterday","Tomorrow","Last week",1,"Tomorrow is the day after today."]],
+ "Basic 2-D shapes and patterns":[["Which shape has no corners?","Triangle","Circle","Square",1,"A circle has no corners."],["How many equal sides does a square have?","2","3","4",2,"A square has four equal sides."]],
+ "Position and directions":[["Which word means higher than something?","Below","Above","Inside",1,"Above means at a higher place."],["Which word means at the back?","Behind","Inside","Over",0,"Behind means at the back of something."]]
+ };
  const result={};
- Object.entries(lessons).forEach(([topic,lesson])=>result["Class 1::Mathematics::"+topic]={...base,...lesson});
+ Object.entries(lessons).forEach(([topic,lesson])=>{
+  lesson.mcqs=[...(lesson.mcqs||[]),...(moreMcqs[topic]||[]).map(([q,a,b,c,answer,why])=>({q,options:[a,b,c],answer,why}))];
+  lesson.prerequisiteKnowledge=["Recognise the numbers, objects or words used in the question.","Be able to count carefully and explain an answer in simple words."];
+  lesson.workedExamples=[{question:lesson.example,solution:"Identify the important numbers or features, follow the rule shown in the example, then check that the result answers the question."}];
+  lesson.shortAnswerPractice=lesson.practice;
+  lesson.longAnswerPractice=["Explain the main idea in your own words and show one example.","Create a simple real-life question about this topic and solve it."];
+  lesson.exerciseGuidance="Try each question independently first. Draw objects, use counters or a number line when helpful. Show your steps and check the answer.";
+  lesson.practicalActivity="Use safe classroom objects, drawings or paper counters to demonstrate the concept. Explain what you did and what you noticed.";
+  lesson.quickRevision=lesson.summary;
+  lesson.chapterTest=[...lesson.practice,lesson.mcqs[0].q,lesson.mcqs[1].q];
+  lesson.answerKey=answerGuide[topic]||[];
+  lesson.assessmentStatus="Original practice and answer guidance added; independent teacher review pending.";
+  result["Class 1::Mathematics::"+topic]={...base,...lesson};
+ });
  window.MINDORA_SCHOOL_LESSONS=Object.assign(window.MINDORA_SCHOOL_LESSONS||{},result);
 })();
