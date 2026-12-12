@@ -80,7 +80,9 @@ const examFocusText={
 function openSubject(path,subject,topic="",board="Punjab Boards",grade=null){
  closeModal();$(".content-wrap").hidden=true;workspaceRoot.hidden=false;
  const isExam=!!MINDORA_CURRICULUM.examTracks[path], track=isExam?MINDORA_CURRICULUM.examTracks[path]:null;
- const source=courseSource(path,board,grade);
+ const baseSource=courseSource(path,board,grade);
+  const gradeSource=MINDORA_CURRICULUM.boardTopicMaps?.[board]?.sourceByGrade?.[grade];
+  const source=gradeSource?{...baseSource,...gradeSource,urls:gradeSource.url?[gradeSource.url]:baseSource.urls,note:gradeSource.note||baseSource.note}:baseSource;
  const boardTopics=MINDORA_CURRICULUM.boardTopicMaps?.[board]?.grades?.[grade]?.[subject];
   const domainTopics=track?.domains?.[subject]||(grade?(boardTopics||MINDORA_CURRICULUM.schoolTopicMaps[subject]?.[grade]||[]):[]);
  const customKey="curriculum-topics-"+[board,path,subject].join("-");
