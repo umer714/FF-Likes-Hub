@@ -11,6 +11,7 @@
   coverage[board]={};supplemental[board]={};
   for(let grade=1;grade<=12;grade++){
    const subjects=C.boardTopicMaps[board]?.grades?.[grade]||{};
+   supplemental[board][grade]={};
    const bySubject={};let mapped=0,boardSpecific=0,shared=0,missing=0;
    for(const [subject,topics] of Object.entries(subjects)){
     const genericPrefix="Class "+grade+"::"+subject+"::";
