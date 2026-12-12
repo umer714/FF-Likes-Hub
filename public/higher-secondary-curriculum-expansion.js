@@ -15,6 +15,19 @@
   for (const grade of [11,12]) C.grades[grade]={grade,band:"Higher Secondary",streams:Object.keys(streams),subjects:[...new Set(Object.values(streams).flat())],note:"Choose the applicable stream and board. Original topic framework; verify current official syllabus and chapter order."};
   for (const [subject, gradeTopics] of Object.entries(topics)) { C.schoolTopicMaps[subject]=C.schoolTopicMaps[subject]||{}; Object.assign(C.schoolTopicMaps[subject],gradeTopics); }
   C.higherSecondary={status:"original-topic-framework; board-session-verification-required",streams,topicMapSubjects:Object.keys(topics),grades:[11,12],note:"Subject combinations and chapter order vary by board, group and academic session."};
+  if (C.schoolContentSystem && C.schoolContentSystem.boardCoverageMatrix) {
+    for (const board of Object.keys(C.schoolContentSystem.boardCoverageMatrix)) {
+      for (const grade of [11, 12]) {
+        const row = C.schoolContentSystem.boardCoverageMatrix[board].find(item => item.grade === grade);
+        if (row) {
+          row.status = "original-topic-framework;official-board-verification-pending";
+          row.mappedSubjects = [...new Set(Object.values(streams).flat())];
+          row.lessonStatus = "topic-map-only;full-lessons-and-board-alignment-pending";
+          row.note = "Stream-based subject/topic framework is available; confirm the relevant higher-secondary board, group, textbook and academic session before treating it as official.";
+        }
+      }
+    }
+  }
   if(C.schoolContentSystem){C.schoolContentSystem.coverageGrades=Array.from({length:12},(_,i)=>i+1);C.schoolContentSystem.gradeBands.higherSecondary=[11,12];C.schoolContentSystem.higherSecondaryNote="Grades XI-XII expose stream-based subject choices and original topic maps; official board verification remains pending.";C.schoolContentSystem.higherSecondaryTopicMapStatus=C.higherSecondary.status;}
   window.MINDORA_HIGHER_SECONDARY={streams,topics,status:C.higherSecondary.status};
 })();
