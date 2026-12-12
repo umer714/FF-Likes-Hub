@@ -113,6 +113,35 @@
     C.schoolTopicMaps[subject] = C.schoolTopicMaps[subject] || {};
     Object.assign(C.schoolTopicMaps[subject], gradeTopics);
   }
+  C.gradeStreamOptions = C.gradeStreamOptions || {};
+  C.gradeStreamSubjects = C.gradeStreamSubjects || {};
+  const commonSubjects = ["English", "Urdu", "Islamiat / Ethics", "Pakistan Studies"];
+  for (const grade of [11, 12]) {
+    C.gradeStreamOptions[grade] = Object.keys(streams);
+    C.gradeStreamSubjects[grade] = { common: commonSubjects };
+    for (const [stream, subjects] of Object.entries(streams)) {
+      C.gradeStreamSubjects[grade][stream] = subjects.filter(subject => !commonSubjects.includes(subject));
+    }
+  }
+  for (const board of ["Punjab Boards", "Federal Board (FBISE)"]) {
+    const profile = C.boardTopicMaps?.[board];
+    if (!profile) continue;
+    profile.grades = profile.grades || {};
+    profile.sourceByGrade = profile.sourceByGrade || {};
+    for (const grade of [11, 12]) {
+      const mapped = {};
+      for (const [subject, byGrade] of Object.entries(topics)) {
+        if (byGrade[grade]) mapped[subject] = byGrade[grade];
+      }
+      profile.grades[grade] = mapped;
+      profile.sourceByGrade[grade] = {
+        title: "Higher-secondary provisional topic framework",
+        status: "provisional-topic-map",
+        note: "Original topic framework only. Confirm the selected board's current HSSC group, syllabus, textbook edition and academic session before treating this as official.",
+        url: board === "Punjab Boards" ? "https://pectaa.edu.pk/books-and-publications/" : "https://www.fbise.edu.pk/syllabus.php"
+      };
+    }
+  }
   C.higherSecondary = {
     status: "original-topic-framework; board-session-verification-required",
     streams,
