@@ -120,6 +120,19 @@
     grades: [11, 12],
     note: "Streams and topics are broad learning maps, not a claim of complete official syllabus coverage. Subject combinations, paper structures and chapter order vary by board, group and academic session."
   };
+  if (C.schoolContentSystem && C.schoolContentSystem.boardCoverageMatrix) {
+    for (const board of Object.keys(C.schoolContentSystem.boardCoverageMatrix)) {
+      for (const grade of [11, 12]) {
+        const row = C.schoolContentSystem.boardCoverageMatrix[board].find(item => item.grade === grade);
+        if (row) {
+          row.status = "original-topic-framework;official-board-verification-pending";
+          row.mappedSubjects = [...new Set(Object.values(streams).flat())];
+          row.lessonStatus = "topic-map-only;full-lessons-and-board-alignment-pending";
+          row.note = "Stream-based subject/topic framework is available; confirm the relevant higher-secondary board, group, textbook and academic session before treating it as official.";
+        }
+      }
+    }
+  }
   if (C.schoolContentSystem) {
     C.schoolContentSystem.coverageGrades = Array.from({ length: 12 }, (_, i) => i + 1);
     C.schoolContentSystem.gradeBands.higherSecondary = [11, 12];
