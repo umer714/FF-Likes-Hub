@@ -58,7 +58,14 @@
   C.boardTopicMaps={
     "Punjab Boards":{
       source:{title:"Mathematics Grade 1 — PECTAA 2026-27 textbook structure",authority:"Punjab Education, Curriculum, Training and Assessment Authority (PECTAA)",url:"https://pectaa.edu.pk/books-and-publications/",session:"2026-27",status:"official-textbook-structure;subtopic-verification-pending",coverage:"partial",note:"Six-unit structure is listed by PECTAA. Detailed subtopic order and exercise references require direct edition review."},
-      grades:{1:{Mathematics:["Numbers 0 to 9","Numbers up to 100","Place value: tens and ones","Comparing and ordering numbers","Addition within 20","Subtraction within 20","Addition and subtraction stories","Comparing length and mass","Pakistani coins and notes","Changing money and equivalent amounts","Adding and subtracting money","Telling time to the hour","Days of the week and daily routines","Basic 2-D shapes and patterns","Position and directions"]}}
+      sourceByGrade:{
+        1:{title:"Mathematics Grade 1 — PECTAA 2026-27 textbook structure",authority:"PECTAA",url:"https://pectaa.edu.pk/books-and-publications/",status:"official-textbook-structure;subtopic-verification-pending"},
+        2:{title:"Punjab Grade 2 Mathematics — PECTAA 2026-27 book plus PEF AY 2026-27 SLO support map",authority:"PECTAA textbook listing; Punjab Education Foundation partner-school Content Book",url:"https://pectaa.edu.pk/books-and-publications/",supportUrl:"https://www.pef.edu.pk/pdf/downloads/Content-List/Content%20Book%20Primary%2020-4-2026.pdf",status:"textbook-units-listed;detailed-slo-reference-map",note:"PEF weekly SLO sequence is for PEF partner schools. Use as supplementary Punjab learning-outcome guidance, not as a claim that every Punjab school follows the same weekly scheme."}
+      },
+      grades:{
+        1:{Mathematics:["Numbers 0 to 9","Numbers up to 100","Place value: tens and ones","Comparing and ordering numbers","Addition within 20","Subtraction within 20","Addition and subtraction stories","Comparing length and mass","Pakistani coins and notes","Changing money and equivalent amounts","Adding and subtracting money","Telling time to the hour","Days of the week and daily routines","Basic 2-D shapes and patterns","Position and directions"]},
+        2:{Mathematics:["Ordinal numbers from 1st to 20th","Reading and writing numbers to 999","Place value: hundreds, tens and ones","Comparing two-digit and three-digit numbers","Comparing three-digit numbers","Counting backwards by ten","Ascending and descending order to 999","Skip counting in tens and hundreds","Numbers to 1,000","Two-digit addition with carrying","Three-digit addition without carrying","Three-digit addition with carrying","Addition word problems and mental strategies","Two-digit subtraction with borrowing","Three-digit subtraction without borrowing","Three-digit subtraction with borrowing","Mixed addition and subtraction problems","Multiplication as repeated addition","Skip-counting and multiplication tables 2, 3, 4, 5 and 10","Multiplication word problems","Division as equal sharing and successive subtraction","Division within multiplication tables","Mixed operations in real-life situations","Fractions: equal parts, halves, thirds and quarters","Unit fractions and fractions up to tenths","Measuring length in centimetres and metres","Measuring mass in grams and kilograms","Measuring capacity in litres and millilitres","Adding and subtracting measurements in the same unit","Reading time to five-minute intervals","Hours in a day and minutes in an hour","a.m. and p.m.; solar and Islamic calendars","2-D figures: square, rectangle, triangle, circle and parts of circles","Vertices and sides of 2-D shapes","Straight lines and curves","Drawing straight lines with a ruler","Geometrical patterns by shape, size and orientation","3-D objects: cube, cuboid, cylinder, cone and sphere"]}
+      }
     },
     "Federal Board (FBISE)":{
       source:{title:"New National Curriculum of Pakistan 2026 — Mathematics Grades I-V",authority:"National Curriculum Council Wing, Ministry of Federal Education & Professional Training",url:"https://ncc.gov.pk/SiteImage/Misc/files/Maths%20Grade%20%28I-V%29.pdf",session:"NNCP 2026",status:"partial-official-slo-map",coverage:"partial"},
@@ -73,7 +80,7 @@
   };
 
   C.schoolContentSystem={
-    version:"1.3.4",
+    version:"1.3.5",
     coverageGrades:Array.from({length:10},(_,i)=>i+1),
     primaryBoards:primarySchoolBoards,
     contentStatus:{
@@ -111,7 +118,7 @@
     },
     boardCoverageMatrix:Object.fromEntries(primarySchoolBoards.map(board=>[board,Array.from({length:10},(_,i)=>{
       const grade=i+1;
-      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade===1)?"partial-subject-maps":"chapter-map-pending",mappedSubjects:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade===1)?["Mathematics"]:[],lessonStatus:board==="Punjab Boards"&&grade===1?"original-lessons-authored-review-pending":"audit-required"};
+      return {grade,authority:board==="Punjab Boards"?"PECTAA / Punjab textbook authorities":grade<=8?"NCC / Ministry of Federal Education / Federal school authorities":"FBISE",status:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?"partial-subject-maps":"chapter-map-pending",mappedSubjects:(board==="Federal Board (FBISE)"&&grade<=5)||(board==="Punjab Boards"&&grade<=2)?["Mathematics"]:[],lessonStatus:board==="Punjab Boards"&&grade===1?"original-lessons-authored-review-pending":"audit-required"};
     })])),
     verificationPolicy:{
       sourceIndex:"Official authority source located; chapter-by-chapter review is still required.",
