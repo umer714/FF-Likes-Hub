@@ -84,7 +84,8 @@ function openSubject(path,subject,topic="",board="Punjab Boards",grade=null){
   const gradeSource=MINDORA_CURRICULUM.boardTopicMaps?.[board]?.sourceByGrade?.[grade];
   const source=gradeSource?{...baseSource,...gradeSource,title:grade<=2&&subject!=="Mathematics"?"Grade "+grade+" "+subject+" — provisional topic map":gradeSource.title,status:grade<=2&&subject!=="Mathematics"?"provisional-topic-map":gradeSource.status,urls:grade<=2&&subject!=="Mathematics"?(board==="Punjab Boards"?["https://pectaa.edu.pk/books-and-publications/"]:["https://ncc.gov.pk/"]):gradeSource.url?[gradeSource.url]:baseSource.urls,note:grade<=2&&subject!=="Mathematics"?"Original foundational topic map. Verify the current official subject textbook, school scheme and prescribed content; teacher review is pending.":gradeSource.note||baseSource.note}:baseSource;
  const boardTopics=MINDORA_CURRICULUM.boardTopicMaps?.[board]?.grades?.[grade]?.[subject];
-  const domainTopics=track?.domains?.[subject]||(grade?(boardTopics||MINDORA_CURRICULUM.schoolTopicMaps[subject]?.[grade]||[]):[]);
+  const supplementalTopics=MINDORA_CURRICULUM.supplementalLessonTopics?.[board]?.[grade]?.[subject]||[];
+  const domainTopics=track?.domains?.[subject]||(grade?[...new Set([...(boardTopics||MINDORA_CURRICULUM.schoolTopicMaps[subject]?.[grade]||[]),...supplementalTopics])]:[]);
  const customKey="curriculum-topics-"+[board,path,subject].join("-");
  const customTopics=store.get(customKey,[]);
  const topicCards=[...domainTopics.map(t=>({title:t,origin:isExam?"outline":boardTopics?"board-map":"school-map",hasLesson:!!getLessonPack(path,subject,t)})),...customTopics.map(t=>({title:t.title,origin:"personal",hasLesson:!!getLessonPack(path,subject,t.title)}))];
