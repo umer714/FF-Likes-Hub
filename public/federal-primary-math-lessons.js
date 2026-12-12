@@ -182,6 +182,6 @@
  }
  };
  const pack={};
- Object.entries(lessons).forEach(([topic,lesson])=>pack["Class 1::Mathematics::"+topic]={...base,...lesson});
+ Object.entries(lessons).forEach(([topic,lesson])=>pack["Class 1::Federal Board (FBISE)::Mathematics::"+topic]={...base,...lesson});
  window.MINDORA_SCHOOL_LESSONS=Object.assign(window.MINDORA_SCHOOL_LESSONS||{},pack);
 })();
