@@ -62,9 +62,19 @@ function courseSource(path,board,grade=null){
  if(path.startsWith("Class ")&&board==="KPK Boards")return MINDORA_CURRICULUM.boardRegistry[board];
  return MINDORA_CURRICULUM.boardRegistry[board]||{authority:"Selected curriculum",status:"needs-source-mapping",urls:[],note:"Confirm the latest official syllabus before treating any topic list as complete."};
 }
-function getLessonPack(path,subject,topic){
+function getLessonPack(path,subject,topic,board="Punjab Boards"){
+ const boardKey=path+"::"+board+"::"+subject+"::"+topic;
  const key=path+"::"+subject+"::"+topic;
- return window.MINDORA_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V3?.[key]||window.MINDORA_EXAM_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V4?.[key]||window.MINDORA_EXAM_LESSONS_V3?.[key]||window.MINDORA_SCHOOL_LESSONS_V5?.[key]||window.MINDORA_EXAM_LESSONS_V4?.[key]||window.MINDORA_SCHOOL_LESSONS_V6?.[key]||window.MINDORA_EXAM_LESSONS_V5?.[key]||window.MINDORA_SCHOOL_LESSONS_V7?.[key]||window.MINDORA_EXAM_LESSONS_V6?.[key]||window.MINDORA_SCHOOL_LESSONS_V8?.[key]||window.MINDORA_SCHOOL_LESSONS_V9?.[key]||window.MINDORA_EXAM_LESSONS_V7?.[key]||window.MINDORA_SCHOOL_LESSONS_V10?.[key]||window.MINDORA_EXAM_LESSONS_V8?.[key]||null;
+ const boardPack=window.MINDORA_SCHOOL_LESSONS?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V2?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V3?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V4?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V5?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V6?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V7?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V8?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V9?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V10?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V11?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V12?.[boardKey];
+ if(boardPack)return boardPack;
+ const pack=window.MINDORA_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V3?.[key]||window.MINDORA_EXAM_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V4?.[key]||window.MINDORA_EXAM_LESSONS_V3?.[key]||window.MINDORA_SCHOOL_LESSONS_V5?.[key]||window.MINDORA_EXAM_LESSONS_V4?.[key]||window.MINDORA_SCHOOL_LESSONS_V6?.[key]||window.MINDORA_EXAM_LESSONS_V5?.[key]||window.MINDORA_SCHOOL_LESSONS_V7?.[key]||window.MINDORA_EXAM_LESSONS_V6?.[key]||window.MINDORA_SCHOOL_LESSONS_V8?.[key]||window.MINDORA_SCHOOL_LESSONS_V9?.[key]||window.MINDORA_EXAM_LESSONS_V7?.[key]||window.MINDORA_SCHOOL_LESSONS_V10?.[key]||window.MINDORA_EXAM_LESSONS_V8?.[key]||window.MINDORA_SCHOOL_LESSONS_V11?.[key]||window.MINDORA_SCHOOL_LESSONS_V12?.[key]||null;
+ if(!pack)return null;
+ const tag=String(pack.board||"").toLowerCase();
+ const isShared=!tag||tag.includes("punjab and federal")||tag.includes("shared concept");
+ if(isShared)return pack;
+ if(board==="Punjab Boards"&&tag.includes("punjab"))return pack;
+ if(board==="Federal Board (FBISE)"&&(tag.includes("federal")||tag.includes("ncc")||tag.includes("fbise")))return pack;
+ return null;
 }
 const examQuickModules={
  MDCAT:[["mcq","MCQ practice"],["flashcards","Recall cards"],["planner","Study schedule"],["mistakes","Mistake review"],["formula","Formula desk"],["readiness","Readiness review"]],
@@ -91,7 +101,7 @@ function openSubject(path,subject,topic="",board="Punjab Boards",grade=null){
   const domainTopics=track?.domains?.[subject]||(grade?[...new Set([...(boardTopics||MINDORA_CURRICULUM.schoolTopicMaps[subject]?.[grade]||[]),...supplementalTopics])]:[]);
  const customKey="curriculum-topics-"+[board,path,subject].join("-");
  const customTopics=store.get(customKey,[]);
- const topicCards=[...domainTopics.map(t=>({title:t,origin:isExam?"outline":boardTopics?"board-map":"school-map",hasLesson:!!getLessonPack(path,subject,t)})),...customTopics.map(t=>({title:t.title,origin:"personal",hasLesson:!!getLessonPack(path,subject,t.title)}))];
+ const topicCards=[...domainTopics.map(t=>({title:t,origin:isExam?"outline":boardTopics?"board-map":"school-map",hasLesson:!!getLessonPack(path,subject,t,board)})),...customTopics.map(t=>({title:t.title,origin:"personal",hasLesson:!!getLessonPack(path,subject,t.title,board)}))];
  const completed=store.get("completed-lessons",[]);
  const completionId=t=>[board,path,subject,t].join("::");
  const doneCount=topicCards.filter(t=>completed.includes(completionId(t.title))).length;
@@ -123,7 +133,7 @@ function openTopic(path,subject,topic,board,grade){
  const completedLessons=store.get("completed-lessons",[]);
  const lessonDone=completedLessons.includes(lessonId);
  const lessonKey=path+"::"+subject+"::"+topic;
- const pack=getLessonPack(path,subject,topic);
+ const pack=getLessonPack(path,subject,topic,board);
  const learningObjectives=pack?.objectives?.length?pack.objectives:["Explain the main idea in your own words","Recall the important terms and definitions","Work through one example independently","Complete a short practice task without notes"];
  const topicRecords=store.get("mindora-topic-records",{});
  const topicRecord=topicRecords[lessonId]||{objectives:[],notes:"",updatedAt:null};
