@@ -4,13 +4,14 @@
   const C = window.MINDORA_CURRICULUM;
   if (!C) return;
 
+  const commonSubjects = ["English", "Urdu", "Islamiat", "Pakistan Studies"];
   const streams = {
-    "Pre-Medical": ["Biology", "Chemistry", "Physics", "English", "Urdu", "Islamiat / Ethics", "Pakistan Studies"],
-    "Pre-Engineering": ["Mathematics", "Physics", "Chemistry", "English", "Urdu", "Islamiat / Ethics", "Pakistan Studies"],
-    "ICS / Computer Science": ["Computer Science", "Mathematics", "Physics", "Statistics", "English", "Urdu", "Islamiat / Ethics", "Pakistan Studies"],
-    "General Science": ["Mathematics", "Statistics", "Physics", "Economics", "Computer Science", "English", "Urdu", "Islamiat / Ethics", "Pakistan Studies"],
-    "Commerce": ["Accounting", "Economics", "Business Studies", "Principles of Commerce", "Banking", "Statistics", "English", "Urdu", "Islamiat / Ethics", "Pakistan Studies"],
-    "Humanities": ["Education", "Civics", "Sociology", "Psychology", "Economics", "History", "Geography", "English", "Urdu", "Islamiat / Ethics", "Pakistan Studies"]
+    "Pre-Medical": ["Biology", "Chemistry", "Physics"],
+    "Pre-Engineering": ["Mathematics", "Physics", "Chemistry"],
+    "ICS": ["Computer Science", "Mathematics", "Physics"],
+    "ICS-Statistics": ["Computer Science", "Mathematics", "Statistics"],
+    "Commerce": ["Accounting", "Economics", "Business Studies", "Principles of Commerce", "Banking"],
+    "Humanities": ["Education", "Civics", "Sociology", "Psychology", "Economics", "History", "Geography"]
   };
   const topics = {
     Biology: {
@@ -115,7 +116,6 @@
   }
   C.gradeStreamOptions = C.gradeStreamOptions || {};
   C.gradeStreamSubjects = C.gradeStreamSubjects || {};
-  const commonSubjects = ["English", "Urdu", "Islamiat / Ethics", "Pakistan Studies"];
   for (const grade of [11, 12]) {
     C.gradeStreamOptions[grade] = Object.keys(streams);
     C.gradeStreamSubjects[grade] = { common: commonSubjects };
