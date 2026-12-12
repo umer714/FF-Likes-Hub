@@ -13,6 +13,8 @@
       "Social Studies":["Family, school and community","Maps, directions and local geography","Pakistan: provinces and national identity","People, culture and diversity","Community helpers and public services","History through people and events","Resources, work and trade","Citizenship, rules and responsibilities"],
       "Computer Studies":["Digital devices and their uses","Parts of a computer","Keyboard, mouse and touch input","Files, folders and safe handling","Drawing and word-processing basics","Step-by-step instructions and algorithms","Internet awareness and online safety","Responsible digital citizenship"],
       "World Around Us":["People, places and communities","Maps and local environments","Plants, animals and habitats","Weather, water and natural resources","Health, safety and well-being","Pakistan's regions and national identity","Work, transport and communication","Environment and responsible citizenship"],
+      "General Knowledge":["Pakistan's regions, provinces and national symbols","Local history, heritage and important people","Maps, directions and physical features","Weather, climate and natural resources","Community services and public institutions","Work, trade and economic activities","Citizenship, rights and responsibilities","Environmental care and sustainable choices"],
+      "Waqfiyat e Aama":["پاکستان کے صوبے، علاقے اور قومی علامات","مقامی تاریخ، ثقافت اور اہم شخصیات","نقشے، سمتیں اور قدرتی خدوخال","موسم، آب و ہوا اور قدرتی وسائل","عوامی خدمات اور ادارے","پیشہ، تجارت اور معاشی سرگرمیاں","شہری ذمہ داریاں اور باہمی احترام","ماحول کی حفاظت اور وسائل کا درست استعمال"],
       "Information & Communication Technology":["Digital devices and their functions","Input, output and storage","Keyboard, mouse, touch and file management","Word processing and presentation basics","Digital information and safe search","Algorithms and introductory coding","Online safety and privacy","Responsible digital citizenship"],
       "Arts & Crafts":["Lines, shapes and visual patterns","Colour, texture and contrast","Drawing from observation","Painting and mixed media","Paper craft and model making","Local art and cultural patterns","Designing a simple visual message","Presenting and reflecting on artwork"],
       "Health & Physical Education":["Movement, balance and coordination","Personal hygiene and self-care","Healthy food, water and rest","Safe play and simple activity rules","Teamwork and sportsmanship","Basic fitness and well-being","Recognising unsafe situations","Respecting others during games"],
@@ -97,8 +99,8 @@
     const grades={};
     const resolve=(subject,band)=>{
       if(bands[band][subject]) return bands[band][subject];
-      if(subject==="General Knowledge") return earlyPrimary["General Knowledge"];
-      if(subject==="Waqfiyat e Aama") return earlyPrimary["Waqfiyat e Aama"];
+      if(subject==="General Knowledge") return bands.primary["General Knowledge"]||earlyPrimary["General Knowledge"];
+      if(subject==="Waqfiyat e Aama") return bands.primary["Waqfiyat e Aama"]||earlyPrimary["Waqfiyat e Aama"];
       if(subject==="Akhlaqiat / Religious Education") return earlyPrimary["Akhlaqiat / Religious Education"];
       if(subject==="Muasharti Uloom / Social Studies") return bands.primary["Social Studies"];
       if(subject==="Science") return bands.primary["General Science"];
@@ -200,7 +202,7 @@
     C.boardSubjects[board][12]=Object.keys(C.boardTopicMaps[board].grades[12]||{});
   }
   if(C.schoolContentSystem){
-    C.schoolContentSystem.version="1.4.0";
+    C.schoolContentSystem.version="1.5.0";
     C.schoolContentSystem.coverageGrades=Array.from({length:12},(_,i)=>i+1);
     C.schoolContentSystem.boardCoverageMatrix=Object.fromEntries(["Punjab Boards","Federal Board (FBISE)"].map(board=>[
       board,Array.from({length:12},(_,i)=>{
