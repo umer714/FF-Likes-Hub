@@ -1071,6 +1071,7 @@
     ],
     "assessmentStatus": "Original practice and answer guidance added; teacher review pending."
   }
+};
  // Additional topic-specific lessons for the remaining Grade 2 units.
  const additions={
   "Two-digit addition with carrying": {
@@ -4361,7 +4362,6 @@
 };
  Object.assign(lessons,additions);
 
-};
  const result={};
  Object.entries(lessons).forEach(([topic,lesson])=>result["Class 2::Mathematics::"+topic]={...base,...lesson});
  window.MINDORA_SCHOOL_LESSONS=Object.assign(window.MINDORA_SCHOOL_LESSONS||{},result);
