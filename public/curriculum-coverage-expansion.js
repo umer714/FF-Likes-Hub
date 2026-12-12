@@ -115,6 +115,39 @@
     }
     return grades;
   };
+  const earlyPrimary={
+    English:["Listening and speaking politely","Alphabet and letter-sound recognition","Everyday vocabulary and naming words","Reading simple words and sentences","Basic phonics and word families","Following short instructions","Writing letters and simple sentences","Picture talk and guided expression"],
+    Urdu:["حروفِ تہجی کی پہچان","درست آوازیں اور تلفظ","آسان الفاظ پڑھنا","روزمرہ الفاظ اور معنی","سادہ جملے بولنا اور پڑھنا","سن کر ہدایات پر عمل","حروف اور الفاظ کی لکھائی","تصویر دیکھ کر بات کرنا"],
+    "General Knowledge":["میرا تعارف اور میرا خاندان","گھر، اسکول اور محلہ","جسم کے حصے اور حواس","پودے اور جانور","موسم اور روزمرہ مشاہدات","صفائی اور صحت مند عادات","پاکستان اور قومی علامات","سڑک اور گھر کی حفاظت"],
+    "Waqfiyat e Aama":["میرا خاندان اور گھر","میرا اسکول اور محلہ","جسم اور پانچ حواس","پودے اور جانور","موسم اور پانی","صفائی اور صحت","پاکستان کا تعارف","حفاظتی اصول"],
+    "General Science":["جاندار اور بے جان چیزیں","انسانی جسم اور حواس","پودوں کی بنیادی ضروریات","جانور اور ان کے مسکن","پانی اور اس کے استعمال","موسم اور روزمرہ تبدیلیاں","عام مادّے اور ان کی خصوصیات","صفائی اور ماحول"],
+    "Computer Studies":["ڈیجیٹل آلات کا تعارف","کمپیوٹر کے بنیادی حصے","کی بورڈ اور ماؤس کی پہچان","کمپیوٹر استعمال کرنے کے آداب","تصویر اور آواز کے ڈیجیٹل ذرائع","سادہ ہدایات کی ترتیب","ذاتی معلومات کی حفاظت","استاد کی نگرانی میں عملی مشق"],
+    "Information & Communication Technology":["ڈیجیٹل آلات کی پہچان","کمپیوٹر اور ٹیبلٹ کے بنیادی حصے","کی بورڈ، ماؤس اور ٹچ","آلات کو محفوظ طریقے سے استعمال کرنا","تعلیمی مواد دیکھنا اور سننا","سادہ مرحلہ وار ہدایات","ذاتی معلومات محفوظ رکھنا","استاد کی نگرانی میں مشق"],
+    Islamiat:["اللہ تعالیٰ کی نعمتیں اور شکر","اسلامی عقائد کا ابتدائی تعارف","رسول اللہ ﷺ سے محبت","سچائی اور امانت داری","والدین اور اساتذہ کا احترام","صفائی اور پاکیزگی","سلام اور روزمرہ آداب","دوسروں کی مدد اور نرمی"],
+    "Religious Education":["اپنی مذہبی روایت کا تعارف","اچھے اخلاق اور سچائی","خاندان اور بڑوں کا احترام","عبادت گاہوں کا احترام","مختلف مذاہب کے لوگوں سے حسنِ سلوک","مدد، ہمدردی اور امن","صفائی اور مشترکہ جگہوں کا خیال","اچھے شہری کی ذمہ داریاں"],
+    "Nazra Quran":["عربی حروف کی پہچان","حروف کی آوازیں اور ادائیگی","حروف کو ملانے کی ابتدائی مشق","زبر، زیر اور پیش کا تعارف","آسان قرآنی الفاظ کی مشق","استاد کے ساتھ درست تلاوت","منتخب مختصر سورتوں کی مشق","قرآنِ پاک کا ادب"],
+    "Akhlaqiat / Religious Education":["اچھے اخلاق اور سچائی","احترام اور ہمدردی","گھر اور اسکول کی ذمہ داریاں","مختلف عقائد کا احترام","امن اور مل جل کر رہنا","صفائی اور ماحول","دوسروں کی مدد","ذمہ دارانہ رویہ"],
+    "Arts & Crafts":["لکیریں اور بنیادی شکلیں","رنگوں کی پہچان","سادہ ڈرائنگ","کاغذی دستکاری","مشاہدے سے تصویر بنانا","رنگ بھرنے کی مشق","اشکال سے نمونے بنانا","اپنے کام کی نمائش"],
+    "Health & Physical Education":["جسمانی حرکت اور توازن","صفائی اور ذاتی نگہداشت","بنیادی جسمانی سرگرمیاں","کھیل کے آسان اصول","مل جل کر کھیلنا","محفوظ کھیل اور احتیاط","صحت مند خوراک اور پانی","آرام اور روزمرہ معمول"]
+  };
+  for(const board of ["Punjab Boards","Federal Board (FBISE)"]){
+    C.boardTopicMaps[board]=C.boardTopicMaps[board]||{grades:{}};
+    C.boardTopicMaps[board].grades=C.boardTopicMaps[board].grades||{};
+    for(let g=1;g<=2;g++){
+      C.boardTopicMaps[board].grades[g]=C.boardTopicMaps[board].grades[g]||{};
+      const existing=C.boardTopicMaps[board].grades[g];
+      const subjectList=C.boardSubjects?.[board]?.[g]||[];
+      for(const subject of subjectList){
+        if(existing[subject]) continue;
+        const key=subject==="Akhlaqiat / Religious Education"?"Akhlaqiat / Religious Education":subject;
+        const topics=earlyPrimary[key]||earlyPrimary[subject]||bands.primary[subject];
+        if(topics) existing[subject]=topics.slice();
+      }
+    }
+    for(let g=1;g<=2;g++){
+      C.boardSubjects[board][g]=Object.keys(C.boardTopicMaps[board].grades[g]||{});
+    }
+  }
   const source={
     "Punjab Boards":{title:"Punjab grade 3-12 planning map",authority:"PECTAA / Punjab textbook authorities; relevant BISE and applicable higher-secondary board",url:"https://pectaa.edu.pk/books-and-publications/",status:"provisional-topic-domains; exact official chapter mapping pending",note:"Original subject-domain map for curriculum planning. It is not a verified textbook chapter list, official sequence, or examination syllabus."},
     "Federal Board (FBISE)":{title:"Federal/NCC and FBISE grade 3-12 planning map",authority:"NCC / MoFEPT for Grades I-VIII; FBISE for SSC; applicable higher-secondary board scheme for Grades XI-XII",url:"https://ncc.gov.pk/; https://fbise.edu.pk/syllabus.php",status:"provisional-topic-domains; exact official chapter mapping pending",note:"Keep Federal school standards, FBISE SSC syllabus and HSSC stream requirements distinct. This map is a planning index, not a verified official chapter sequence."}
