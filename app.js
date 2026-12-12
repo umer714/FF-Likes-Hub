@@ -23,7 +23,7 @@ function openModal(title,html,eyebrow="MINDORA LEARNING SPACE"){ $("#modalTitle"
 function closeModal(){modal.hidden=true;document.body.style.overflow=""}
 $("#closeModal").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 $("#year").textContent=new Date().getFullYear();
-$("#gradeGrid").innerHTML=Array.from({length:10},(_,i)=>i+1).map(n=>'<button class="grade-card" data-grade="'+n+'"><strong>'+String(n).padStart(2,"0")+'</strong><span>CLASS '+n+' ↗</span></button>').join("");
+$("#gradeGrid").innerHTML=Array.from({length:12},(_,i)=>i+1).map(n=>'<button class="grade-card" data-grade="'+n+'"><strong>'+String(n).padStart(2,"0")+'</strong><span>CLASS '+n+' ↗</span></button>').join("");
 function cardMarkup(p){return '<button class="path-card" data-path="'+safe(p.name)+'"><span class="path-symbol">'+safe(p.symbol)+'</span><h3>'+safe(p.name)+'</h3><p>'+safe(p.desc)+'</p><span class="path-footer"><span>'+p.subjects.length+' subject areas</span><b>↗</b></span></button>'}
 $("#entranceGrid").innerHTML=pathways.slice(0,2).map(cardMarkup).join("");
 $("#professionalGrid").innerHTML=pathways.slice(2).map(cardMarkup).join("");
@@ -37,6 +37,7 @@ function openPath(name){
  const boardOptions=pathway?["Exam authority / current syllabus"]:[...(MINDORA_CURRICULUM.primarySchoolBoards||["Punjab Boards","Federal Board (FBISE)"]),...Object.keys(MINDORA_CURRICULUM.boardRegistry).filter(b=>!(MINDORA_CURRICULUM.primarySchoolBoards||["Punjab Boards","Federal Board (FBISE)"]).includes(b))];
  openModal(name+" · curriculum selector",'<div class="info-box">Both Punjab Board and Federal Board (FBISE) are supported. Select the board your school follows; Mindora keeps their syllabus maps separate. Chapter lists are labelled official only after the matching current source has been checked.</div>'+
  '<div class="field"><label for="pathBoard">'+(pathway?"EXAM SYLLABUS REFERENCE":"CURRICULUM / BOARD")+'</label><select id="pathBoard">'+(pathway?'<option selected>Exam authority / current syllabus</option>':'<option value="" disabled '+(!saved.board?'selected':'')+'>Choose your board / curriculum</option>'+boardOptions.map(b=>'<option '+(saved.board===b?'selected':'')+'>'+safe(b)+'</option>').join(""))+'</select></div>'+
+  (grade>=11?'<div class="field"><label for="pathStream">ACADEMIC STREAM</label><select id="pathStream"><option value="">Choose your stream</option>'+(MINDORA_CURRICULUM.gradeStreamOptions?.[grade]||[]).map(s=>'<option '+(saved.stream===s?'selected':'')+'>'+safe(s)+'</option>').join("")+'</select></div>':'')+
  '<div class="field"><label for="pathSubject">SUBJECT / PAPER</label><select id="pathSubject">'+subjects.map(s=>'<option '+(saved.subject===s?'selected':'')+'>'+safe(s)+'</option>').join("")+'</select></div>'+
  '<div class="field"><label for="pathTopic">CHAPTER OR TOPIC (OPTIONAL)</label><input id="pathTopic" value="'+safe(saved.topic||"")+'" placeholder="Search or add a topic"></div>'+
  '<div class="module-list">'+(grade?["Chapter library","Concept explanations","Worked examples","MCQs with explanations","Revision notes","Progress tracking"]:["Subject domains","Topic learning maps","Practice and revision","Study progress"]).map(m=>'<span class="module-chip">'+m+'</span>').join("")+'</div>'+
@@ -44,13 +45,15 @@ function openPath(name){
  const boardSelect=$("#pathBoard"),subjectSelect=$("#pathSubject");
  const refreshBoardSubjects=()=>{
   const selectedBoard=boardSelect.value,preferred=subjectSelect.value||saved.subject||"";
-  const choices=grade?(MINDORA_CURRICULUM.boardSubjects?.[selectedBoard]?.[grade]||subjects):subjects;
+  const stream=grade>=11?($("#pathStream")?.value||saved.stream||""):"";
+   const streamMap=grade>=11?MINDORA_CURRICULUM.gradeStreamSubjects?.[grade]:null;
+   const choices=grade>=11&&streamMap?(stream?[...(streamMap.common||[]),...(streamMap[stream]||[])]:[...(streamMap.common||[])]):grade?(MINDORA_CURRICULUM.boardSubjects?.[selectedBoard]?.[grade]||subjects):subjects;
   subjectSelect.innerHTML=choices.map(s=>'<option>'+safe(s)+'</option>').join("");
   if(choices.includes(preferred))subjectSelect.value=preferred;
  };
  boardSelect.addEventListener("change",refreshBoardSubjects);
  if(saved.board)refreshBoardSubjects();
- $("#openSubject").onclick=()=>{const subject=$("#pathSubject").value,topic=$("#pathTopic").value.trim(),board=$("#pathBoard").value;if(!board){notify("Select your board or curriculum first.");return}const selected={path:name,subject,topic,board,grade};store.set("last-path",selected);openSubject(name,subject,topic,board,grade)};
+ $("#openSubject").onclick=()=>{const subject=$("#pathSubject").value,topic=$("#pathTopic").value.trim(),board=$("#pathBoard").value;if(!board){notify("Select your board or curriculum first.");return}const selected={path:name,subject,topic,board,grade,stream:grade>=11?$("#pathStream")?.value||"":undefined};store.set("last-path",selected);openSubject(name,subject,topic,board,grade)};
 }
 function courseSource(path,board,grade=null){
  if(MINDORA_CURRICULUM.examTracks[path])return MINDORA_CURRICULUM.examSources[path]||{code:"exam",authority:"Relevant exam authority",status:"needs-current-notice",urls:[],note:"Use the current official examination notice to confirm the applicable syllabus."};
@@ -59,9 +62,27 @@ function courseSource(path,board,grade=null){
  if(path.startsWith("Class ")&&board==="KPK Boards")return MINDORA_CURRICULUM.boardRegistry[board];
  return MINDORA_CURRICULUM.boardRegistry[board]||{authority:"Selected curriculum",status:"needs-source-mapping",urls:[],note:"Confirm the latest official syllabus before treating any topic list as complete."};
 }
-function getLessonPack(path,subject,topic){
+function getLessonPack(path,subject,topic,board="Punjab Boards"){
+ const boardKey=path+"::"+board+"::"+subject+"::"+topic;
  const key=path+"::"+subject+"::"+topic;
- return window.MINDORA_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V3?.[key]||window.MINDORA_EXAM_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V4?.[key]||window.MINDORA_EXAM_LESSONS_V3?.[key]||window.MINDORA_SCHOOL_LESSONS_V5?.[key]||window.MINDORA_EXAM_LESSONS_V4?.[key]||window.MINDORA_SCHOOL_LESSONS_V6?.[key]||window.MINDORA_EXAM_LESSONS_V5?.[key]||window.MINDORA_SCHOOL_LESSONS_V7?.[key]||window.MINDORA_EXAM_LESSONS_V6?.[key]||window.MINDORA_SCHOOL_LESSONS_V8?.[key]||window.MINDORA_SCHOOL_LESSONS_V9?.[key]||window.MINDORA_EXAM_LESSONS_V7?.[key]||window.MINDORA_SCHOOL_LESSONS_V10?.[key]||window.MINDORA_EXAM_LESSONS_V8?.[key]||null;
+ const boardPack=window.MINDORA_SCHOOL_LESSONS?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V2?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V3?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V4?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V5?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V6?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V7?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V8?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V9?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V10?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V11?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V12?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V13?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V14?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V15?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V16?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V17?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V18?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V19?.[boardKey]||window.MINDORA_SCHOOL_LESSONS_V20?.[boardKey];
+ const pack=boardPack||window.MINDORA_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS?.[key]||window.MINDORA_SCHOOL_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V3?.[key]||window.MINDORA_EXAM_LESSONS_V2?.[key]||window.MINDORA_SCHOOL_LESSONS_V4?.[key]||window.MINDORA_EXAM_LESSONS_V3?.[key]||window.MINDORA_SCHOOL_LESSONS_V5?.[key]||window.MINDORA_EXAM_LESSONS_V4?.[key]||window.MINDORA_SCHOOL_LESSONS_V6?.[key]||window.MINDORA_EXAM_LESSONS_V5?.[key]||window.MINDORA_SCHOOL_LESSONS_V7?.[key]||window.MINDORA_EXAM_LESSONS_V6?.[key]||window.MINDORA_SCHOOL_LESSONS_V8?.[key]||window.MINDORA_SCHOOL_LESSONS_V9?.[key]||window.MINDORA_EXAM_LESSONS_V7?.[key]||window.MINDORA_SCHOOL_LESSONS_V10?.[key]||window.MINDORA_EXAM_LESSONS_V8?.[key]||window.MINDORA_SCHOOL_LESSONS_V11?.[key]||window.MINDORA_SCHOOL_LESSONS_V12?.[key]||window.MINDORA_SCHOOL_LESSONS_V13?.[key]||window.MINDORA_SCHOOL_LESSONS_V14?.[key]||window.MINDORA_SCHOOL_LESSONS_V15?.[key]||window.MINDORA_SCHOOL_LESSONS_V16?.[key]||window.MINDORA_SCHOOL_LESSONS_V17?.[key]||window.MINDORA_SCHOOL_LESSONS_V18?.[key]||window.MINDORA_SCHOOL_LESSONS_V19?.[key]||window.MINDORA_SCHOOL_LESSONS_V20?.[key]||null;
+ if(!pack)return null;
+ const tag=String(pack.board||"").toLowerCase();
+ const shared=!tag||tag.includes("punjab and federal")||tag.includes("shared concept");
+ const matchesBoard=shared||(board==="Punjab Boards"&&tag.includes("punjab"))||(board==="Federal Board (FBISE)"&&(tag.includes("federal")||tag.includes("ncc")||tag.includes("fbise")));
+ if(!matchesBoard)return null;
+ return {
+  ...pack,
+  objectives:Array.isArray(pack.objectives)?pack.objectives:[],
+  definitions:Array.isArray(pack.definitions)?pack.definitions:[],
+  breakdown:Array.isArray(pack.breakdown)?pack.breakdown:[],
+  practice:Array.isArray(pack.practice)?pack.practice:[],
+  shortAnswerPractice:Array.isArray(pack.shortAnswerPractice)?pack.shortAnswerPractice:[],
+  longAnswerPractice:Array.isArray(pack.longAnswerPractice)?pack.longAnswerPractice:[],
+  summary:Array.isArray(pack.summary)?pack.summary:[],
+  mcqs:(Array.isArray(pack.mcqs)?pack.mcqs:[]).map(m=>({...m,options:Array.isArray(m.options)?m.options:Array.isArray(m.o)?m.o:Array.isArray(m.choices)?m.choices:[],answer:Number.isInteger(m.answer)?m.answer:Number.isInteger(m.a)?m.a:0,why:m.why||m.w||""}))
+ };
 }
 const examQuickModules={
  MDCAT:[["mcq","MCQ practice"],["flashcards","Recall cards"],["planner","Study schedule"],["mistakes","Mistake review"],["formula","Formula desk"],["readiness","Readiness review"]],
@@ -80,12 +101,15 @@ const examFocusText={
 function openSubject(path,subject,topic="",board="Punjab Boards",grade=null){
  closeModal();$(".content-wrap").hidden=true;workspaceRoot.hidden=false;
  const isExam=!!MINDORA_CURRICULUM.examTracks[path], track=isExam?MINDORA_CURRICULUM.examTracks[path]:null;
- const source=courseSource(path,board,grade);
+ const baseSource=courseSource(path,board,grade);
+  const gradeSource=MINDORA_CURRICULUM.boardTopicMaps?.[board]?.sourceByGrade?.[grade];
+  const source=gradeSource?{...baseSource,...gradeSource,title:grade<=2&&subject!=="Mathematics"?"Grade "+grade+" "+subject+" — provisional topic map":gradeSource.title,status:grade<=2&&subject!=="Mathematics"?"provisional-topic-map":gradeSource.status,urls:grade<=2&&subject!=="Mathematics"?(board==="Punjab Boards"?["https://pectaa.edu.pk/books-and-publications/"]:["https://ncc.gov.pk/"]):gradeSource.url?[gradeSource.url]:baseSource.urls,note:grade<=2&&subject!=="Mathematics"?"Original foundational topic map. Verify the current official subject textbook, school scheme and prescribed content; teacher review is pending.":gradeSource.note||baseSource.note}:baseSource;
  const boardTopics=MINDORA_CURRICULUM.boardTopicMaps?.[board]?.grades?.[grade]?.[subject];
-  const domainTopics=track?.domains?.[subject]||(grade?(boardTopics||MINDORA_CURRICULUM.schoolTopicMaps[subject]?.[grade]||[]):[]);
+  const supplementalTopics=MINDORA_CURRICULUM.supplementalLessonTopics?.[board]?.[grade]?.[subject]||[];
+  const domainTopics=track?.domains?.[subject]||(grade?[...new Set([...(boardTopics||MINDORA_CURRICULUM.schoolTopicMaps[subject]?.[grade]||[]),...supplementalTopics])]:[]);
  const customKey="curriculum-topics-"+[board,path,subject].join("-");
  const customTopics=store.get(customKey,[]);
- const topicCards=[...domainTopics.map(t=>({title:t,origin:isExam?"outline":boardTopics?"board-map":"school-map",hasLesson:!!getLessonPack(path,subject,t)})),...customTopics.map(t=>({title:t.title,origin:"personal",hasLesson:!!getLessonPack(path,subject,t.title)}))];
+ const topicCards=[...domainTopics.map(t=>({title:t,origin:isExam?"outline":boardTopics?"board-map":"school-map",hasLesson:!!getLessonPack(path,subject,t,board)})),...customTopics.map(t=>({title:t.title,origin:"personal",hasLesson:!!getLessonPack(path,subject,t.title,board)}))];
  const completed=store.get("completed-lessons",[]);
  const completionId=t=>[board,path,subject,t].join("::");
  const doneCount=topicCards.filter(t=>completed.includes(completionId(t.title))).length;
@@ -97,7 +121,7 @@ function openSubject(path,subject,topic="",board="Punjab Boards",grade=null){
  '<div class="curriculum-source"><b>Source & accuracy</b><p>'+safe(source.note)+(track?'<br>'+safe(track.notice)+(track.pattern?'<br><b>Cycle reference:</b> '+safe(track.pattern):''):'')+'</p><div class="curriculum-source-links">'+(source.urls||[]).map(u=>'<a href="'+safe(u)+'" target="_blank" rel="noopener">Official source ↗</a>').join("")+'</div></div>'+
  +(isExam?'<section class="exam-command-centre"><div class="exam-command-head"><div><span class="workspace-label-mini">EXAM PREPARATION COMMAND CENTRE</span><h2>'+safe(path)+' preparation workspace</h2><p>'+safe(examFocusText[path]||"Plan, practise and review against the current official syllabus.")+'</p></div><div class="exam-command-stats"><span><b>'+topicCards.length+'</b><small>Mapped topics</small></span><span><b>'+topicCards.filter(t=>t.hasLesson).length+'</b><small>Lesson packs</small></span><span><b>'+doneCount+'</b><small>Completed</small></span></div></div><div class="exam-subject-strip"><span>SUBJECT ROUTES</span>'+track.subjects.map(s=>'<button type="button" data-exam-subject="'+safe(s)+'" class="exam-subject-chip '+(s===subject?"active":"")+'">'+safe(s)+'</button>').join("")+'</div><div class="exam-module-grid">'+(examQuickModules[path]||[]).map(([id,label])=>'<button type="button" class="exam-module-card" data-exam-tool="'+id+'"><span>'+safe(label)+'</span><b>Open ↗</b></button>').join("")+'</div><p class="exam-content-note">Lesson packs are shown only where authored content exists. Topic outlines are preparation maps, not a claim of complete official syllabus coverage. Study records are stored locally on this device.</p></section>':'')+'<div class="curriculum-grid"><section class="workspace-panel"><div class="workspace-panel-head"><div><span class="workspace-label-mini">TOPIC LIBRARY</span><h2>Chapters & topics</h2><p>'+(isExam?'Suggested subject domains — confirm against the current admission notice.':'General grade-level topic map for navigation. Exact chapter names and order vary by board; verify against your selected official source.')+'</p></div></div>'+
  '<div class="curriculum-topic-controls"><label class="workspace-field"><span>SEARCH THIS SUBJECT</span><input id="curriculumTopicSearch" type="search" placeholder="Find a chapter or topic..."></label><label class="workspace-field"><span>SHOW TOPICS</span><select id="curriculumTopicFilter"><option value="all">All topics</option><option value="pending">Not completed</option><option value="completed">Completed</option><option value="lesson">Full lesson available</option></select></label></div>'+
- (topicCards.length?'<div class="curriculum-topic-list" id="curriculumTopicList">'+topicCards.map((t,i)=>{const done=completed.includes(completionId(t.title));return '<button class="curriculum-topic-card '+(done?'topic-is-complete':'')+'" data-course-topic="'+i+'" data-topic-title="'+safe(t.title.toLowerCase())+'" data-topic-done="'+(done?'yes':'no')+'" data-topic-lesson="'+(t.hasLesson?'yes':'no')+'"><span class="curriculum-topic-index">'+String(i+1).padStart(2,"0")+'</span><span><b>'+safe(t.title)+'</b><small>'+(t.hasLesson?(t.origin==="board-map"?"Lesson pack available · board alignment review required":"Lesson pack available · explanation, examples & practice"):t.origin==="outline"?"Suggested exam topic map · lesson pack pending":t.origin==="board-map"?"Partial NNCP 2026 SLO map · remaining topic inventory pending":t.origin==="school-map"?"General grade-level topic · lesson pack pending":"Personal topic · lesson pack pending")+'</small></span><strong>'+(done?'Completed ✓':'Open ↗')+'</strong></button>'}).join("")+'</div><div class="workspace-empty curriculum-empty" id="curriculumNoResults" hidden>No topics match this search or filter.</div>':'<div class="workspace-empty curriculum-empty">No verified chapter records have been published for this board and subject yet. Add your own topic below, or use the official source links to confirm the syllabus.</div>')+
+ (topicCards.length?'<div class="curriculum-topic-list" id="curriculumTopicList">'+topicCards.map((t,i)=>{const done=completed.includes(completionId(t.title));return '<button class="curriculum-topic-card '+(done?'topic-is-complete':'')+'" data-course-topic="'+i+'" data-topic-title="'+safe(t.title.toLowerCase())+'" data-topic-done="'+(done?'yes':'no')+'" data-topic-lesson="'+(t.hasLesson?'yes':'no')+'"><span class="curriculum-topic-index">'+String(i+1).padStart(2,"0")+'</span><span><b>'+safe(t.title)+'</b><small>'+(t.hasLesson?(t.origin==="board-map"?"Lesson pack available · board alignment review required":"Lesson pack available · explanation, examples & practice"):t.origin==="outline"?"Suggested exam topic map · lesson pack pending":t.origin==="board-map"?"Board topic map · detailed lesson pack pending":t.origin==="school-map"?"General grade-level topic · lesson pack pending":"Personal topic · lesson pack pending")+'</small></span><strong>'+(done?'Completed ✓':'Open ↗')+'</strong></button>'}).join("")+'</div><div class="workspace-empty curriculum-empty" id="curriculumNoResults" hidden>No topics match this search or filter.</div>':'<div class="workspace-empty curriculum-empty">No verified chapter records have been published for this board and subject yet. Add your own topic below, or use the official source links to confirm the syllabus.</div>')+
  '<div class="curriculum-add"><label class="workspace-field"><span>ADD A CHAPTER OR TOPIC</span><input id="curriculumNewTopic" placeholder="Enter the exact chapter or topic title"></label><button class="primary-action" id="curriculumAddBtn">Add to my learning map</button></div></section>'+
  '<aside class="workspace-panel"><span class="workspace-label-mini">LEARNING FRAMEWORK</span><h3>Every topic will include</h3><ul class="workspace-tips">'+MINDORA_CURRICULUM.learningTemplate.sections.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul><div class="workspace-note">Detailed lesson packs are being added in reviewed batches. A listed topic is not automatically a completed or officially verified chapter.</div></aside></div></div>';
  if(isExam){workspaceRoot.querySelectorAll("[data-exam-subject]").forEach(b=>b.onclick=()=>openSubject(path,b.dataset.examSubject,"",board,grade));workspaceRoot.querySelectorAll("[data-exam-tool]").forEach(b=>b.onclick=()=>openTool(b.dataset.examTool,{path,subject,topic:"",board,grade,examRoute:path}));}
@@ -117,7 +141,7 @@ function openTopic(path,subject,topic,board,grade){
  const completedLessons=store.get("completed-lessons",[]);
  const lessonDone=completedLessons.includes(lessonId);
  const lessonKey=path+"::"+subject+"::"+topic;
- const pack=getLessonPack(path,subject,topic);
+ const pack=getLessonPack(path,subject,topic,board);
  const learningObjectives=pack?.objectives?.length?pack.objectives:["Explain the main idea in your own words","Recall the important terms and definitions","Work through one example independently","Complete a short practice task without notes"];
  const topicRecords=store.get("mindora-topic-records",{});
  const topicRecord=topicRecords[lessonId]||{objectives:[],notes:"",updatedAt:null};
