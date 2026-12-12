@@ -23,7 +23,7 @@ function openModal(title,html,eyebrow="MINDORA LEARNING SPACE"){ $("#modalTitle"
 function closeModal(){modal.hidden=true;document.body.style.overflow=""}
 $("#closeModal").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 $("#year").textContent=new Date().getFullYear();
-$("#gradeGrid").innerHTML=Array.from({length:10},(_,i)=>i+1).map(n=>'<button class="grade-card" data-grade="'+n+'"><strong>'+String(n).padStart(2,"0")+'</strong><span>CLASS '+n+' ↗</span></button>').join("");
+$("#gradeGrid").innerHTML=Array.from({length:12},(_,i)=>i+1).map(n=>'<button class="grade-card" data-grade="'+n+'"><strong>'+String(n).padStart(2,"0")+'</strong><span>CLASS '+n+' ↗</span></button>').join("");
 function cardMarkup(p){return '<button class="path-card" data-path="'+safe(p.name)+'"><span class="path-symbol">'+safe(p.symbol)+'</span><h3>'+safe(p.name)+'</h3><p>'+safe(p.desc)+'</p><span class="path-footer"><span>'+p.subjects.length+' subject areas</span><b>↗</b></span></button>'}
 $("#entranceGrid").innerHTML=pathways.slice(0,2).map(cardMarkup).join("");
 $("#professionalGrid").innerHTML=pathways.slice(2).map(cardMarkup).join("");
