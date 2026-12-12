@@ -12,6 +12,10 @@
       "General Science":["Living and non-living things","Plants and their life processes","Animals and their habitats","Human body, senses and health","Materials and their properties","Force, light, sound and simple machines","Earth, weather and space","Water, environment and conservation"],
       "Social Studies":["Family, school and community","Maps, directions and local geography","Pakistan: provinces and national identity","People, culture and diversity","Community helpers and public services","History through people and events","Resources, work and trade","Citizenship, rules and responsibilities"],
       "Computer Studies":["Digital devices and their uses","Parts of a computer","Keyboard, mouse and touch input","Files, folders and safe handling","Drawing and word-processing basics","Step-by-step instructions and algorithms","Internet awareness and online safety","Responsible digital citizenship"],
+      "World Around Us":["People, places and communities","Maps and local environments","Plants, animals and habitats","Weather, water and natural resources","Health, safety and well-being","Pakistan's regions and national identity","Work, transport and communication","Environment and responsible citizenship"],
+      "Information & Communication Technology":["Digital devices and their functions","Input, output and storage","Keyboard, mouse, touch and file management","Word processing and presentation basics","Digital information and safe search","Algorithms and introductory coding","Online safety and privacy","Responsible digital citizenship"],
+      "Arts & Crafts":["Lines, shapes and visual patterns","Colour, texture and contrast","Drawing from observation","Painting and mixed media","Paper craft and model making","Local art and cultural patterns","Designing a simple visual message","Presenting and reflecting on artwork"],
+      "Health & Physical Education":["Movement, balance and coordination","Personal hygiene and self-care","Healthy food, water and rest","Safe play and simple activity rules","Teamwork and sportsmanship","Basic fitness and well-being","Recognising unsafe situations","Respecting others during games"],
       Islamiat:["Allah's creation, blessings and gratitude","Core beliefs and Islamic values","Seerah and exemplary conduct","Truthfulness, trust and good manners","Worship: purpose and basic understanding","Cleanliness and daily etiquettes","Rights of parents, neighbours and community","Kindness, fairness and helping others"],
       "Religious Education":["Beliefs and values in the learner's tradition","Respect for different faiths","Stories and role models","Worship places and religious practices","Honesty, compassion and service","Peaceful coexistence and dialogue","Community responsibilities","Care for people and environment"],
       "Nazra Quran":["Arabic letter recognition and articulation","Joining letters and word reading","Harakat and basic reading signs","Sukoon, tashdeed and tanween where taught","Fluent reading practice with teacher guidance","Selected prescribed passages and short surahs","Listening, repetition and correction","Respect and care for the Quran"]
@@ -23,6 +27,10 @@
       "General Science":["Cells, tissues and organization of life","Nutrition, respiration and transport","Reproduction, growth and ecosystems","Matter, particles and physical changes","Elements, compounds and mixtures","Force, motion, energy and machines","Electricity, magnetism, waves and light","Earth systems, climate and sustainability"],
       "Computer Science":["Computer systems and data representation","Operating systems, files and networks","Algorithms, flowcharts and pseudocode","Programming concepts and debugging","Data handling, tables and spreadsheets","Internet, cybersecurity and privacy","Digital media and information literacy","Ethics, impact and responsible innovation"],
       "Social Studies":["Physical geography and map skills","Climate, population and resources","Ancient and regional civilizations","South Asian and Pakistan history","Government, constitution and citizenship","Economic activities and development","Culture, heritage and social diversity","Current issues and informed participation"],
+      "History":["Using historical sources and timelines","Ancient and regional civilizations","South Asian history and cultural exchange","Muslim history and contributions","The history of the Pakistan movement","Constitutional and political development","Regional heritage and historical places","Interpreting evidence and historical change"],
+      "Geography":["Physical geography and map skills","Climate, weather and natural hazards","Population, settlement and migration","Water, land and natural resources","Agriculture, industry and services","Transport, trade and connectivity","Pakistan's regions and neighbouring areas","Environment and sustainable resource use"],
+      "Arabic":["Arabic letters, sounds and pronunciation","Everyday vocabulary and meanings","Nouns, verbs and simple sentence patterns","Reading short guided passages","Basic grammar and word forms","Listening and speaking practice","Writing words and short sentences","Understanding familiar classroom expressions"],
+      "Tarjuma Tul Quran":["Quranic vocabulary and key meanings","Understanding selected prescribed passages","Themes of faith and worship","Moral guidance and good conduct","Rights, responsibilities and compassion","Reflection on creation and gratitude","Connecting teachings with daily life","Revision with teacher-guided explanation"],
       Islamiat:["Tawheed, Risalat and Akhirat","Quranic guidance and selected teachings","Seerah: major events and lessons","Hadith and application of Sunnah","Ibadat and their ethical significance","Islamic manners, rights and responsibilities","Justice, compassion and social welfare","Muslim history and contributions"],
       "Religious Education":["Foundational teachings and sacred texts","Religious figures and historical narratives","Prayer, worship and festivals","Ethical decision-making","Religious diversity and mutual respect","Community service and social justice","Peacebuilding and conflict resolution","Faith, environment and shared citizenship"]
     },
@@ -87,29 +95,42 @@
   };
   const buildMap=(board)=>{
     const grades={};
+    const resolve=(subject,band)=>{
+      if(bands[band][subject]) return bands[band][subject];
+      if(subject==="General Knowledge") return earlyPrimary["General Knowledge"];
+      if(subject==="Waqfiyat e Aama") return earlyPrimary["Waqfiyat e Aama"];
+      if(subject==="Akhlaqiat / Religious Education") return earlyPrimary["Akhlaqiat / Religious Education"];
+      if(subject==="Muasharti Uloom / Social Studies") return bands.primary["Social Studies"];
+      if(subject==="Science") return bands.primary["General Science"];
+      if(subject==="General Mathematics") return bands.secondary["General Mathematics"];
+      if(subject==="Islamic Studies") return bands.secondary.Islamiat;
+      return null;
+    };
     for(let g=3;g<=8;g++){
       const band=g<=5?"primary":"middle";
       grades[g]={};
-      for(const s of subjectNames[g]){
-        const topics=bands[band][s];
-        if(topics) grades[g][s]=topics.slice();
+      const configured=C.boardSubjects?.[board]?.[g];
+      const subjects=configured?.length?configured:subjectNames[g];
+      for(const subject of subjects){
+        const topics=resolve(subject,band);
+        if(topics) grades[g][subject]=topics.slice();
       }
     }
     for(let g=9;g<=10;g++){
       grades[g]={};
-      for(const s of subjectNames[g]){
-        const topics=bands.secondary[s];
-        if(topics) grades[g][s]=topics.slice();
+      for(const subject of subjectNames[g]){
+        const topics=resolve(subject,"secondary");
+        if(topics) grades[g][subject]=topics.slice();
       }
     }
     for(let g=11;g<=12;g++){
       grades[g]={};
-      for(const s of hssc.common) grades[g][s]=(bands.higherSecondary[s]||[]).slice();
+      for(const subject of hssc.common) grades[g][subject]=(bands.higherSecondary[subject]||[]).slice();
       for(const [stream,subjects] of Object.entries(hssc)){
         if(stream==="common") continue;
-        for(const s of subjects){
-          const topics=hsscTopics[s]||bands.higherSecondary[s]||[];
-          grades[g][s]=topics.slice();
+        for(const subject of subjects){
+          const topics=hsscTopics[subject]||bands.higherSecondary[subject]||[];
+          grades[g][subject]=topics.slice();
         }
       }
     }
